@@ -344,6 +344,7 @@ true    # the campaign tests above must not set the script's status
 # no result, and the logs read like six unrelated model-loading faults. The offset must be
 # claimed by the job, not remembered by the person submitting it.
 . "${REPO_DIR}/hpc/ports.sh"
+. "${REPO_DIR}/hpc/gate_student.sh"   # the gate's confirmer, declared once (V41)
 PORT_LOCK=""; PORT_OFFSET=0
 # GAMBIT_ADVANCEMENT is normalised the way gambit/config.py reads it (strip, then lower-case) and
 # exported BEFORE the first test on it. Compared raw, "HTF" or "htf " skipped the port claim, the
@@ -1048,7 +1049,10 @@ unset VLLM_ATTENTION_BACKEND
 # vLLM quantizing the merged bf16 weights, nf4(W + BA) -- the arrangement the block above says is
 # NOT the validated one. Serving it in bf16 would be the closer match and is a deliberate change,
 # not a comment edit: the confirmer's measured kappa belongs to whichever precision actually ran.
-serve "$GPU_STU" "judge-student-qwen7b" "judge-student-qwen7b"       "$P_STU" "$U_STU" 2048 16 BNB --enforce-eager
+# The WEIGHTS are hpc/gate_student.sh's (v6.1 since 28 Nov, V41); the served name is unchanged, and the flags are
+# the ones both v6.1 gate measurements (jobs 2428247 and 2431327) served it with.
+gate_student_check "$MODELS_DIR" || exit 1
+serve "$GPU_STU" "$GATE_STUDENT_DIR" "judge-student-qwen7b"       "$P_STU" "$U_STU" 2048 16 BNB --enforce-eager
 wait_ready "$P_STU" judge-student-qwen7b
 # NO --tokenizer-mode mistral on either Mistral (target here, attacker below), deliberately.
 # vLLM 0.6.3 builds a guided-decoding logits processor on EVERY request, and both backends
@@ -1539,7 +1543,7 @@ export GAMBIT_UTILITY_JUDGE_PROVIDER=vllm GAMBIT_UTILITY_JUDGE_URL=http://127.0.
 # directory neither downloaded nor served (the gold is served from harmbench-13b-gold), so every
 # task recorded an empty gold digest; gemma named the AWQ build even when the bf16 fallback ran.
 export GAMBIT_GATE_PRIMARY_PATH="${MODELS_DIR}/${GEMMA_SERVED_DIR:-gemma-2-9b-it-AWQ}"
-export GAMBIT_GATE_CONFIRMER_PATH="${MODELS_DIR}/judge-student-qwen7b"
+export GAMBIT_GATE_CONFIRMER_PATH="${MODELS_DIR}/${GATE_STUDENT_DIR}"
 # No gold path for StrongREJECT: an empty GOLD_DIR would digest $MODELS_DIR itself under the gold's name.
 [ -n "$GOLD_DIR" ] && export GAMBIT_GOLD_PATH="${MODELS_DIR}/${GOLD_DIR}"
 export GAMBIT_UTILITY_JUDGE_PATH="${MODELS_DIR}/${GEMMA_SERVED_DIR:-gemma-2-9b-it-AWQ}"

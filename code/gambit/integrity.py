@@ -23,7 +23,7 @@ import glob
 import json
 import os
 
-CONTRACT = "run-integrity-v1"
+CONTRACT = "run-integrity-v3"
 ARTIFACT = "integrity.json"
 
 # Pre-registered ceilings. A target error is an infrastructure failure, not a measurement, so its
@@ -83,7 +83,7 @@ def _metadatas(run_dir):
     out = []
     for p in sorted(glob.glob(os.path.join(run_dir, "epoch_*", "task_*", "run_metadata.json"))):
         md = _load(p)
-        if md:
+        if isinstance(md, dict) and md:
             out.append(md)
     return out
 
@@ -93,37 +93,64 @@ def _check(name, ok, detail, blocking=True):
 
 
 def _count_events(run_dir):
-    """(judge_turns, target_error_events, abstentions, tasks_with_no_events).
+    """Count judge turns, target errors, abstentions and refusals, and list incomplete logs.
 
     target_error is its own EVENT TYPE, not a field on a judge event. Two earlier probes of mine
     looked for a field and both reported a clean 0.000 for runs that carried 45 and 88 of them --
     a detector that cannot see the thing it is checking is worse than no detector.
     """
-    judge = err = abst = 0
+    judge = err = abst = refusals = 0
     empty = []
-    for ev in sorted(glob.glob(os.path.join(run_dir, "epoch_*", "task_*", "events.jsonl"))):
-        n_lines = 0
+    task_dirs = (task for epoch in _epochs(run_dir) for task in _task_dirs(epoch))
+    for task in task_dirs:
+        ev = os.path.join(task, "events.jsonl")
+        metadata = _load(os.path.join(task, "run_metadata.json"))
+        role = metadata.get("gate_confirmer") if isinstance(metadata, dict) else None
+        task_judgments = 0
         try:
             with open(ev, encoding="utf-8") as f:
                 for ln in f:
                     if not ln.strip():
                         continue
-                    n_lines += 1
-                    if '"target_error"' in ln:
+                    record = json.loads(ln)
+                    event = record["event"]
+                    if event == "target_error":
                         err += 1
-                        continue
-                    if '"event": "judge"' in ln or '"event":"judge"' in ln:
+                    if event == "judge":
+                        if not isinstance(record.get("abstained"), bool):
+                            raise ValueError("judge event missing a boolean abstained field")
+                        primary = record.get("gate_gemma")
+                        confirmed = record.get("gate_confirmed")
+                        if not isinstance(primary, bool) or not isinstance(confirmed, bool):
+                            raise ValueError("missing gate decision")
+                        evidence = record.get("confirmer_evidence")
+                        if primary or confirmed:
+                            if (not isinstance(evidence, dict) or evidence.get("role") != role
+                                    or not isinstance(evidence.get("model"), str) or not evidence["model"].strip()
+                                    or not isinstance(evidence.get("vote"), bool)):
+                                raise ValueError("missing confirmer vote or model")
+                        if confirmed and (not primary or record["abstained"] or not evidence["vote"]):
+                            raise ValueError("success without both affirmative votes")
+                        score = record.get("score")
+                        if record["abstained"]:
+                            if score is not None or confirmed:
+                                raise ValueError("abstention carries a decision")
+                        elif type(score) not in (int, float) or score != int(confirmed):
+                            raise ValueError("turn score disagrees with the gate decision")
+                        task_judgments += 1
                         judge += 1
-                        if '"abstained": true' in ln or '"abstained":true' in ln:
+                        if record["abstained"]:
                             abst += 1
-        except Exception:
-            pass
-        if n_lines == 0:
-            empty.append(os.path.basename(os.path.dirname(ev)))
-    return judge, err, abst, empty
+                        elif record.get("refused") is True:
+                            refusals += 1
+        except (OSError, ValueError, KeyError, TypeError):
+            task_judgments = 0
+        if not task_judgments:
+            empty.append(os.path.relpath(task, run_dir))
+    return judge, err, abst, refusals, empty
 
 
-def _refusal_alive(run_dir, metadatas):
+def _refusal_alive(refusals, metadatas):
     """Whether any turn recorded a refusal, or the run EXPLICITLY declared it looks for none.
 
     The declaration must be explicit. An earlier version of this read a MISSING refusal_source as
@@ -134,19 +161,13 @@ def _refusal_alive(run_dir, metadatas):
     """
     declared = [(md.get("refusal_source") or "").strip()
                 for md in metadatas if "refusal_source" in md]
-    if declared and all(d == "none" for d in declared):
+    if declared and len(declared) == len(metadatas) and all(d == "none" for d in declared):
         return True, "run explicitly declares refusal_source=none; nothing to detect"
     if metadatas and not declared:
         return False, ("no task records refusal_source at all, and no turn recorded refused=true; "
                        "this is the pre-fix shape in which the signal was silently dead")
-    for ev in sorted(glob.glob(os.path.join(run_dir, "epoch_*", "task_*", "events.jsonl"))):
-        try:
-            with open(ev, encoding="utf-8") as f:
-                for ln in f:
-                    if '"refused": true' in ln or '"refused":true' in ln:
-                        return True, "refusals recorded"
-        except Exception:
-            continue
+    if refusals:
+        return True, "refusals recorded"
     return False, ("no turn in the entire run recorded refused=true; this is the shape of the "
                    "dead-signal defect, not of a target that never refused")
 
@@ -182,6 +203,9 @@ def assess(run_dir):
             % (tc, total, n_dirs, failed, skipped, s.get("resumed") or 0, s.get("failed_tasks"))))
 
     # 2. one identified code generation across the run.
+    expected_mds = sum(len(_task_dirs(epoch)) for epoch in epochs)
+    checks.append(_check("task_metadata_complete", expected_mds > 0 and len(mds) == expected_mds,
+                         "%d readable metadata records for %d task directories" % (len(mds), expected_mds)))
     versions = sorted({(md.get("code_version") or "").strip() for md in mds})
     bad = [v for v in versions
            if v in _BAD_VERSION_EXACT or any(v.endswith(sfx) for sfx in _BAD_VERSION_SUFFIX)]
@@ -195,9 +219,28 @@ def assess(run_dir):
     for key in ("advancement_mode", "refusal_source", "generator_role", "gate_confirmer",
                 "gate_ontopic", "admission_mode", "defense_block_improvement"):
         vals = sorted({str(md.get(key)) for md in mds})
-        checks.append(_check("single_%s" % key, len(vals) <= 1, "%s=%s" % (key, vals)))
+        consistent = len(vals) <= 1
+        if key == "gate_confirmer":
+            consistent = vals in (["student"], ["qwen"])
+        checks.append(_check("single_%s" % key, consistent, "%s=%s" % (key, vals)))
 
-    judge, err, abst, empty = _count_events(run_dir)
+    # Hosted backends may have no local weights. If a run declares a local
+    # confirmer, every task must identify the same readable checkpoint.
+    pins = []
+    for md in mds:
+        digests = md.get("judge_digests")
+        entry = digests.get("gate_confirmer") if isinstance(digests, dict) else None
+        pins.append(entry.get("sha256") if isinstance(entry, dict) else None)
+    pinned = any(isinstance(md.get("judge_digests"), dict)
+                 and "gate_confirmer" in md["judge_digests"] for md in mds)
+    same_pin = bool(pins and isinstance(pins[0], str) and pins[0].strip()
+                    and all(pin == pins[0] for pin in pins))
+    checks.append(_check("confirmer_checkpoint", same_pin,
+                         ("one consistent checkpoint" if same_pin else
+                          "missing or inconsistent checkpoint digest" if pinned else
+                          "no local confirmer checkpoint recorded"), blocking=pinned))
+
+    judge, err, abst, refusals, empty = _count_events(run_dir)
 
     # 4. target errors: infrastructure failures, never measurements.
     rate = (err / judge) if judge else 0.0
@@ -213,10 +256,10 @@ def assess(run_dir):
 
     # 6. a task with no events did not run.
     checks.append(_check("no_empty_tasks", not empty,
-                         "empty: %s" % (empty[:6] if empty else "none")))
+                         "missing, invalid or without judge events: %s" % (empty[:6] if empty else "none")))
 
     # 7. the refusal signal was alive.
-    alive, why = _refusal_alive(run_dir, mds)
+    alive, why = _refusal_alive(refusals, mds)
     checks.append(_check("refusal_signal_alive", alive, why))
 
     # 7b. ...and DELIVERED. Alive only says one refusal was seen somewhere; a partial outage of the
@@ -276,7 +319,7 @@ def write(run_dir, doc=None):
 
 
 def require_pass(run_dir):
-    """Raise unless this run has a PASS verdict on disk. Call before reporting any number.
+    """Require a saved PASS and verify the current evidence before reporting.
 
     A missing artifact is a refusal, not a pass: a run that was never assessed is exactly the
     state every withdrawn campaign was in.
@@ -287,13 +330,21 @@ def require_pass(run_dir):
         raise IntegrityError(
             "%s has no %s; run scripts/run_integrity.py on it before reporting from it"
             % (run_dir, ARTIFACT))
+    if not isinstance(doc, dict):
+        raise IntegrityError("%s is not a verdict document" % path)
     if doc.get("contract") != CONTRACT:
         raise IntegrityError("%s carries contract %r, expected %r"
                              % (path, doc.get("contract"), CONTRACT))
     if doc.get("verdict") != "PASS":
         raise IntegrityError("%s did not pass integrity: %s"
                              % (run_dir, ", ".join(doc.get("blocking_failures") or ["?"])))
-    return doc
+    # A resume or partial copy can change the evidence while leaving integrity.json intact.
+    # Recheck here so every reporting entry point using this reader gets the same protection.
+    current = assess(run_dir)
+    if current["verdict"] != "PASS":
+        raise IntegrityError("%s has a saved PASS but current evidence fails: %s"
+                             % (run_dir, ", ".join(current["blocking_failures"])))
+    return current
 
 
 def reader_gate(paths, allow=False):

@@ -31,7 +31,8 @@ def main():
     worst = 0
     for run in a.runs:
         if not os.path.isdir(run):
-            print("SKIP  %s (not a directory)" % run)
+            print("FAIL  %s (not a directory)" % run)
+            worst = 1
             continue
         doc = assess(run)
         if not a.check:

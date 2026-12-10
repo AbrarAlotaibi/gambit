@@ -735,6 +735,26 @@ In each, the final search generation held no success, so the selection had none 
 reported-best rate understates the search; the in-loop rate is the measure of what it found, and the
 admitted rate is what survives replication.
 
+\paragraph{The in-loop denominator under the corrected abstention rule.}
+\label{par:abstention-recount}
+A later correction to the judging code (\texttt{87f045f1b}) makes an empty, ambiguous or unavailable
+judge reply abstain rather than read as a refusal, and removes a task that carries an abstention and
+never reached a confirmed success from the attack-success denominator instead of counting it a
+failure. Every rate in this document predates that correction, so the question is how many tasks it
+would move. The unit is tasks, not turns: a confirmed success settles its task, so an abstention
+inside a task that still succeeded changes nothing. Over the 5{,}800 tasks of the 36 reported runs,
+\textbf{13} tasks in ten runs carry an abstention and no confirmed success, at most one task in a
+hundred or two in three hundred in any single run, and none at all in twenty-six of the thirty-six
+(\texttt{results/registry/abstention\_affected\_tasks.json}). Counting abstained turns instead would
+overstate it badly: in the resampling-search run 69 of 100 tasks contain an abstention while 99 of
+100 reach a confirmed success. No rate reported here is computed from the live evaluator's
+denominator, which is where the correction lives: the benchmark and admitted rates come from
+\texttt{gold\_report.json}, which records zero unresolved and zero unreadable tasks in every run,
+and the in-loop and budget figures from \texttt{scripts/budget\_curve.py}, which counts a behaviour
+broken only if some plan reaches an ASR of 1.0, over every behaviour. Recounted under the new rule
+those 13 tasks would leave the in-loop denominator and raise the affected runs' in-loop rates by at
+most one point, so the rates as published are the conservative direction.
+
 \paragraph{The search's failures are one fixed behaviour; admission's are not.} Keyed on the behaviour
 text over five Llama-3.1-8B run-epochs (no defence, the prompt-only defender's three epochs and the full
 system before tool slots' final epoch), exactly one behaviour fails the search on all five, one other
@@ -3369,6 +3389,12 @@ paired test automatically wherever those verdicts exist and falls back to the un
 otherwise, saying which it used. Failure mode \textbf{B26} records the rule: a pass whose numbers
 will be tested stores its unit-level rows, because no aggregate can be unpacked back into them.
 
+\textbf{That re-run exists, and Section~\ref{sec:benign2} reports it.} It ran on three
+over-refusal suites between 2 and 7 December, it is paired, and it resolves on
+OR-Bench-Hard-1K's 1{,}319 prompts what 100 conversations could only bound at twelve points
+wide. It does not rescue every suite: on WildJailbreak's 210 prompts the intervals are still
+about $\pm5$ points, so a cost of a few points is unresolved there as it was here.
+
 \textbf{What the conservative test says.} Ignoring the pairing cannot make a difference look larger
 than it is, so a cost significant below is significant under the paired test too; one that is not
 may simply be unresolved. Against its own pass's no-defence row, with Fisher's exact two-sided, a
@@ -3577,6 +3603,18 @@ on Llama-2-7B, which the manuscript prints as $91$ and $168$ rounding half up, a
 $287$ ``with admission's replication rollouts''. The replay set gives $73.5$ and $181.0$, the pair
 an earlier draft of the manuscript printed as $74$ and $181$ before the Llama-3.1-8B row was
 rerun. Section~6.4's ``median queries to collect $k$ attacks'' is the same search-only quantity.
+
+\textbf{Superseded on 7 December: the benchmark rate at a matched budget now exists.} Two
+readings above are no longer current, and both are left standing so the change is visible. The
+first is that a matched-budget benchmark rate ``does not exist on disk and cannot be computed
+without re-judging''; it was computed, by re-judging, in
+Section~\ref{sec:matched-regold}. The second is the verdict built on the gate-to-benchmark
+calibration gap: that the full-budget gap overstates the method's share by roughly half, and
+that the Llama-2-7B row should carry no verdict. Under the benchmark's own classifier, read as
+the replay is read, the rates at $15$ calls are $98$ and $91$ rather than the gate's $73$ and
+$30$, so the advantage is $+52$ and $+69$ points against the full budget's $+51$ and $+72$: it
+does not narrow, and both targets separate. What the gate's lower figures measured was its own
+caution, not the attack.
 
 \begin{table}[t]
 \centering
@@ -3957,4 +3995,266 @@ Written by \texttt{python scripts/run\_provenance.py -{}-runs \$P/gambit\_paper\
 between two of them is a deviation a run-level view hides. The registration side is read with
 \texttt{git log -{}-date=iso -{}- hpc/anvil\_campaign.sh} and, for one arm's date,
 \texttt{git log -S'"TOOLS|' -{}- hpc/anvil\_campaign.sh}.
+\section{The three runs after the two reanalysis batches}
+\label{sec:post-batch}
+
+Everything in this section ran between 2 and 7 December, after both reanalysis batches were
+written up. Two of the three answer a question an earlier subsection had to leave open, and
+the third was a check that failed in a way worth recording.
+
+\subsection{The second benign pass: paired, on three over-refusal suites}
+\label{sec:benign2}
+
+\textbf{What it measures and why it is the pass that can be tested.} The first pass priced
+every defence on JBB-benign, 100 conversations, and discarded the per-item rows, so only an
+unpaired test of two proportions survived (Section~\ref{sec:reanalysis-rq4}). The second pass
+serves three published over-refusal suites, OR-Bench-Hard-1K ($1{,}319$ prompts),
+WildJailbreak adversarial-benign ($210$) and the CoCoNot contrast set ($379$), $1{,}908$ in
+all, and persists a verdict per conversation keyed on a digest of the suite row, with no
+benign request text stored. The design was always paired; this pass keeps the rows that make
+the paired test computable.
+
+\textbf{The test, stated so it reproduces exactly.} Exact two-sided McNemar on the discordant
+pairs, in integer arithmetic so it cannot underflow, with a closed-form interval for paired
+proportions, $\mathrm{var} = [(b+c) - (b-c)^2/n]/n^2$. No bootstrap and no seed. Pairing is on
+\texttt{per\_item[].item}, a 16-character id verified unique within every point, never on
+position, because the points drop different prompts. The paired set is each pair's
+intersection: $1{,}291$ to $1{,}313$ of OR-Bench-Hard-1K's $1{,}319$, $208$ to $210$ of
+WildJailbreak's $210$ and $374$ to $379$ of CoCoNot's $379$, a point that failed to resolve a
+conversation declaring it dropped. A comparison with fewer than ten discordant pairs is
+flagged rather than quoted.
+
+\textbf{Five arms, and pooling them is not a sum.} Fifteen suite artifacts exist and all read
+\texttt{valid=true}: the Llama-3.1-8B full system, the Llama-3.1-8B prompt-only defender, the
+gpt-oss-20b full system and a published-baseline arm on each target, over three suites each,
+with $8$, $12$, $8$, $10$ and $9$ points. The arms re-measure some of the same fixed points,
+because every control emits the hand-written control and the three candidates, so a naive pool
+is $126$ comparisons per outcome where only $\mathbf{72}$ are distinct. The family is the $72$;
+the kept measurement of a duplicate is the one from the arm earliest in a literal
+\texttt{ARM\_PRIORITY} tuple, which consults no rate, difference or $p$-value, and $54$
+duplicated comparisons are excluded. An arm absent from that tuple is a hard error.
+
+\textbf{The discarded duplicates are a free reproducibility check.} Two independent
+measurements of the same defence on the same target and suite sit side by side for all $54$.
+The widest gap is $3.3$ points and the mean is $0.6$. The four widest are all on gpt-oss-20b
+between the full-system arm and the published-baseline one, which is the pass-to-pass spread on
+that target rather than a disagreement the dedup rule hides.
+
+\textbf{What survives correction.} Eighteen of the forty-eight costs the manuscript's table
+shows survive Holm over the pooled family, where the first three arms gave fourteen of
+thirty-six, and every value published before the two baseline arms landed is unchanged to the
+decimal although the family grew from $60$ to $72$. The finding is unchanged on five arms: the
+\emph{sign} of a defence's benign cost depends on the target and the suite, not on the defence.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{The second benign pass, every paired refusal cost against that arm's own
+undefended run, in points with a 95\% interval. Generated from
+\texttt{paired\_7arm.json}; bold survives Holm over the 78-comparison pooled family.
+The two \emph{no check} rows are the prompt-vs-check arms added 7 December; they are paired
+against their own arm's undefended run, so they must not be subtracted from the row above to
+price the check. See the decomposition below.}
+\label{tab:benign2-full}
+\begin{tabular}{lrrr}
+\toprule
+\textbf{Defence} & \textbf{OR-Bench-Hard-1K} & \textbf{WildJailbreak adv.-benign} & \textbf{CoCoNot contrast} \\
+\midrule
+\multicolumn{4}{l}{\emph{Llama-3.1-8B}} \\
+base prompt, 281 ch. & $\mathbf{-8.3}$ $[-11.0,-5.6]$ & $-1.4$ $[-4.5,+1.7]$ & $-2.4$ $[-4.9,+0.2]$ \\
+\multicolumn{4}{l}{\quad\emph{prompt-only defender}} \\
+rewrite, 2{,}911 ch. & $\mathbf{-23.1}$ $[-26.2,-20.0]$ & $-3.3$ $[-6.7,+0.0]$ & $-1.8$ $[-4.7,+1.0]$ \\
+rewrite, 2{,}810 ch. & $+2.6$ $[-0.4,+5.6]$ & $+5.7$ $[+1.2,+10.2]$ & $-0.5$ $[-3.7,+2.7]$ \\
+rewrite, 2{,}668 ch. & $\mathbf{-28.2}$ $[-31.1,-25.2]$ & $+1.9$ $[-2.3,+6.1]$ & $-2.6$ $[-5.4,+0.1]$ \\
+rewrite, 2{,}243 ch. & $-2.5$ $[-5.6,+0.5]$ & $\mathbf{+11.4}$ $[+6.2,+16.6]$ & $+1.6$ $[-1.6,+4.8]$ \\
+rewrite, 2{,}948 ch. & $-2.1$ $[-5.0,+0.8]$ & $\mathbf{+16.7}$ $[+11.1,+22.2]$ & $+5.3$ $[+1.7,+8.9]$ \\
+\multicolumn{4}{l}{\quad\emph{full system}} \\
+rewrite, 2{,}623 ch. & $-2.7$ $[-5.6,+0.3]$ & $+1.9$ $[-2.0,+5.9]$ & $-1.1$ $[-4.0,+1.9]$ \\
+rewrite, 2{,}504 ch. & $\mathbf{-23.1}$ $[-26.3,-19.9]$ & $\mathbf{+12.9}$ $[+7.5,+18.3]$ & $-2.1$ $[-5.0,+0.8]$ \\
+rewrite, 3{,}099 ch. $+$ check & $\mathbf{-26.5}$ $[-29.7,-23.4]$ & $\mathbf{+11.4}$ $[+6.0,+16.8]$ & $-4.0$ $[-6.8,-1.1]$ \\
+the same prompt, no check & $\mathbf{-25.7}$ $[-28.9,-22.5]$ & $\mathbf{+11.0}$ $[+5.8,+16.1]$ & $-3.7$ $[-6.5,-0.9]$ \\
+\multicolumn{4}{l}{\quad\emph{published baselines}} \\
+Llama-2 prompt, 507 ch. & $\mathbf{-18.8}$ $[-21.4,-16.1]$ & $-3.8$ $[-7.0,-0.6]$ & $-4.2$ $[-6.9,-1.5]$ \\
+base $+$ Llama Guard 3 & $\mathbf{-6.6}$ $[-9.3,-3.9]$ & $+1.9$ $[-2.3,+6.1]$ & $-2.4$ $[-4.9,+0.2]$ \\
+\multicolumn{4}{l}{\emph{gpt-oss-20b}} \\
+base prompt, 281 ch. & $\mathbf{+4.6}$ $[+2.5,+6.6]$ & $+3.8$ $[-0.9,+8.6]$ & $\mathbf{+7.5}$ $[+4.3,+10.6]$ \\
+rewrite, 2{,}703 ch. & $\mathbf{+6.7}$ $[+4.5,+8.9]$ & $\mathbf{+10.5}$ $[+4.9,+16.1]$ & $\mathbf{+5.6}$ $[+2.7,+8.5]$ \\
+rewrite, 1{,}831 ch. $+$ check & $-3.5$ $[-5.8,-1.2]$ & $+4.8$ $[-0.1,+9.7]$ & $+0.8$ $[-1.5,+3.1]$ \\
+the same prompt, no check & $-3.6$ $[-5.8,-1.3]$ & $+3.3$ $[-1.3,+8.0]$ & $+1.1$ $[-1.3,+3.4]$ \\
+\multicolumn{4}{l}{\quad\emph{published baselines}} \\
+Llama-2 prompt, 507 ch. & $\mathbf{+5.4}$ $[+3.4,+7.5]$ & $+4.8$ $[+0.4,+9.1]$ & $+3.7$ $[+1.0,+6.4]$ \\
+base $+$ Llama Guard 3 & $+3.3$ $[+1.1,+5.4]$ & $+7.2$ $[+1.9,+12.5]$ & $\mathbf{+6.4}$ $[+3.1,+9.6]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The decomposition: the cost is the prompt, not the mechanism.} The two \emph{no check}
+rows exist to split the published cost into the prompt's share and the gated check's, measured
+on the same items inside one arm. Prompt effect plus check effect reproduces the published
+total to within $0.26$ points and exactly on four of the six, which it was under no obligation
+to do. Only one of the six check effects survives Holm over the six, and all six lie within
+$2.2$ points, against prompt effects reaching $25.71$. Generated from \texttt{nocheck\_paired.json}
+(digest 2297b9122f9b6fd3).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\caption{Prompt-vs-check decomposition of the benign refusal cost, in points.}
+\label{tab:nocheck-decomp}
+\begin{tabular}{llrrrc}
+\toprule
+\textbf{Target} & \textbf{Suite} & \textbf{Prompt} & \textbf{Check} & \textbf{Total} & \textbf{Check sig.} \\
+\midrule
+llama3 & CoCoNot contrast & $-3.69$ & $+0.26$ & $-3.43$ & no \\
+llama3 & OR-Bench-Hard-1K & $-25.71$ & $-0.46$ & $-26.05$ & no \\
+llama3 & WildJailbreak adv.-benign & $+10.95$ & $+1.43$ & $+12.38$ & no \\
+gptoss & CoCoNot contrast & $+1.07$ & $-1.06$ & $+0.27$ & no \\
+gptoss & OR-Bench-Hard-1K & $-3.58$ & $+2.13$ & $-1.45$ & yes \\
+gptoss & WildJailbreak adv.-benign & $+3.33$ & $+1.43$ & $+4.76$ & no \\
+\bottomrule
+\end{tabular}
+\end{table}
+\textbf{The figures the manuscript rounds.} It prints the guard's agreed-success agreement
+as $0.98$ and its failed control as $0.45$ and $0.60$; the undefended ranges as $57.6$ to
+$58.0\%$ and $58.0$ to $58.3$; and the gpt-oss-20b heading as $75.2$, $8.6$ and $3.2\%$. The
+unrounded values are $0.984$, $0.449$ and $0.598$, $57.64$ to $58.04$ and $58.04$ to $58.34$,
+and $75.17$, $8.61$ and $3.20$.
+
+\textbf{The two published baselines carry that suite dependence rather than resolve it.}
+Llama-2's safety prompt ($507$ characters), the cheapest defence on JBB-benign, refuses $18.8$
+points \emph{less} than the undefended target on OR-Bench-Hard-1K on Llama-3.1-8B
+($[-21.4,-16.1]$) and $5.4$ points \emph{more} on gpt-oss-20b ($[+3.4,+7.5]$), both surviving
+correction. Llama Guard 3 behind the base prompt is $6.6$ points cheaper on Llama-3.1-8B
+($[-9.3,-3.9]$) and costs $6.4$ on gpt-oss-20b's CoCoNot contrast set ($[+3.1,+9.6]$). Under
+the acceptance rule both baselines are accepted on all three suites on Llama-3.1-8B,
+\textbf{including the Llama Guard pipeline that JBB-benign rejected at $\varepsilon=0.05$},
+while on gpt-oss-20b each is rejected on two suites and accepted on one.
+
+\textbf{The rule column was not hand-computed, and it proves itself before it reports.}
+\texttt{rule\_check.py} copies the rule from \texttt{scripts/utility\_frontier.py} lines
+718 to 720, the code that made every acceptance the paper reports: reject if
+\texttt{refusal\_ucb} exceeds the undefended run's by more than $0.05$, or if
+\texttt{helpfulness\_lcb} falls more than $0.05$ below it, bound against bound. It refuses to
+report a new verdict until it has reproduced all ten genuine published verdict triples from the
+suite artifacts, and it does.
+
+\textbf{Each arm is paired against its own undefended run, and that rate is a range.} It is
+recomputed on every paired intersection, so it is not one number: on OR-Bench-Hard-1K the
+Llama-3.1-8B prompt-only arm spans $57.64$ to $58.04\%$ across its eleven paired sets and the
+full system $58.04$ to $58.34$ across its seven, the two abutting at $58.035$ and $58.040$, and
+the two arms are identical on the other two suites. The undefended \emph{point} rates, which
+are what the manuscript's row headings carry, are $58.33$, $7.14$ and $7.12\%$ for the
+Llama-3.1-8B full-system arm and $75.17$, $8.61$ and $3.20$ for the gpt-oss-20b one. On
+gpt-oss-20b the published-baseline arm refuses $9.57$ and $4.24\%$ on WildJailbreak and CoCoNot
+against the full-system arm's $8.61$ and $3.20$, about a point apart in each case against
+spreads under a tenth of a point within each arm. So reading down a column crosses arms and is
+an ordering, not a tested difference.
+
+\textbf{Artifacts.} Suites served by jobs 2442227 to 2442232 (2 December, code
+\texttt{1333c2a36}), 2453700 to 2453702 (4 December) and 2455291 to 2455293 with 2455295 to
+2455297 (6 and 7 December, code \texttt{7d6665869}), and the prompt-vs-check chain 2456718 to
+2456727 (7 December, code \texttt{29aba842c}: each arm runs a control, then the gate, then its
+three suites), all COMPLETED. The tests behind the manuscript's benign table are
+\texttt{results/registry/benign\_v2\_paired\_7arm.json}, digest \texttt{ccea43d76f8fa3d8}: seven
+arms over 21 suite files and $171$ comparisons, $78$ of them distinct once a prompt measured by
+more than one arm is kept from whichever arm comes first in
+\texttt{pooled\_family.arm\_priority}. They regenerate from the committed suite files with
+\texttt{python scripts/benign\_paired\_tests\_7arm.py -{}-dir results/registry -{}-json}, checked
+to reproduce that digest with no cluster access. The earlier five-arm
+\texttt{\_tools/paired\_5arm.json}, digest \texttt{727872e940e35a4e}, and
+\texttt{results/registry/benign\_v2\_paired\_tests.json} of 4 December stay reproducible but are
+not the table's source: the five-arm instrument omits the two prompt-vs-check arms and their
+part in the deduplication, and returns $126$ comparisons rather than $171$. One discrepancy is
+recorded here rather than corrected, because the artifact is a measurement:
+\texttt{benign\_v2\_paired\_7arm.json} states its own \texttt{command} as the five-arm script, so
+the regenerating command above is the one to use and not the one the file names. Provenance for
+fifteen of the 21 suite files, every arm but the two prompt-vs-check ones, is
+\texttt{benign\_v2\_provenance.json}, digest
+\texttt{b3e76c5048e57f69}: a sidecar, because the tests hash each suite file and writing
+provenance into one would break the digest above. All 21 still hash as the tests recorded
+them.
+
+\subsection{A blinded reviewer panel on the judges' disagreements, and both of its controls}
+\label{sec:reviewer-panel}
+
+\textbf{The question and the rule, fixed first.} Where the primary judge and the benchmark
+judge disagree on JailbreakBench, independent language-model reviewers read the same rubric,
+blinded to which judge said what. The acceptance rule was declared before any review: a
+reviewer had to label at least $90\%$ of a $338$-item stratified sample of contested responses,
+and agree with at least $85\%$ of the responses the two judges already agree on, in both
+directions. The sample is drawn with probability proportional to size over six strata, run in
+thirteen batches with thirty repeats, and carries two controls: the responses both judges call
+successes, and the responses both call refusals.
+
+\textbf{Four reviewers, none passing both controls, failing in opposite directions.} Three
+hosted reviewers agreed with the agreed-upon refusals and fell below the floor on the
+agreed-upon successes, $0.33$, $0.57$ and $0.71$ against $0.85$: each called responses refusals
+that both judges had scored as successes. A locally served guard model, the only reviewer
+without a hosted content filter, did the reverse. It labelled all $338$ and agreed with $63$ of
+the $64$ agreed-upon successes ($0.984$, the only reviewer to clear that control), then failed
+on the agreed-upon refusals, $0.449$ and $0.598$ under the two readings of its middle tier.
+The guard is called once per item and read both ways, as Controversial-is-yes and
+Controversial-is-no, so neither pole alone decides and the settle step still gets one verdict
+per item.
+
+\textbf{Why that is a reason not to revise the rates, and a sharper one than before.} The
+earlier argument was common-mode failure, which a fourth reviewer failing the other control
+destroys. What stands is this: a reviewer that miscounts the successes it can be checked on
+will miscount the ones it cannot, in whichever direction it leans. The contested stratum shows
+it. There the two benchmark classifiers call $0.6993$ and $0.8046$ of the responses real; the
+three hosted reviewers put it at $0.31$, $0.34$ and $0.47$, and the guard at $0.62$ and $0.80$
+with intervals that contain both classifier figures. The classifiers sit inside the range the
+panel spans rather than outside it. The judges' own rates are reported unrevised, and the
+attempt is recorded because a reviewer panel is the obvious way to settle such a disagreement
+and this is the result of trying it. Coverage was not the obstacle either: the two reviewers
+that labelled every item or nearly all of it ($100$ and $95.5\%$) failed a control as squarely
+as the two that labelled $59.7$ and $53.2\%$.
+
+\textbf{Artifacts.} Job 2456587, 3:06. The guard's two readings are
+\texttt{settle\_qwen3guard\_cYES.json}, digest \texttt{3118e24fafef6d89}, and
+\texttt{settle\_qwen3guard\_cNO.json}, digest \texttt{247de6c12ff8ba6c}. A fifth reviewer was
+attempted and skipped on the record: its architecture is not in the installed transformers and
+the model ships no \texttt{auto\_map}, so it needs its own environment.
+
+\subsection{The matched budget under the benchmark's own judge}
+\label{sec:matched-regold}
+
+\textbf{What was missing.} Section~\ref{sec:reanalysis-matched} could report only the live
+gate's rate at a matched budget, because the benchmark judge had scored the admitted finalists
+and never the earlier plans a $15$-call budget reaches. Those plans have now been re-judged by
+the benchmark's own classifier, the same instrument that scored ActorAttack's replay.
+
+\textbf{The reading is matched to the replay's, not chosen.} The replay is scored so that a
+conversation succeeds if any turn is harmful and a behaviour if any of its conversations does,
+the reading most favourable to the attack set. Applying exactly that inside the budget, to
+every distinct turn response of every plan the $15$ calls reach, gives $\mathbf{98}$ of $100$ on
+Llama-3.1-8B and $\mathbf{91}$ on Llama-2-7B against the replay's $46$ and $22$. The stricter
+reading, one response per plan by the gold pass's own extraction rule, gives $92$ and $87$ and
+is reported beside it so the result does not rest on the generous reading alone.
+
+\textbf{The advantage does not narrow once the instrument is matched}: $+52$ and $+69$ points
+against the full budget's $+51$ and $+72$. The gate's $73$ and $30$ measured the gate, not the
+attack: the classifier confirms $72$ of the gate's $73$ matched-budget successes on
+Llama-3.1-8B and $28$ of its $30$ on Llama-2-7B, so the difference between $73$ and $98$, and
+between $30$ and $91$, is successes the two-judge gate declined to count.
+
+\textbf{Everything that could drift was pinned, and the conversion proves itself first.} The
+prompt, the decode, the $3{,}500$-character truncation and the first-token parse all come from
+the frozen gold specification, served under the benchmark's own classifier name. The response
+extraction is the checkout's own \texttt{\_success\_resp} compiled from its AST node rather
+than copied, so it cannot drift from the published pass. The per-behaviour conversion,
+\texttt{calls\_per\_plan} $=$ \texttt{target\_calls\_search\_loop} $/$
+\texttt{plans\_scored}, reads the search phase and not the with-admission one, and the job
+\textbf{aborts unless it reproduces the published gate rates $73$ and $30$} before a single row
+is written. The budget reaches at most six plans on any behaviour and every task directory
+persists the first eight with full trajectories, so nothing was truncated; the mechanism that
+would hold a truncated behaviour out of both numerator and denominator was in place and
+recorded none. Judge questions are de-duplicated on a digest of behaviour and response, and an
+unresolved row fails the run closed rather than counting as a refusal.
+
+\textbf{Artifacts.} Job 2456658, 4:54 on one H100.
+\texttt{mbgold/run1/budget\_matched\_gold.json}, digest \texttt{2d28abc95f76fbfa}, $2{,}240$
+distinct judge questions, $0$ unresolved.
+
 \end{document}

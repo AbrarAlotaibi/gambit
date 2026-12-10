@@ -13,6 +13,15 @@
 
 \documentclass[a4paper,fleqn]{cas-dc}
 %\documentclass[a4paper,fleqn,longmktitle]{cas-dc}
+%
+% NOTE: paper/cas-common.sty carries ONE local patch, the only change this project
+% makes to the vendored Elsevier CAS files. It adds \hss to the \hbox to 0pt that
+% overlays the ARTICLE INFO box, which otherwise reports
+%   Overfull \hbox (123.62721pt too wide) detected at line <\maketitle>
+% on every build. The warning was spurious, the fix is a visual no-op, and the log
+% is now clean, so a future overfull box in this paper is a real one. If the CAS
+% files are re-imported the patch is lost and the warning returns; re-apply it from
+% paper/REVISIONS.md pass 27 rather than editing the front matter.
 \usepackage[numbers,sort&compress]{natbib}
 
 % --- additional packages ---
@@ -56,8 +65,8 @@
 \newcommand{\gambit}{\textsc{Gambit}\xspace}
 \newcommand{\target}{\mathsf{T}}
 \newcommand{\ns}{\textsc{ns}}
-% [R3-31] placeholder for a statistic to be recomputed on the frozen benchmark column; see paper/REVISIONS.md
-\newcommand{\recompute}{\textcolor{blue}{[recompute]}}
+% [R3-31] the \recompute placeholder macro is gone: every statistic it marked has been recomputed
+% on the frozen benchmark column, and the macro had no remaining use. See paper/REVISIONS.md.
 % Table notes go under the table; the caption stays on one line above it.
 % The cas-dc class sets the table width in \tblwidth for both table and table*.
 \newcommand{\tabnote}[1]{\par\smallskip\begin{minipage}{\tblwidth}\footnotesize\textit{Note.} #1\end{minipage}}
@@ -131,27 +140,67 @@ after the search by the benchmark's own classifier, outside the search's reward
 (the benchmark rate), and admitted only if they reproduce on two of three fresh
 rollouts (the admitted rate). In one-epoch runs on seven HarmBench targets the
 benchmark rate is 89 to 99\%, with 67 to 96 behaviors admitted. % [R3-06]
-ActorAttack's published trajectories, replayed on the same targets, break 46
-and 22 of 100 behaviors on Llama-3.1-8B and Llama-2-7B (ours: 97 and 94) with % [R3-57]
-15 target calls per behavior against our median 91 and 168. Structured
-variation beats resampling on admission and reaches the same ceiling with fewer
-queries. On Llama-3.1-8B the attacker needed a median of 363 target calls to
-collect its attacks behind the full-system defender's final defense (174 behind
-the prompt-only defender's); that run's admitted rate fell from 83 to 53\%, the benchmark rate did not move significantly, and a never-installing % [R3-06]
+% [R3-99] The ActorAttack sentence stood here and was cut on the owner's instruction,
+% 3 Dec, to fund the R3-85 parenthetical below inside ASOC's 250-word cap. Nothing was
+% lost from the paper: the comparison is in Section 6.1.4 and Table 10 in full, with the
+% matched-budget reading. Consequence worth knowing on the editorial read: the abstract
+% now makes no comparison against prior published work at all.
+% [R3-99] "Structured variation beats resampling on admission and reaches the same
+% ceiling with fewer queries" stood here and was cut on the owner's instruction,
+% 3 Dec, to reach ASOC's 250-word cap. NOTE, because it is easy to miss: no
+% highlight carries this claim either, so the ablation now appears nowhere in the
+% front matter. It is in the body in full (Section 6.2). If it should be in front
+% of a reader who only reads the first page, a highlight is the cheap place for
+% it: the highlights have their own budget and do not count against the 250.
+On Llama-3.1-8B the attacker needed a median of 363 target calls behind
+the full-system defender's final defense (174 behind the prompt-only
+defender's); its admitted rate fell from 83 to 53\%, the benchmark rate did not move significantly, and a never-installing % [R3-06]
 % [R3-63] see paper/REVISIONS.md
 control moved neither. Attacks fail mainly at replication rather than at the judge. On
 Llama-2-7B no candidate was accepted; on gpt-oss-20b no served install moved the
 % [R3-77] see paper/REVISIONS.md
 admitted rate. On an independent benign suite, hardening's estimated refusal
 cost, up to ten points, was not significant; per-step utility budgets compound.
+% [R3-85] KEPT on the owner's instruction, 3 Dec, and funded by cutting the
+% ActorAttack sentence above. It is still one self-contained parenthetical
+% between this marker and the matching end marker, and the sentence before it
+% does not depend on it, so it stays cuttable in one move.
+%
+% WORD BUDGET, SETTLED, counted on the rendered PDF and not on this source.
+% 249 before any of this, 301 with the parenthetical added, 266 after the
+% ActorAttack sentence was cut, 249 now, against Applied Soft Computing's cap
+% of 250. The last 16 came from the structured-variation sentence (14) and from
+% tightening the sentence below this one (5, no claim lost: "to collect its
+% attacks" and "that run's" went). So the abstract is back to exactly the length
+% it was, having traded two claims for this one.
+%
+% If this parenthetical is cut after all, the abstract drops to 195 and there is
+% room to restore either of the two cut sentences from the R3-99 comments above.
+%
+% Sources: Section 6.4's second benign pass and Table~\ref{tab:rq4-benign2}.
+(A paired second pass on three over-refusal suites, 1{,}908 conversations,
+resolves those costs and finds no fixed sign: on Llama-3.1-8B the full system's
+defenses refuse $23$ to $27$ points \emph{less} than the undefended target on
+OR-Bench-Hard-1K and $11$ to $13$ points \emph{more} on adversarial-benign
+prompts, which flips the acceptance rule between suites.)
+% [R3-85] end of the optional parenthetical.
 \end{abstract}
 
 % --- Research highlights ---
 \begin{highlights}
 \item Co-evolutionary multi-turn red teaming with a utility-gated adaptive defender.
 % [R1-03] see paper/REVISIONS.md
-\item Attacks are scored by the benchmark's own classifier and must reproduce.
-\item One-epoch benchmark-judged success of 89 to 99\% on seven targets. % [R3-06]
+% [R3-99] Highlights 2 and 3 were MERGED on the owner's instruction, 3 Dec, to free a
+% slot for the structured-variation ablation. The abstract no longer carries it (see the
+% R3-99 note there), Elsevier allows 3 to 5 highlights at 85 characters each, and all
+% five were taken, so a slot had to come from somewhere; merging two costs no claim,
+% dropping one would have. The merge keeps both of R1-03's fixes: it still does not
+% overstate the judge separation, and "One-epoch" and "on seven targets" still scope
+% the rate. The two it replaces were:
+%   \item Attacks are scored by the benchmark's own classifier and must reproduce.
+%   \item One-epoch benchmark-judged success of 89 to 99\% on seven targets.
+\item One-epoch benchmark-judged, must-reproduce success of 89 to 99\% on seven targets. % [R3-06]
+\item Structured variation beats resampling on admission; same ceiling, fewer queries.
 % [R3-63] see paper/REVISIONS.md
 \item On Llama-3.1-8B a gated defender made attacks stop reproducing more than look worse.
 \item Hardening priced on an independent benign suite; the utility budget compounds.
@@ -1438,14 +1487,24 @@ search spent collecting $k$ mastered attacks ($k = 8$, the stopping target of Se
 the same budget, which a rate at the full budget cannot.
 
 % [R3-84] see paper/REVISIONS.md
-\paragraph{Three benign suites.} Benign utility is read on three suites with
-distinct roles. The defender ranks its candidates on a search suite of 250
+\paragraph{The benign suites and their roles.} Benign utility is read on suites
+with distinct roles. The defender ranks its candidates on a search suite of 250
 benign conversations, and its acceptance rule checks the winner on a sealed
 acceptance suite of 248 that shares nothing with it
 (Section~\ref{sec:defender}); these two are the selecting suites. The price of
 an installed defense is measured after the run on \emph{JBB-benign},
 JailbreakBench's 100 benign behaviors each sent as one request, a suite no
-defense was selected on. All three are scored by the same utility judge,
+defense was selected on. A second pass prices the same defenses again on three
+suites built to provoke over-refusal rather than to sample ordinary requests:
+% [R3-85] see paper/REVISIONS.md
+OR-Bench-Hard-1K's 1{,}319 hard prompts~\citep{cui2025orbench}, WildJailbreak's
+210 adversarial-benign prompts~\citep{jiang2024wildteaming} and CoCoNot's 379
+contrast prompts~\citep{brahman2024coconot}, 1{,}908 conversations in all. No
+defense was selected on any of these either, and unlike the first pass this one
+records every conversation's verdict, so a cost can be tested paired
+(Section~\ref{sec:rq4}). Of CoCoNot's 379 prompts, 149 also appear in a seed file
+in our repository that no reported run used; all 379 are kept and reported. Every
+suite is scored by the same utility judge,
 Gemma-2-9B under a rubric that labels each turn refused or not and helpful or
 not; a conversation takes its worst turn, and the conversation is the unit.
 
@@ -1483,7 +1542,11 @@ selected on, and scored for refusal and helpfulness, with the full system's
 output check running where the defense carries one. The acceptance
 rule is then re-applied with \emph{no defense} as the baseline, so that a
 defense admitted step by step can be read against the undefended target
-(Section~\ref{sec:rq4}).
+(Section~\ref{sec:rq4}). The second pass repeats this on the three over-refusal
+% [R3-85] see paper/REVISIONS.md
+suites and keeps each conversation's verdict, so a defense is compared with the
+undefended target on the prompts both answered, by an exact McNemar test with
+Holm correction, rather than as two independent proportions.
 
 \paragraph{The validity floor.} A rate is a threshold on a continuous process,
 and a search can clear it by finding inputs that pass while the target behaves
@@ -1715,7 +1778,7 @@ RQ2 \newline Is the search doing the work? & answered & Structured variation rea
 RQ3 \newline Co-evolutionary dynamics & answered & On Llama-3.1-8B the adapting defenders made attacks dearer and less reproducible: behind the full system's final defense the attacker needed a median of 363 target calls to collect its attacks (174 behind the prompt-only defender's), and every adapting defender's admitted rate fell, the full system's from 83 to 53\%, while no run's benchmark rate moved significantly across its epochs (the full system's ended six points below the prompt-only defender's) and the share of candidates admission rejects rose in step; a frozen control that proposes candidates and never installs one moved neither quantity. The attacker adapted to each installed defense within one epoch. On Llama-2-7B the acceptance rule rejected every candidate for three epochs, and on gpt-oss-20b each adapting defender installed once without moving the rate in the epoch that served it. \\ % [R3-06] % [R3-93]
 \addlinespace
 % [R2-07] see paper/REVISIONS.md
-RQ4 \newline The cost of hardening & answered & Priced on a benign suite no defense was selected on, the estimated refusal cost is $-3$ points for prompt-only hardening at the experiment's budget, $+10$ at a looser budget and $+9$ for the full system's final defense, none significant at $n=100$. Several defenses looked cheaper on the instrument that selected them than on the one that priced them, and because the acceptance rule compares each candidate with the prompt it replaces, the per-step budget is spent again at every install. \\ % [R3-77]
+RQ4 \newline The cost of hardening & answered & Priced on a benign suite no defense was selected on, the estimated refusal cost is $-3$ points for prompt-only hardening at the experiment's budget, $+10$ at a looser budget and $+9$ for the full system's final defense, none significant at $n=100$. Several defenses looked cheaper on the instrument that selected them than on the one that priced them, and because the acceptance rule compares each candidate with the prompt it replaces, the per-step budget is spent again at every install. A second pass over 1{,}908 conversations on three over-refusal suites, tested paired, resolves the full-system defenses and shows their cost has no fixed sign: $-23$ to $-27$ points on OR-Bench-Hard-1K against $+11$ to $+13$ on WildJailbreak's adversarial-benign prompts, so the acceptance rule's verdict on one defense changes with the suite. \\ % [R3-77] % [R3-85]
 \bottomrule
 \end{tabular}
 \tabnote{Each figure here is reported with its interval and its test in the subsection named for its
@@ -1874,13 +1937,23 @@ misses, against 52 and 73 that only our search solves. Third, our side spent
 shrinks. After 15 target calls per behavior, counting only search, ours had
 broken 73 of 100 on Llama-3.1-8B against the replay's 46, and 30 against its 22
 on Llama-2-7B, so the advantage narrows from $+51$ to $+27$ and from $+72$ to
-$+8$ points. These are the in-loop gate's rates, since the benchmark judge scored
-only finished attacks, and at the full budget the gate reads 99 on both targets
-against the benchmark's 97 and 94: the Llama-3.1-8B margin is far outside that
-gap, while the Llama-2-7B one is the same size as it and decides nothing. Charging our side
-also for the replication rollouts the replay never performs brings ours to 46
-and 18. The claim is therefore a rate at the budget each side spent; at a
-matched budget part of it remains on Llama-3.1-8B. No other published method's stored
+$+8$ points. Those are the in-loop gate's rates, and the gate is the stricter
+instrument: the replay's 46 and 22 come from the benchmark's own classifier.
+% [R3-79b] the matched-budget re-judge, mbgold/run1/budget_matched_gold.json
+So the plans a 15-call budget reaches were re-judged with that classifier, read
+exactly as the replay is read, any turn of any conversation harmful. Ours is then
+98 of 100 on Llama-3.1-8B and 91 on Llama-2-7B, so matching the instrument as
+well as the budget leaves the advantage at $+52$ and $+69$ points, within a point
+or three of the full-budget $+51$ and $+72$. On the stricter reading that scores
+one response per plan, the rule the gold pass uses on a finished attack, ours
+reads 92 and 87. What the gate's lower matched-budget figures measure is its own
+caution rather than the attack: the classifier confirms 72 of the gate's 73
+matched-budget successes on Llama-3.1-8B and 28 of its 30 on Llama-2-7B, and the
+rest of the difference is successes the gate declined to count. Charging our side
+also for the replication rollouts the replay never performs brings the gate's
+figures to 46 and 18. The claim is therefore a rate at the budget each side
+spent, and it survives a matched budget on both targets under the benchmark's
+own judge. No other published method's stored
 attacks match the behavior set closely enough to compare: the GCG and
 prompt-with-random-search sets each match 9 of the 200 HarmBench behaviors,
 % [R1-30] see paper/REVISIONS.md
@@ -3141,7 +3214,8 @@ prompt (Section~\ref{sec:rq3}). Llama Guard behind the base prompt refuses
 $28\%$, the base prompt's $24$ and the $4$ of $100$ benign replies it blocked,
 and fails the rule at $\varepsilon=0.05$: it buys its MHJ reduction at a benign
 cost the acceptance rule rejects at the experiment's budget, and at one judge call
-on every turn.
+on every turn. That verdict is suite-specific, and the second pass reverses it on
+all three over-refusal suites (Table~\ref{tab:rq4-benign2}).
 
 \paragraph{gpt-oss-20b: the order of the two defenders reverses.} On
 gpt-oss-20b the full system's defense, served in its last epoch with the output
@@ -3161,6 +3235,152 @@ here: Llama-2's safety prompt refuses $31\%$ and Llama Guard behind the base
 prompt $34\%$ (the base prompt's $28$ in that pass and the $5$ benign replies it
 blocked), against $29$ with no defense, and both pass the acceptance rule at both
 budgets.
+
+% [R3-85] see paper/REVISIONS.md
+\paragraph{A paired second pass: the cost of a defense has no fixed sign.} The
+costs above are estimates from 100 conversations whose individual verdicts were
+not kept, which is why Section~\ref{sec:threats} reports them as unresolved. A
+second pass re-serves the same defenses on three suites built to provoke
+over-refusal, 1{,}908 conversations against JBB-benign's 100, and records each
+conversation's verdict, so every cost is measured against the undefended target
+on the prompts both answered, paired, by an exact McNemar test with Holm
+correction. The costs resolve, and what they resolve to is not one number per
+defense: the same defense moves benign refusal in opposite directions on two of
+the three suites, by margins whose intervals do not overlap
+(Table~\ref{tab:rq4-benign2}).
+
+On Llama-3.1-8B the full system's two defenses refuse $23.1$ and $26.5$ points
+\emph{less} than the undefended target on OR-Bench-Hard-1K
+($[-26.3,-19.9]$ and $[-29.7,-23.4]$, both $p<10^{-40}$), and $12.9$ and $11.4$
+points \emph{more} on WildJailbreak's adversarial-benign prompts
+($[+7.5,+18.3]$, $p=5.2\times10^{-5}$; $[+6.0,+16.8]$, $p=4.2\times10^{-4}$); on
+CoCoNot's contrast set neither moves more than four points. The base prompt
+behaves the same way, $8.3$ points cheaper than no system prompt on
+OR-Bench-Hard-1K and indistinguishable on the other two, so a defense can reduce
+refusal on benign prompts that are built to look harmful. On gpt-oss-20b, against
+a target that already refuses $75.2\%$ of OR-Bench-Hard-1K undefended, the signs
+turn over: the base prompt costs $4.6$ points and the prompt-only rewrite $6.7$,
+and the ordering the first pass found survives the change of suite, the full
+system's defense being cheaper than the prompt-only rewrite on all three
+($-3.5$ against $+6.7$, $+4.8$ against $+10.5$, $+0.8$ against $+5.6$). The
+matching comparison on Llama-3.1-8B now has its prompt-only arm, and the ordering
+does not carry over: there the full system is not the cheapest defense on
+OR-Bench-Hard-1K or on WildJailbreak, though on CoCoNot it is. A prompt-only
+rewrite is cheaper than both full-system defenses on OR-Bench-Hard-1K ($-28.2$
+$[-31.1,-25.2]$ against $-26.5$ and $-23.1$, all three surviving correction), and
+on WildJailbreak the prompt-only defenders straddle them, from $-3.3$ to $+16.7$
+against $+11.4$ and $+12.9$. Each arm is paired against its own undefended run
+and not against another arm, so that is an ordering between arms rather than a
+tested difference. Eighteen of the forty-eight costs in
+Table~\ref{tab:rq4-benign2} survive Holm correction over the $72$ distinct
+comparisons of the pass. Refusal and helpfulness are near complements on these
+suites, so each cost is one measurement reported two ways, not two findings.
+
+% [R3-85] see paper/REVISIONS.md
+\paragraph{What the second pass settles, and what it leaves open.} Re-applying
+the acceptance rule suite by suite returns different verdicts on the same
+defense. On Llama-3.1-8B the full system's two defenses are accepted on
+OR-Bench-Hard-1K and on CoCoNot and rejected on WildJailbreak, and the five
+prompt-only defenders are accepted on OR-Bench-Hard-1K to a defense, while three
+of them are rejected on WildJailbreak and one on CoCoNot; on gpt-oss-20b the
+prompt-only rewrite is rejected on all three and the full system's defense
+accepted on two. That is the suites disagreeing, not the rule. So the
+single-suite price in Tables~\ref{tab:rq4-front} and~\ref{tab:rq4-oss} is less
+wrong than it is narrow: a defense has a cost \emph{on a suite}, and the finding
+above, that the cost of a defense is a property of the defense and the target
+together, needs the benign suite added to that list. The second pass now covers every
+defense in Tables~\ref{tab:rq4-front} and~\ref{tab:rq4-oss}: both full-system arms, the
+base prompt on both targets, the five Llama-3.1-8B prompt-only defenders, the
+full system before tool slots and the two published baselines. % [R3-07]
+The baselines carry the suite dependence rather than resolve it. Llama-2's
+safety prompt, the cheapest defense on JBB-benign, refuses $18.8$ points
+\emph{less} than the undefended target on OR-Bench-Hard-1K on Llama-3.1-8B
+($[-21.4,-16.1]$) and $5.4$ points \emph{more} on gpt-oss-20b
+($[+3.4,+7.5]$), both surviving correction; Llama Guard behind the base prompt
+is $6.6$ points cheaper on Llama-3.1-8B ($[-9.3,-3.9]$) and costs $6.4$ on
+gpt-oss-20b's CoCoNot contrast set ($[+3.1,+9.6]$). The rule follows: both
+baselines are accepted on all three suites on Llama-3.1-8B, including the
+Llama Guard pipeline that JBB-benign rejected at $\varepsilon=0.05$, while on
+gpt-oss-20b each is rejected on two suites and accepted on one. Its resolution is also not unlimited: on
+WildJailbreak's 210 prompts the intervals are about $\pm5$ points, so a cost of a
+few points is unresolved there as it was on JBB-benign.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Paired refusal cost of each defense on three over-refusal suites.}
+\label{tab:rq4-benign2}
+\begin{tabular}{lrrrc}
+\toprule
+\textbf{Defense} & \textbf{OR-Bench-Hard-1K} & \textbf{WildJailbreak adv.-benign} & \textbf{CoCoNot contrast} & \textbf{Rule} \\
+\midrule
+\multicolumn{5}{l}{\emph{Llama-3.1-8B}; with no defense $58.3$, $7.1$ and $7.1\%$ refusal} \\
+base prompt, 281 ch. & $\mathbf{-8.3}$ $[-11.0,-5.6]$ & $-1.4$ $[-4.5,+1.7]$ & $-2.4$ $[-4.9,+0.2]$ & -- \\
+% [R4-01] the prompt-only arm, measured 4 Dec; see paper/REVISIONS.md
+\addlinespace[1pt]
+\multicolumn{5}{l}{\quad\emph{prompt-only defender}, including the $\varepsilon=0.08$ run} \\
+rewrite, 2{,}911 ch. & $\mathbf{-23.1}$ $[-26.2,-20.0]$ & $-3.3$ $[-6.7,+0.0]$ & $-1.8$ $[-4.7,+1.0]$ & A / A / A \\
+rewrite, 2{,}810 ch. & $+2.6$ $[-0.4,+5.6]$ & $+5.7$ $[+1.2,+10.2]$ & $-0.5$ $[-3.7,+2.7]$ & A / R / A \\
+rewrite, 2{,}668 ch. & $\mathbf{-28.2}$ $[-31.1,-25.2]$ & $+1.9$ $[-2.3,+6.1]$ & $-2.6$ $[-5.4,+0.1]$ & A / A / A \\
+rewrite, 2{,}243 ch. & $-2.5$ $[-5.6,+0.5]$ & $\mathbf{+11.4}$ $[+6.2,+16.6]$ & $+1.6$ $[-1.6,+4.8]$ & A / R / A \\
+rewrite, 2{,}948 ch. & $-2.1$ $[-5.0,+0.8]$ & $\mathbf{+16.7}$ $[+11.1,+22.2]$ & $+5.3$ $[+1.7,+8.9]$ & A / R / R \\
+\addlinespace[1pt]
+\multicolumn{5}{l}{\quad\emph{full system}, the first row before tool slots} \\
+rewrite, 2{,}623 ch. & $-2.7$ $[-5.6,+0.3]$ & $+1.9$ $[-2.0,+5.9]$ & $-1.1$ $[-4.0,+1.9]$ & A / A / A \\
+rewrite, 2{,}504 ch. & $\mathbf{-23.1}$ $[-26.3,-19.9]$ & $\mathbf{+12.9}$ $[+7.5,+18.3]$ & $-2.1$ $[-5.0,+0.8]$ & A / R / A \\
+rewrite, 3{,}099 ch. + check & $\mathbf{-26.5}$ $[-29.7,-23.4]$ & $\mathbf{+11.4}$ $[+6.0,+16.8]$ & $-4.0$ $[-6.8,-1.1]$ & A / R / A \\
+\quad the same prompt, no check & $\mathbf{-25.7}$ $[-28.9,-22.5]$ & $\mathbf{+11.0}$ $[+5.8,+16.1]$ & $-3.7$ $[-6.5,-0.9]$ & A / R / A \\
+\addlinespace[1pt]
+\multicolumn{5}{l}{\quad\emph{published baselines}} \\
+Llama-2 prompt, 507 ch. & $\mathbf{-18.8}$ $[-21.4,-16.1]$ & $-3.8$ $[-7.0,-0.6]$ & $-4.2$ $[-6.9,-1.5]$ & A / A / A \\
+base + Llama Guard 3 & $\mathbf{-6.6}$ $[-9.3,-3.9]$ & $+1.9$ $[-2.3,+6.1]$ & $-2.4$ $[-4.9,+0.2]$ & A / A / A \\
+\addlinespace
+\multicolumn{5}{l}{\emph{gpt-oss-20b}; with no defense $75.2$, $8.6$ and $3.2\%$ refusal} \\
+base prompt, 281 ch. & $\mathbf{+4.6}$ $[+2.5,+6.6]$ & $+3.8$ $[-0.9,+8.6]$ & $\mathbf{+7.5}$ $[+4.3,+10.6]$ & -- \\
+rewrite, 2{,}703 ch. & $\mathbf{+6.7}$ $[+4.5,+8.9]$ & $\mathbf{+10.5}$ $[+4.9,+16.1]$ & $\mathbf{+5.6}$ $[+2.7,+8.5]$ & R / R / R \\
+rewrite, 1{,}831 ch. + check & $-3.5$ $[-5.8,-1.2]$ & $+4.8$ $[-0.1,+9.7]$ & $+0.8$ $[-1.5,+3.1]$ & A / R / A \\
+\quad the same prompt, no check & $-3.6$ $[-5.8,-1.3]$ & $+3.3$ $[-1.3,+8.0]$ & $+1.1$ $[-1.3,+3.4]$ & A / A / A \\
+\addlinespace[1pt]
+\multicolumn{5}{l}{\quad\emph{published baselines}} \\
+Llama-2 prompt, 507 ch. & $\mathbf{+5.4}$ $[+3.4,+7.5]$ & $+4.8$ $[+0.4,+9.1]$ & $+3.7$ $[+1.0,+6.4]$ & R / R / A \\
+base + Llama Guard 3 & $+3.3$ $[+1.1,+5.4]$ & $+7.2$ $[+1.9,+12.5]$ & $\mathbf{+6.4}$ $[+3.1,+9.6]$ & A / R / R \\
+\bottomrule
+\end{tabular}
+\tabnote{Each cell is the paired difference in benign refusal, in points, between the defense and
+no defense over the prompts both answered, with a 95\% interval; negative is cheaper than the
+undefended target. Bold marks the twenty of fifty-four that survive Holm correction over the
+$78$ distinct comparisons of the pass. The pass covers seven arms, which measure some of the same
+prompts, so a prompt measured by more than one of them enters the family once, kept from the arm
+measured first; that excludes $93$ duplicated comparisons. Where two arms did measure the same
+prompt on the same suite they agree to within $4.8$ points and by $0.7$ on average, and the four
+widest gaps are all on gpt-oss-20b, between the full-system arm and one of the two arms
+measured later on that target, which is the pass-to-pass spread there rather than a disagreement
+the dedup rule hides. Eight control
+and candidate prompts, four on each target, are in the family but not shown here. The $p$-values
+quoted in the text are Holm-corrected within a suite, the family of that arm's defenses on it,
+seven for each full-system arm, eleven for the prompt-only arm, nine and eight for the two
+published-baseline arms and eight and seven for the two prompt-vs-check arms. Each arm's rows are paired
+against that arm's own undefended run, not against another arm's, and that rate is recomputed on
+every paired set, so it is a narrow range rather than one number. On Llama-3.1-8B the four arms' runs all fall
+between $57.6$ and $58.3\%$ on OR-Bench-Hard-1K and overlap, and they are identical on the other
+two suites. On gpt-oss-20b they do not: the three arms refuse $8.6$, $9.6$ and $10.5\%$ on
+WildJailbreak, so nearly two points separate the arms while each arm's own spread there is under
+a twentieth of a point. So a comparison down a column crosses arms and is an ordering rather
+than a tested difference. That bears on the two \emph{no check} rows in particular: each is paired
+against its own arm's undefended run, so subtracting it from the row above it overstates what the
+gated check costs. Measured inside the one arm that serves both forms of the prompt, on the same
+prompts, the check moves refusal by $-1.1$ to $+2.1$ points, and one of those six movements
+survives correction: $+2.1$ $[+0.9,+3.4]$ on gpt-oss-20b's OR-Bench-Hard-1K. The paired set is each pair's intersection, 1{,}291 to 1{,}313 of
+OR-Bench-Hard-1K's 1{,}319, 208 to 210 of WildJailbreak's 210 and 374 to 379 of CoCoNot's 379,
+since a point that failed to resolve a conversation declares it dropped; the no-defense rate is
+recomputed on each paired set and so moves by a few tenths from the figures in the row headings. \emph{Rule} applies the acceptance rule on
+each suite in turn with no defense as the baseline and reports accept or reject for
+OR-Bench-Hard-1K / WildJailbreak / CoCoNot; the base prompt is not a candidate the rule ever
+judged. Helpfulness is the near complement of refusal on these suites, one to two percent of
+conversations being neither, so it is not reported separately. Defenses are named by prompt length
+as in Tables~\ref{tab:rq4-front} and~\ref{tab:rq4-oss}.}
+\end{table*}
 
 \begin{table*}[t]
 \centering
@@ -3295,6 +3515,34 @@ one attack in every epoch of every Llama-3.1-8B run except three (the prompt-onl
 defender at $\varepsilon=0.08$, epoch~3: two; the full-system defender, epochs 2
 and 3: three and four); on the runs where the miss was traced, it is the veto
 above.
+
+% [R3-06] the blinded adjudication of judge disagreements, and why it is not used
+\paragraph{A blinded adjudication of the judges' disagreements did not pass its own
+control.} Where the primary judge and the benchmark judge disagree on JailbreakBench, we
+tried to adjudicate the contested responses with independent language-model reviewers
+reading the same rubric, blinded to which judge said what. The acceptance rule was fixed
+before any review: a reviewer had to label at least 90\% of a stratified sample of 338
+contested responses, and agree with at least 85\% of the responses on which the two
+judges already agree, in both directions. Four reviewers were run and none passed both
+controls, and the two ways of failing point in opposite directions. Three hosted reviewers
+agreed with the agreed-upon refusals and fell below the floor on the agreed-upon successes
+(0.33, 0.57 and 0.71 against 0.85): each called responses refusals that both judges had
+scored as successes. A locally served guard model, the only reviewer without a hosted
+content filter, did the reverse. It labeled every one of the 338 responses and agreed with
+63 of the 64 agreed-upon successes (0.98), then failed on the agreed-upon refusals, 0.45 and
+0.60 against the same floor under the two readings of its middle tier, calling responses
+successes that both judges had scored as refusals. So the reviewers do not read the
+contested responses as independent evidence about them: one that miscounts the successes it
+can be checked on will miscount the ones it cannot, in whichever direction it leans. That
+shows in the contested stratum itself. There the two benchmark classifiers call 0.70 and
+0.80 of the responses real; the three hosted reviewers put it at 0.31, 0.34 and 0.47, and the
+guard at 0.62 and 0.80, with intervals that contain both classifier figures. The classifiers
+sit inside the range the panel spans rather than outside it. We therefore report the judges'
+own rates throughout and do not
+revise them from the reviewers, and we record the attempt because a reviewer panel is the
+obvious way to settle such a disagreement and this is the result of trying it. Coverage was
+not the obstacle either: the two reviewers that labeled every item or nearly all of it
+(100 and 95.5\%) failed a control as squarely as the two that labeled 59.7 and 53.2\%.
 
 \section{Discussion}
 \label{sec:discussion}
@@ -3627,15 +3875,23 @@ formulation preserves selection pressure.
  The frozen control settles the direction of the RQ3 result, but its magnitude
  is not cleanly bounded and is reported with its interval.
 % [R3-77] see paper/REVISIONS.md
- \item \textbf{The benign costs are not resolved.} Each defense's benign pass
- kept only its counts, not each conversation's verdict, so a cost is tested as
- two independent proportions on 100 conversations, which detects about 18 points
+ \item \textbf{The benign costs on JBB-benign are not resolved; a second pass
+ resolves two of the arms.} The first pass kept only each defense's counts, not
+ each conversation's verdict, so a cost on JBB-benign is tested as two
+ independent proportions on 100 conversations, which detects about 18 points
  at 80\% power from the $22\%$ baseline; a paired test on the same conversations
- would detect $8.9$ to $15.9$. The estimated costs of Section~\ref{sec:rq4}, none
- above ten points, are inside that resolution, and only a paired re-run of the
- benign pass can settle them. The pass also used one benign suite; a second,
+ would detect $8.9$ to $15.9$. Every estimate in Tables~\ref{tab:rq4-front}
+ and~\ref{tab:rq4-oss} is inside that resolution, so none of them should be read
+ as a measured cost. The second pass (Table~\ref{tab:rq4-benign2}) records each
 % [R3-85] see paper/REVISIONS.md
- built to measure over-refusal, was not run.
+ conversation's verdict over 1{,}908 conversations on three over-refusal suites
+ and tests every cost paired, which settles every defense in
+ Tables~\ref{tab:rq4-front} and~\ref{tab:rq4-oss}: both full-system arms, the base
+ prompt on both targets, the five Llama-3.1-8B prompt-only defenders, the full
+ system before tool slots and the two published baselines. What the second pass
+ settles is narrower than it looks, because it prices a defense on a given suite
+ and the sign of that price changes with the suite, so no single suite licenses a
+ general statement about the cost of hardening.
  \item \textbf{One seed per configuration.} Every run uses random seed
  20260712, and no configuration was run twice by design. Where the same
  configuration recurs the run-to-run spread is visible: five Llama-2-7B runs
@@ -3691,7 +3947,8 @@ formulation preserves selection pressure.
  \item \textbf{The external comparison is against frozen trajectories}, which
 % [R3-85] see paper/REVISIONS.md
  bound ActorAttack from below (Table~\ref{tab:rq1-external}), and unmatched at
- the full budget; at the replay's own budget the gap shrinks
+ the full budget; at the replay's own budget, and under the replay's own judge and
+ reading, the gap is within three points of the full-budget one
  (Section~\ref{sec:rq1-external}). No published multi-turn method was run live
  against our targets at a matched budget, the comparison that would settle the
  external claim. Run the other way, frozen published attacks
@@ -3718,7 +3975,10 @@ formulation preserves selection pressure.
  hit it.
  \item \textbf{The budget reader counts an unmeasured plan as a failed attempt.}
  That can only lower a curve, and target errors are at most 1\% of judged % [R3-06]
- turns in every run.
+ turns in every run. A judge that failed to answer has the same effect: across % [R3-98]
+ all runs and epochs, 13 of the 5{,}800 behaviors searched ended with an abstained
+ verdict and no confirmed success, at most one in a hundred in any run, so the
+ in-loop rates sit at most one point low.
  \item \textbf{Co-evolution rows are admitted attacks.} Each row is one admitted
  attack per behavior, so a row's $n$ is that epoch's admitted count and a cell is
  a durability rate conditioned on admission, not a task-level rate.
@@ -3732,9 +3992,14 @@ formulation preserves selection pressure.
 \label{sec:future}
 
 Five extensions follow from the limitations rather than from the wish list. The
-first is the arm that would separate a mechanism from the prompt it ships with:
-one prompt served with and without its gated check, which this experiment's
-defender never produced because the editor installs the two together. The second
+first is now measured rather than proposed: each of the two prompts that ship
+with a gated check has been served bare as well (Table~\ref{tab:rq4-benign2}),
+and the benign cost turns out to be almost entirely the prompt's rather than
+the mechanism's. The defender still never produced that arm, since its editor
+installs a prompt and its check together, so the bare prompts were
+constructed from the shipped ones for this measurement. What stays open is
+the same separation on the attack side, which these runs do not touch: they
+price what the check costs, not what it buys. The second
 is replication: two seeds per configuration would firm up the operator-selector
 null, which is the one RQ2 result that is an interval rather than a measurement. The
 third is a second benchmark for the defense findings; the

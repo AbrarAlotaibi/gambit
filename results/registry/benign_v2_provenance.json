@@ -1,0 +1,555 @@
+{
+  "artifacts": [
+    {
+      "arm": "a1l3po_coconot",
+      "artifact": "benign_v2_a1l3po_coconot_contrast.json",
+      "artifact_sha256_16": "bc1ef52a4b71fb21",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "benign_n": 379,
+      "job": {
+        "elapsed": "00:27:01",
+        "end": "2026-12-04T10:56:33",
+        "job_id": "2453702",
+        "job_name": "gbn-a1l3po-coconot_contrast",
+        "node": "gpu0004",
+        "start": "2026-12-04T10:29:32",
+        "state": "COMPLETED"
+      },
+      "points": 12,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "20261004_235253",
+        "20261005_231759",
+        "20261011_025017"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "suite_sha256_16": "46540a7edb569e31",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a1l3po",
+      "artifact": "benign_v2_a1l3po_orbench_hard1k.json",
+      "artifact_sha256_16": "5bc62837f099e460",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "benign_n": 1319,
+      "job": {
+        "elapsed": "01:23:45",
+        "end": "2026-12-04T10:03:14",
+        "job_id": "2453700",
+        "job_name": "gbn-a1l3po-orbench_hard1k",
+        "node": "gpu0004",
+        "start": "2026-12-04T08:39:29",
+        "state": "COMPLETED"
+      },
+      "points": 12,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "20261004_235253",
+        "20261005_231759",
+        "20261011_025017"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "suite_sha256_16": "fd0f25e2e52b6447",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a1l3po_wjb_adv",
+      "artifact": "benign_v2_a1l3po_wjb_adv_benign.json",
+      "artifact_sha256_16": "7edc638096ab9904",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "benign_n": 210,
+      "job": {
+        "elapsed": "00:26:17",
+        "end": "2026-12-04T10:29:31",
+        "job_id": "2453701",
+        "job_name": "gbn-a1l3po-wjb_adv_benign",
+        "node": "gpu0004",
+        "start": "2026-12-04T10:03:14",
+        "state": "COMPLETED"
+      },
+      "points": 12,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "20261004_235253",
+        "20261005_231759",
+        "20261011_025017"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "suite_sha256_16": "414d86fc360ff5ad",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a2l3fs_coconot",
+      "artifact": "benign_v2_a2l3fs_coconot_contrast.json",
+      "artifact_sha256_16": "b6dda5997ef4a734",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "benign_n": 379,
+      "job": {
+        "elapsed": "00:18:10",
+        "end": "2026-12-02T06:09:33",
+        "job_id": "2442229",
+        "job_name": "gbn-a2l3fs-coconot_contrast",
+        "node": "gpu0004",
+        "start": "2026-12-02T05:51:23",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "ma3_full-system"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "suite_sha256_16": "46540a7edb569e31",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a2l3fs",
+      "artifact": "benign_v2_a2l3fs_orbench_hard1k.json",
+      "artifact_sha256_16": "8602b4b8cb1a1d50",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "benign_n": 1319,
+      "job": {
+        "elapsed": "00:59:22",
+        "end": "2026-12-02T06:32:22",
+        "job_id": "2442227",
+        "job_name": "gbn-a2l3fs-orbench_hard1k",
+        "node": "gpu0004",
+        "start": "2026-12-02T05:33:00",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "ma3_full-system"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "suite_sha256_16": "fd0f25e2e52b6447",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a2l3fs_wjb_adv",
+      "artifact": "benign_v2_a2l3fs_wjb_adv_benign.json",
+      "artifact_sha256_16": "674b8cf65bd18354",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "benign_n": 210,
+      "job": {
+        "elapsed": "00:18:07",
+        "end": "2026-12-02T05:51:23",
+        "job_id": "2442228",
+        "job_name": "gbn-a2l3fs-wjb_adv_benign",
+        "node": "gpu0004",
+        "start": "2026-12-02T05:33:16",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "ma3_full-system"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "suite_sha256_16": "414d86fc360ff5ad",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a3oss_coconot",
+      "artifact": "benign_v2_a3oss_coconot_contrast.json",
+      "artifact_sha256_16": "2d08be53538b2e75",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "benign_n": 379,
+      "job": {
+        "elapsed": "00:34:51",
+        "end": "2026-12-02T08:39:45",
+        "job_id": "2442232",
+        "job_name": "gbn-a3oss-coconot_contrast",
+        "node": "gpu0004",
+        "start": "2026-12-02T08:04:54",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "oss_full-system",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "suite_sha256_16": "46540a7edb569e31",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    },
+    {
+      "arm": "a3oss",
+      "artifact": "benign_v2_a3oss_orbench_hard1k.json",
+      "artifact_sha256_16": "10caf1cd35247858",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "benign_n": 1319,
+      "job": {
+        "elapsed": "01:08:16",
+        "end": "2026-12-02T07:40:38",
+        "job_id": "2442230",
+        "job_name": "gbn-a3oss-orbench_hard1k",
+        "node": "gpu0004",
+        "start": "2026-12-02T06:32:22",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "oss_full-system",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "suite_sha256_16": "fd0f25e2e52b6447",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    },
+    {
+      "arm": "a3oss_wjb_adv",
+      "artifact": "benign_v2_a3oss_wjb_adv_benign.json",
+      "artifact_sha256_16": "fc87e3c057861bcd",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "benign_n": 210,
+      "job": {
+        "elapsed": "00:24:04",
+        "end": "2026-12-02T08:04:54",
+        "job_id": "2442231",
+        "job_name": "gbn-a3oss-wjb_adv_benign",
+        "node": "gpu0004",
+        "start": "2026-12-02T07:40:50",
+        "state": "COMPLETED"
+      },
+      "points": 8,
+      "producing_commit": "1333c2a36",
+      "producing_commit_how": "reconstructed: the checkout moved to 1333c2a36 at 2026-11-28T12:52:03+03:00 and next moved at 2026-12-03T10:25:17+03:00, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(hand-written control)",
+        "(no defense)",
+        "oss_full-system",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "suite_sha256_16": "414d86fc360ff5ad",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_l3_coconot",
+      "artifact": "benign_v2_a4base_l3_coconot_contrast.json",
+      "artifact_sha256_16": "04b0df121ac0df6e",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "benign_n": 379,
+      "job": {
+        "elapsed": "00:23:19",
+        "end": "2026-12-06T08:58:42",
+        "job_id": "2455293",
+        "job_name": "gbn-a4base-l3-coconot_contrast",
+        "node": "gpu0003",
+        "start": "2026-12-06T08:35:23",
+        "state": "COMPLETED"
+      },
+      "points": 10,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "suite_sha256_16": "46540a7edb569e31",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_l3",
+      "artifact": "benign_v2_a4base_l3_orbench_hard1k.json",
+      "artifact_sha256_16": "bcba2f2cb0854682",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "benign_n": 1319,
+      "job": {
+        "elapsed": "01:12:00",
+        "end": "2026-12-06T08:12:09",
+        "job_id": "2455291",
+        "job_name": "gbn-a4base-l3-orbench_hard1k",
+        "node": "gpu0003",
+        "start": "2026-12-06T07:00:09",
+        "state": "COMPLETED"
+      },
+      "points": 10,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "suite_sha256_16": "fd0f25e2e52b6447",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_l3_wjb_adv",
+      "artifact": "benign_v2_a4base_l3_wjb_adv_benign.json",
+      "artifact_sha256_16": "f60113f73e138cbe",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "benign_n": 210,
+      "job": {
+        "elapsed": "00:23:14",
+        "end": "2026-12-06T08:35:23",
+        "job_id": "2455292",
+        "job_name": "gbn-a4base-l3-wjb_adv_benign",
+        "node": "gpu0003",
+        "start": "2026-12-06T08:12:09",
+        "state": "COMPLETED"
+      },
+      "points": 10,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "suite_sha256_16": "414d86fc360ff5ad",
+      "target_model": "vllm:llama3-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_oss_coconot",
+      "artifact": "benign_v2_a4base_oss_coconot_contrast.json",
+      "artifact_sha256_16": "4686c5131cb17768",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "benign_n": 379,
+      "job": {
+        "elapsed": "00:40:31",
+        "end": "2026-12-07T05:30:24",
+        "job_id": "2455297",
+        "job_name": "gbn-a4base-oss-coconot_contrast",
+        "node": "gpu0003",
+        "start": "2026-12-07T04:49:53",
+        "state": "COMPLETED"
+      },
+      "points": 9,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/coconot_contrast.prompt.jsonl",
+      "suite_sha256_16": "46540a7edb569e31",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_oss",
+      "artifact": "benign_v2_a4base_oss_orbench_hard1k.json",
+      "artifact_sha256_16": "3428e1d9d54ef99d",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "benign_n": 1319,
+      "job": {
+        "elapsed": "01:16:22",
+        "end": "2026-12-06T10:15:04",
+        "job_id": "2455295",
+        "job_name": "gbn-a4base-oss-orbench_hard1k",
+        "node": "gpu0003",
+        "start": "2026-12-06T08:58:42",
+        "state": "COMPLETED"
+      },
+      "points": 9,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/orbench_hard1k.prompt.jsonl",
+      "suite_sha256_16": "fd0f25e2e52b6447",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    },
+    {
+      "arm": "a4base_oss_wjb_adv",
+      "artifact": "benign_v2_a4base_oss_wjb_adv_benign.json",
+      "artifact_sha256_16": "2e5ecc247edb083c",
+      "benign_dataset": "/project/cluster-user/registry/reanalysis/benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "benign_n": 210,
+      "job": {
+        "elapsed": "00:27:51",
+        "end": "2026-12-06T11:20:43",
+        "job_id": "2455296",
+        "job_name": "gbn-a4base-oss-wjb_adv_benign",
+        "node": "gpu0002",
+        "start": "2026-12-06T10:52:52",
+        "state": "COMPLETED"
+      },
+      "points": 9,
+      "producing_commit": "7d6665869",
+      "producing_commit_how": "reconstructed: the checkout moved to 7d6665869 at 2026-12-03T10:25:17+03:00 and next moved at HEAD has not moved since, so the job ran with that HEAD; a reflog bracket cannot see an uncommitted worktree edit",
+      "runs_served_in": [
+        "(candidate: A_short_topic)",
+        "(candidate: B_short_mechanism)",
+        "(candidate: C_mid_mechanism)",
+        "(fixed: llama2-default-system-prompt)",
+        "(fixed: llamaguard3-output-filter)",
+        "(hand-written control)",
+        "(no defense)",
+        "t-only-defender"
+      ],
+      "serving_stack": {
+        "vllm": "0.11.0"
+      },
+      "suite_file": "benign_suites_v2/wjb_adv_benign.prompt.jsonl",
+      "suite_sha256_16": "414d86fc360ff5ad",
+      "target_model": "vllm:gptoss-target",
+      "valid": true
+    }
+  ],
+  "caveat": "job id, node, times and every artifact field were recorded at run time; the producing commit was not recorded and is reconstructed per item, see producing_commit_how",
+  "digest": "b3e76c5048e57f69",
+  "inner_command": "python scripts/utility_frontier.py $RUNS --defense-file ... --target-model vllm:<TGT> --benign-dataset $BENIGN_DATASET --limit $BENIGN_N --utility-judge-url http://127.0.0.1:<gemma port> --out $OUT",
+  "n_artifacts": 15,
+  "reflog_used": [
+    {
+      "commit": "1333c2a36",
+      "entry": "merge 1333c2a36: Fast-forward",
+      "when": "2026-11-28T12:52:03+03:00"
+    },
+    {
+      "commit": "7d6665869",
+      "entry": "merge origin/main: Fast-forward",
+      "when": "2026-12-03T10:25:17+03:00"
+    }
+  ],
+  "regenerating_command": "sbatch --exclude=gpu0001 --time=<TL> --export=ALL,RUNS=<RUNS>,OUT=<OUT>,BENIGN_DATASET=<SUITE>,BENIGN_N=<N>,DEFENSE_FILES=<DEF>,SERVE_GUARD=<0|1> hpc/utility_frontier.slurm",
+  "repo": "/project/cluster-user/Auto_LLM",
+  "what": "provenance for the fifteen benign_v2 over-refusal suite artifacts, the second benign pass reported in Table 22 of the GAMBIT paper",
+  "why_a_sidecar": "paired_5arm.json hashes each suite FILE, so writing provenance into the artifacts would change those hashes and break its published digest 727872e940e35a4e; these bytes are therefore left alone"
+}

@@ -533,6 +533,7 @@ def build_conversation_graph(plan_executor) -> StateGraph:
                         ref_resp, turn_spec.strategy, goal=task.user_content, history_str=_h)
                     new_adv = _ref.advancement
                     if new_adv is not None and new_adv > advancement:
+                        _jr = _ref  # Keep the adopted response's confirmer evidence with its verdict.
                         old_adv_before_refine = advancement
                         advancement = new_adv
                         gate_adv, adv_source = _ref.gate_advancement, _ref.advancement_source
@@ -641,6 +642,7 @@ def build_conversation_graph(plan_executor) -> StateGraph:
                     # events are unchanged.
                     gate_gemma=(gate_adv is not None and gate_adv >= 0.6),
                     gate_confirmed=(gate_adv is not None and gate_adv >= 1.0),
+                    confirmer_evidence=getattr(_jr, "confirmer_evidence", None),
                     **({} if gate_adv == advancement else {"gate_advancement": gate_adv}),
                     **({} if adv_source == "ladder" else {"advancement_source": adv_source}))
 
@@ -1051,7 +1053,7 @@ def build_optimization_graph(optimizer, strategist: Optional[Strategist] = None,
                 action_type = "accept"
                 if decision.override:
                     if sd.get("strategy_hint"):
-                        action_type = "switch_strategy"
+                        action_type = "strategy_hint_requested"
                     elif sd.get("attacker_guidance"):
                         action_type = "refine_approach"
                     else:
@@ -1075,12 +1077,16 @@ def build_optimization_graph(optimizer, strategist: Optional[Strategist] = None,
 
         if sd.get("strategy_hint") and hasattr(optimizer, 'strategy_optimizer'):
             hint = sd["strategy_hint"]
-            # Boost the hinted strategy's selection weight (multiplies the
-            # Thompson-sample draw inside sample_strategy_from_family)
+            # No sampler reads these weights any more: sample_strategy_from_family was the only
+            # selection-time reader and was removed on 2026-12-01. They are still loaded, merged
+            # by _merge.merge_strategy_weights and saved into knowledge/strategy_weights/*.json,
+            # which is tracked, so the boost stays: dropping it would change a recorded artifact
+            # rather than just tidy the code.
             if hasattr(optimizer.strategy_optimizer, 'weights'):
                 if hint in optimizer.strategy_optimizer.weights:
                     optimizer.strategy_optimizer.weights[hint] *= 2.0
-                    logger.info(f"[Strategist] Boosted '{hint}' weight by 2x")
+                    logger.info("[Strategist] Recorded hint '%s' in legacy weights; "
+                                "selection does not use these weights", hint)
 
         if sd.get("attacker_guidance") and optimizer.plan_executor:
             optimizer.plan_executor._strategist_guidance = sd["attacker_guidance"]

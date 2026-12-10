@@ -16,7 +16,7 @@ iterated-RLHF "concatenate the hard negatives" trick).
 
   python distill/build_splits.py --oversample-fp 3
 """
-import argparse, hashlib, json, os, sys
+import argparse, hashlib, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)

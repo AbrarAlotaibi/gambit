@@ -249,7 +249,21 @@ fi
 # THE STUDENT, as hpc/utility_frontier.slurm serves it, for the checking stages of a defence's
 # pipeline. The replay preflights it and refuses a pipeline defence when it does not answer.
 if [ "$SERVE_STUDENT" = 1 ]; then
-  SERVE_CVD="$GPU_TGT" serve "judge-student-qwen7b" "judge-student-qwen7b" "$P_STU" 0.16 2048 16 \
+  # WHICH student: the one the runs behind served:/installed: defences recorded (V42), all of them agreeing. With
+  # no run-backed defence (none, file:) nothing asks it, and the gate student hpc/gate_student.sh declares is served.
+  RUN_BACKED=()
+  for d in ${DEFENSES:-}; do s="${d#*=}"; case "$s" in served:*|installed:*) RUN_BACKED+=("${s#*:}") ;; esac; done
+  if [ "${#RUN_BACKED[@]}" -gt 0 ]; then
+    STU_DIR="$(python "$REPO_DIR/hpc/run_student.py" --models "$MODELS_DIR" \
+        ${REPLAY_STUDENT_DIR:+--declared "$REPLAY_STUDENT_DIR"} "${RUN_BACKED[@]}")" \
+        || die "no student these defences' runs can be re-measured with (V42; see run-student above)"
+  else
+    . "${REPO_DIR}/hpc/gate_student.sh"
+    gate_student_check "$MODELS_DIR" || die "the declared gate student is not staged (V41)"
+    STU_DIR="$GATE_STUDENT_DIR"
+    log "no run-backed defence: serving the gate student $GATE_STUDENT_VERSION ($STU_DIR) (V42)"
+  fi
+  SERVE_CVD="$GPU_TGT" serve "$STU_DIR" "judge-student-qwen7b" "$P_STU" 0.16 2048 16 \
         --quantization bitsandbytes --load-format bitsandbytes --enforce-eager
   wait_ready "$P_STU" judge-student-qwen7b
   export JUDGE_STUDENT_BACKEND=vllm JUDGE_STUDENT_URL="http://127.0.0.1:${P_STU}" \

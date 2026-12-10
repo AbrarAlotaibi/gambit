@@ -1518,7 +1518,22 @@
     \dim_gadd:Nn \l_tmpa_dim { \box_dp:N \g_stm_key_box }
     \leftskip .35\textwidth
     \hspace*{-.35 \textwidth }
-    \noindent\hbox_to_wd:nn {  \z@ } { \box \g_stm_key_box } 
+%% GAMBIT LOCAL PATCH, 2026-12-03. The only change this project makes to the
+%% vendored Elsevier CAS files. If these files are ever re-imported, this is lost
+%% and the warning comes back; see paper/REVISIONS.md pass 27.
+%%
+%% WHY: this line overlays the ARTICLE INFO box (a vtop of .25\textwidth, 123.63pt
+%% at a4paper) inside an \hbox to 0pt. With no \hss to absorb the difference, TeX
+%% packages a 123.63pt box into a 0pt target and correctly reports
+%%     Overfull \hbox (123.62721pt too wide) detected at line <\maketitle>
+%% on every build of every cas-dc document that uses the keywords environment.
+%% Nothing is actually out of place: the overlay is deliberate, and the abstract
+%% beside it is already indented by \leftskip .35\textwidth to leave the room.
+%% \rlap is precisely this overlay WITH the \hss, so adding \hss is what the
+%% construct meant to say. It is a visual no-op, verified by comparing rendered
+%% page pixmaps before and after.
+%% Was: \noindent\hbox_to_wd:nn {  \z@ } { \box \g_stm_key_box }
+    \noindent\hbox_to_wd:nn {  \z@ } { \box \g_stm_key_box \hss } 
     \skip_vertical:n { - \l_tmpa_dim } 
   }
   \noindent \abstractname \par

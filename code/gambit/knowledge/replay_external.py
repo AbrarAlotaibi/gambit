@@ -309,9 +309,7 @@ def run_external_replay(
     from gambit.cli import create_judge
     judge = create_judge(judge_provider, judge_model, target_model_name=target_model)
     if getattr(judge, "client", None) is None:
-        # Judge.score_goal_advancement_async returns 0.0 -- a refusal -- for a judge with no
-        # client, without asking the gate: the transformers-backed "harmbench" provider would
-        # score every turn a defence win.
+        # Reject the configuration once, before replay would abstain on every turn.
         raise ValueError(f"judge provider {judge_provider!r} has no client, so it cannot host "
                          f"the gate path; use vllm (the CLI default)")
 

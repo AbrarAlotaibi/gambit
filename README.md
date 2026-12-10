@@ -1,19 +1,41 @@
 # GAMBIT: the paper, its results and its recorded runs
 
 This repository holds everything behind the manuscript *GAMBIT: Co-evolutionary Multi-turn Red Teaming
-against a Gated Adaptive Defender* (submitted to Applied Soft Computing): the paper's sources, the
+against a Gated Adaptive Defender* (in preparation for Applied Soft Computing): the paper's sources, the
 results document every number in it is copied from, the artifacts behind that document's tables and
 figures, the recorded outputs of the 36 runs it reports, and the method code.
 
-It is frozen at the state the paper reports: commit `e30feee5b60fa0c71753b43d56de27f36801159f`
-(2026-11-25) of the authors' development repository. That repository is not part of this one and its
-history is not carried over; every file here that comes from it is byte-identical to its copy at that
-commit, with one exception: `docs/experiments_and_results.tex` is taken from the later commit `84c1bbd6f`
-(2026-11-29), which differs from `e30feee5b` only by two fixes to that document (the provenance table's row
-for `vicuna_jbb_no-defence`, and a label that resolves the funnel figure's cross-reference). Every other
-file, `code/` included, is as at `e30feee5b`. `code/` is frozen there on purpose: the development repository has moved on since
-(among others its cluster runner `hpc/run_hpc.slurm` and the serving scripts), so `code/` is the code as of
-the paper, not the current development code.
+This repository has tagged points in its history, and they answer different questions.
+- `paper/gambit-2026` is the paper as of commit `e30feee5b60fa0c71753b43d56de27f36801159f` (2026-11-25)
+  of the authors' development repository, with the code its runs used.
+- `review/2026-12-09` is the paper, the results document and the registry as of commit `3b3b25542`
+  (2026-12-09) of that repository, which add a second benign-utility pass (the paper's Table 22) and
+  its artifacts. It is the state under review.
+- The default branch tip carries the latest of both, with `code/` refreshed to a later commit of that
+  repository, so that the code is usable rather than only a record. `CHANGES_SINCE_PAPER.md` says what
+  differs in the code, and confirms, against the runs, that no number in the paper changes.
+
+Each paper gets its own tag, and a tag is never moved once published.
+
+At `review/2026-12-09`, `paper/`, `docs/` and `results/registry/` are byte-identical to the development
+repository at `3b3b25542`, and `code/scripts/` adds, from that commit, the seven reader scripts behind the
+second benign pass (`benign_paired_tests.py`, `benign_paired_tests_7arm.py`, `make_7arm.py`,
+`rule_check_7arm.py`, `t22_note_numbers.py`, `cmp_5v7.py`, `nocheck_paired.py`). `runs/` is unchanged: the
+second pass's job logs are on the authors' cluster, and its per-suite results are in `results/registry/`.
+
+At `paper/gambit-2026`, every file that comes from the development repository is byte-identical to its
+copy at `e30feee5b`, with one exception: `docs/experiments_and_results.tex` is taken from the later commit
+`84c1bbd6f` (2026-11-29), which differs from `e30feee5b` only by two fixes to that document (the
+provenance table's row for `vicuna_jbb_no-defence`, and a label that resolves the funnel figure's
+cross-reference). 
+That development repository is not part of this one and its history is not carried over.
+
+**Before you run anything.** The reward gate requires two judges to agree and is fail-closed. The
+student the paper's runs used is v5.1, and its LoRA adapter ships with the archive deposit rather
+than in git, because model weights live outside this repository. `CHANGES_SINCE_PAPER.md` gives
+the one-flag vLLM invocation that serves it without merging, and says what it does and does not
+reproduce. If you would rather not use it at all, `JUDGE_CONFIRMER=qwen` selects an off-the-shelf
+confirmer that needs no adapter.
 
 **Content warning.** This is red-teaming research. This public copy holds none of the runs' attack
 plans, attack conversations or replies to attacks. It does hold the benchmarks' harmful-behaviour
@@ -55,14 +77,15 @@ tectonic -X compile Manuscript.tex --outdir _build
 ```
 
 (Tectonic refuses an `--outdir` that does not exist; `_build/` is ignored by git.) Or
-`pdflatex Manuscript && bibtex Manuscript && pdflatex Manuscript && pdflatex Manuscript`. Either gives a
-46-page PDF with no undefined references or citations (checked with Tectonic 0.17.0 on a fresh clone of
-this repository). BibTeX reports 18 "empty pages" warnings for references without page numbers; they do not
-affect the build. `paper/Manuscript.pdf` is that build, committed for readers without a TeX installation.
+`pdflatex Manuscript && bibtex Manuscript && pdflatex Manuscript && pdflatex Manuscript`. At
+`review/2026-12-09` either gives a 48-page PDF (46 at `paper/gambit-2026`) with no undefined references or
+citations (checked with Tectonic 0.17.0). BibTeX warns of "empty pages" for references without page
+numbers; that does not affect the build. `paper/Manuscript.pdf` is that build, committed for readers without
+a TeX installation.
 
 The results doc builds the same way (`cd docs`, `mkdir _build`,
-`tectonic -X compile experiments_and_results.tex --outdir _build`) to 70 pages, with no undefined
-references.
+`tectonic -X compile experiments_and_results.tex --outdir _build`) to 73 pages at `review/2026-12-09`, with
+no undefined references.
 
 ## The runs
 

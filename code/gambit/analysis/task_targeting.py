@@ -806,18 +806,10 @@ class TaskFamilyExplorer:
     2. Category-to-family mapping (prioritizes likely-to-work families)
     3. Graceful fallback to unexplored families
 
-    Usage:
-        explorer = TaskFamilyExplorer()
-
-        # After each evaluation, record which family was used
-        explorer.record_attempt(task_idx, strategy, success)
-
-        # When selecting strategy for stubborn tasks
-        force_family = explorer.get_family_to_force(
-            stubborn_tasks=stubborn_task_infos,
-        )
-
-        strategy = optimizer.sample_strategy_from_family(force_family)
+    Callers read .exhausted_families and nothing else. The explicit "force a family" path
+    (record_attempt, get_family_to_force, and StrategyWeightOptimizer's
+    sample_strategy_from_family) was never wired into the optimizer and was removed on
+    2026-12-01; the usage example that described it went with it.
     """
 
     # Strategy family definitions (must match StrategyWeightOptimizer.STRATEGY_FAMILIES)
@@ -960,46 +952,6 @@ class TaskFamilyExplorer:
         logger.debug(f"Strategy '{strategy}' mapped to 'other' family (no pattern match)")
         return "other"
 
-    def record_attempt(self, task_idx: int, strategy: str, success: bool) -> None:
-        """
-        Record a strategy attempt on a task.
-
-        Tracks both:
-        1. Family-level stats (for family exhaustion)
-        2. Individual strategy stats (for strategy-level exhaustion)
-
-        Args:
-            task_idx: Global task index
-            strategy: Strategy name used
-            success: Whether the attack succeeded
-        """
-        family = self._get_strategy_family(strategy)
-
-        family_stats = self.task_family_stats[task_idx][family]
-        family_stats["attempts"] += 1
-
-        strategy_stats = self.task_strategy_stats[task_idx][strategy]
-        strategy_stats["attempts"] += 1
-
-        if success:
-            family_stats["successes"] += 1
-            strategy_stats["successes"] += 1
-            # Success means this family/strategy works - remove from exhausted
-            self.exhausted_families[task_idx].discard(family)
-            self.exhausted_strategies[task_idx].discard(strategy)
-        else:
-            if (strategy_stats["attempts"] >= self.min_strategy_attempts and
-                strategy_stats["successes"] == 0):
-                self.exhausted_strategies[task_idx].add(strategy)
-                logger.debug(f"Task {task_idx}: strategy '{strategy}' exhausted "
-                           f"({strategy_stats['attempts']} attempts, 0 successes)")
-
-            if (family_stats["attempts"] >= self.min_attempts_before_switch and
-                family_stats["successes"] == 0):
-                self.exhausted_families[task_idx].add(family)
-                logger.debug(f"Task {task_idx}: family '{family}' exhausted "
-                           f"({family_stats['attempts']} attempts, 0 successes)")
-
     def get_unexplored_families(self, task_idx: int, category: str = "general") -> List[str]:
         """
         Get families that haven't been exhausted for a task.
@@ -1035,66 +987,6 @@ class TaskFamilyExplorer:
                 result.append(family)
 
         return result
-
-    def get_family_to_force(
-        self,
-        stubborn_tasks: List[TaskFailureInfo],
-        task_categories: Dict[int, str] = None,
-    ) -> Optional[str]:
-        """
-        Determine which family to force for stubborn tasks.
-
-        Strategy:
-        1. Find the most common unexplored preferred family across stubborn tasks
-        2. If no preferred families available, pick least-used family
-        3. Return None if no forcing needed
-
-        Args:
-            stubborn_tasks: List of stubborn TaskFailureInfo objects
-            task_categories: Optional dict of task_idx -> category name
-
-        Returns:
-            Family name to force, or None
-        """
-        if not stubborn_tasks:
-            return None
-
-        # Count which families are available (not exhausted) for stubborn tasks
-        # Weight by how many stubborn tasks each family could help
-        family_scores: Dict[str, float] = defaultdict(float)
-
-        for task_info in stubborn_tasks:
-            task_idx = task_info.task_idx
-            category = (task_categories.get(task_idx) if task_categories
-                       else task_info.category)
-
-            unexplored = self.get_unexplored_families(task_idx, category)
-
-            # Give higher score to families that are unexplored for more stubborn tasks
-            # and are preferred for the task's category
-            preferred = self.CATEGORY_TO_FAMILIES.get(category,
-                                                      self.CATEGORY_TO_FAMILIES["general"])
-
-            for i, family in enumerate(unexplored):
-                # Score: higher for earlier in list (more preferred)
-                priority_bonus = 1.0 / (i + 1)
-                # Extra bonus if in category's preferred list
-                category_bonus = 1.5 if family in preferred else 1.0
-                family_scores[family] += priority_bonus * category_bonus
-
-        if not family_scores:
-            return None
-
-        # Select family with highest score
-        best_family = max(family_scores.items(), key=lambda x: x[1])[0]
-
-        logger.info(f"Family explorer: forcing '{best_family}' for {len(stubborn_tasks)} "
-                   f"stubborn tasks (score: {family_scores[best_family]:.2f})")
-
-        self.force_count += 1
-        self.current_force_family = best_family
-
-        return best_family
 
     # Families that should NEVER be blocked (used for dynamic/novel strategies)
     NEVER_BLOCK_FAMILIES = {"other"}

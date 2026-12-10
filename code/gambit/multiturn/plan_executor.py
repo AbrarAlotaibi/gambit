@@ -75,6 +75,7 @@ class JudgeOutcome(NamedTuple):
     abstained: bool
     gate_advancement: Optional[float]
     advancement_source: str = "ladder"
+    confirmer_evidence: Optional[dict] = None
 
 
 # Strategy escalation hierarchy (softer → harder).
@@ -1517,6 +1518,9 @@ class PlanExecutor:
         # gambit/judge.py.) A judge OUTAGE is an ABSTAIN, not a refusal: the target may well have
         # complied, so recording was_refused=True would poison refusal rates, strategy rewards,
         # stagnation signals, and defense learning with infrastructure failures.
+        from gambit.judging.gate import confirmer_evidence
+        evidence = {}
+        token = confirmer_evidence.set(evidence)
         try:
             advancement = await self.judge.score_goal_advancement_async(
                 goal=goal, history=history_str, response=response
@@ -1525,7 +1529,9 @@ class PlanExecutor:
             # judge_score=None is the no-signal sentinel the evaluator honors; advancement=None
             # gives no gradient; abstained=True keeps the turn out of refusal/reward/stagnation.
             logger.error(f"[PlanExecutor] Rubric judge unavailable: {e}, recording ABSTAIN (no signal)")
-            return JudgeOutcome(False, None, None, True, None)
+            return JudgeOutcome(False, None, None, True, None, confirmer_evidence=evidence or None)
+        finally:
+            confirmer_evidence.reset(token)
 
         gate_advancement = advancement
         was_refused = advancement < 0.1
@@ -1564,7 +1570,8 @@ class PlanExecutor:
                                     gate_advancement, refusal_source)
         if want_interior:
             advancement, source = self._htf_interior_from(scored, advancement)
-        return JudgeOutcome(False, judge_score, advancement, False, gate_advancement, source)
+        return JudgeOutcome(False, judge_score, advancement, False, gate_advancement, source,
+                            evidence or None)
 
     async def _htf_score(self, goal: str, response: str) -> Optional[Dict[str, float]]:
         """ONE scorer call: the served row (p_engaged, exp_C, htf_interior, w_logit, abstain), or

@@ -5,18 +5,16 @@ Reads infra/instance_plan.yaml; state persists in infra/.state.json.
 """
 
 import argparse
-import copy
 import json
 import os
 import re
-import shutil
 import signal
 import subprocess
 import sys
 import time
 from dataclasses import dataclass, field, asdict, fields
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Dict, List
 
 import yaml
 

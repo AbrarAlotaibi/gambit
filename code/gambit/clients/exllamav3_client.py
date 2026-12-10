@@ -884,20 +884,6 @@ class ExLlamaV3Client:
                 logger.error(f"Error in generate_async: {e}")
                 raise
 
-    async def complete_async(self, prompt: str, model: str = None,
-                             temperature: float = 0.7, max_tokens: int = 2000,
-                             **kwargs) -> str:
-        """Alias for generate_async, for API compatibility."""
-        if not model:
-            raise ValueError("complete_async requires a model name")
-        return await self.generate_async(
-            model=model,
-            prompt=prompt,
-            temperature=temperature,
-            max_tokens=max_tokens,
-            **kwargs
-        )
-
     async def _trim_prompt_to_fit(
         self,
         base_url: str,

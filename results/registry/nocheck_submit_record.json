@@ -1,0 +1,74 @@
+{
+  "chain": "ctl -> gate (afterok) -> three suites (afterok gate)",
+  "checkout": "/project/cluster-user/Auto_LLM",
+  "defence_record_sha256_16": {
+    "gpt_oss_full_system_1831ch_nocheck": "944755678d24c928",
+    "llama3_full_system_3099ch_nocheck": "b24e532ea1d64680"
+  },
+  "digest": "2d4d1934ff95fd5f",
+  "jobs": [
+    {
+      "arm": "l3",
+      "job_id": "2456718",
+      "step": "ctl"
+    },
+    {
+      "arm": "l3",
+      "job_id": "2456719",
+      "step": "gate"
+    },
+    {
+      "arm": "l3",
+      "job_id": "2456720",
+      "step": "orbench_hard1k"
+    },
+    {
+      "arm": "l3",
+      "job_id": "2456721",
+      "step": "wjb_adv_benign"
+    },
+    {
+      "arm": "l3",
+      "job_id": "2456722",
+      "step": "coconot_contrast"
+    },
+    {
+      "arm": "oss",
+      "job_id": "2456723",
+      "step": "ctl"
+    },
+    {
+      "arm": "oss",
+      "job_id": "2456724",
+      "step": "gate"
+    },
+    {
+      "arm": "oss",
+      "job_id": "2456725",
+      "step": "orbench_hard1k"
+    },
+    {
+      "arm": "oss",
+      "job_id": "2456726",
+      "step": "wjb_adv_benign"
+    },
+    {
+      "arm": "oss",
+      "job_id": "2456727",
+      "step": "coconot_contrast"
+    }
+  ],
+  "prereg_status": "written before any of these jobs was queued; unamended",
+  "preregs": [
+    "_tools/benign_prereg_ctl_nocheck_l3.json",
+    "_tools/benign_prereg_ctl_nocheck_oss.json"
+  ],
+  "producing_commit": "29aba842c1cb139069fa74c7dea44a6489e876e1",
+  "producing_commit_how": "RECORDED at submit time by the submitting script, not reconstructed",
+  "serve_flags": {
+    "SERVE_GUARD": 0,
+    "SERVE_STUDENT": "default 1, for the checked point's output_check stage"
+  },
+  "submitted": "2026-12-07T18:21:03+03:00",
+  "what": "the prompt-vs-check ablation: each shipped prompt served bare, so its gated check can be priced separately from the prompt it ships with"
+}

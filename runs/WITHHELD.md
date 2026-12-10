@@ -23,7 +23,7 @@ hold for the 36 reported runs is here.
   strings. `code/scripts/defense_budget_sweep.py` reproduces `results/registry/defense_budget_sweep.json`
   from these files as it does from the originals.
 - **The authors' cluster account name is replaced by `cluster-user`** wherever a recorded path or script
-  names it (45,889 occurrences in 6,280 files across `runs/`, `results/`,
+  names it (45,978 occurrences in 6,312 files across `runs/`, `results/`,
   `docs/` and `code/`). No number is changed; the results doc's PDF is rebuilt from the changed source.
 
 ## Not in this repository at all

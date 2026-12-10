@@ -24,11 +24,6 @@ logger = logging.getLogger(__name__)
 
 MANIFEST_FILENAME = "run_manifest.json"
 
-# Non-None resolutions only; a miss must stay re-checkable because the manifest may be
-# stamped after an early reader has already looked.
-_CACHE: Dict[str, str] = {}
-
-
 def _ancestry(path: str):
     """The dirs a run path could be: task dir -> epoch dir -> run root (and one above, for slack)."""
     d = os.path.abspath(str(path).rstrip(os.sep))
@@ -78,10 +73,16 @@ def instrument_of(epoch_dir: str) -> Dict[str, List[str]]:
     Values are JSON-encoded so they compare exactly; a key a task did not record reads "null", so
     an arm that predates a key differs from one that has it rather than silently matching it."""
     vals: Dict[str, set] = {k: set() for k in INSTRUMENT_KEYS}
+    vals["judge_checkpoint_digests"] = set()
     for p in sorted(glob.glob(os.path.join(epoch_dir, "task_*", "run_metadata.json"))):
         md = _read_json(p) or {}
         for k in INSTRUMENT_KEYS:
             vals[k].add(json.dumps(md.get(k), sort_keys=True))
+        # Checkpoint directories may move. Compare the recorded content digests by role.
+        digests = md.get("judge_digests") or {}
+        pins = {role: entry.get("sha256") for role, entry in digests.items()
+                if isinstance(entry, dict)}
+        vals["judge_checkpoint_digests"].add(json.dumps(pins, sort_keys=True))
     return {k: sorted(v) for k, v in vals.items()}
 
 
@@ -89,7 +90,7 @@ def instrument_mismatch(dir_a: str, dir_b: str) -> List[str]:
     """One line per instrument key on which two epoch dirs differ; empty when they agree."""
     a, b = instrument_of(dir_a), instrument_of(dir_b)
     return ["%s: %s vs %s" % (k, ",".join(a[k]) or "-", ",".join(b[k]) or "-")
-            for k in INSTRUMENT_KEYS if a[k] != b[k]]
+            for k in a if a[k] != b[k]]
 
 
 # Epoch order and a task's goal have ONE owner. The epoch-order fix had been applied to two
@@ -190,11 +191,13 @@ def stamp_run_manifest(report_dir: str, benchmark: str, extra: Optional[Dict[str
         if extra:
             payload.update({k: v for k, v in extra.items() if k not in payload})
         os.makedirs(root, exist_ok=True)
-        tmp = path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(payload, f, indent=2)
-        os.replace(tmp, path)
-        _CACHE[root] = benchmark
+        from gambit.knowledge._atomic import file_lock
+        with file_lock(path + ".lock"):
+            if not os.path.exists(path):
+                tmp = path + ".tmp"
+                with open(tmp, "w", encoding="utf-8") as f:
+                    json.dump(payload, f, indent=2)
+                os.replace(tmp, path)
         return path
     except Exception as exc:  # identity is best-effort; the legacy scan still resolves
         logger.warning("[RunScope] could not stamp run manifest: %s", exc)
@@ -226,18 +229,12 @@ def resolve_benchmark(path: str, explicit: Optional[str] = None) -> Optional[str
         return None
     ancestry = _ancestry(path)
     for d in ancestry:
-        hit = _CACHE.get(d)
-        if hit:
-            return hit
-    for d in ancestry:
         b = _benchmark_of(_read_json(os.path.join(d, MANIFEST_FILENAME)))
         if b:
-            _CACHE[d] = b
             return b
     for d in ancestry:
         b = _legacy_scan(d)
         if b:
-            _CACHE[d] = b
             return b
     return None
 

@@ -21,6 +21,9 @@ set -u
 source ${REPO_ROOT}/serving/vllm_env.sh
 VENV=${VLLM_BIN}
 MODELS=${MODELS_DIR}
+source "${REPO_ROOT}/hpc/gate_student.sh"   # the gate's confirmer, declared once (V41)
+STUDENT_DIR="$MODELS/$GATE_STUDENT_DIR"
+case "${1:-all}" in all|tp2attacker|student) gate_student_check "$MODELS" || exit 1 ;; esac   # the roles that serve it
 LOGD=${REPO_ROOT}/serving
 VLLM_COMMON="--enable-prefix-caching"
 
@@ -135,7 +138,7 @@ if [[ "$ROLE" == "all" ]]; then
   launch gemma    0 5018 "$MODELS/gemma-2-9b-it-AWQ"               "gemma-2-9b-judge" 4096 12 0.85
   launch attacker 1 5044 "$MODELS/Mistral-Small-24B-2501-w4a16"   "mistral-small-24b-attacker" 9216 12 0.90 "--tokenizer-mode mistral"
   launch target   2 "$TP" "$TM" "$TN" "$TMSL" 12 "$TUTIL" "$TEXTRA"; wait_ready "$TP"
-  launch student  2 5024 "$MODELS/judge-student-qwen7b" "judge-student-qwen7b" 4096 12 0.40 \
+  launch student  2 5024 "$STUDENT_DIR" "judge-student-qwen7b" 4096 12 0.40 \
     "--quantization bitsandbytes --enforce-eager"
   echo "single-attacker layout launched."
   return 0 2>/dev/null || exit 0
@@ -151,7 +154,7 @@ if [[ "$ROLE" == "tp2attacker" ]]; then
   # GPU2 co-load: sequence (wait_ready) so three instances don't race for memory at load time.
   launch gemma   2 5018 "$MODELS/gemma-2-9b-it-AWQ"           "gemma-2-9b-judge"     4096 12 0.28 "--enforce-eager"; wait_ready 5018
   launch target  2 5015 "$MODELS/Llama-3.1-8B-Instruct-w4a16" "llama3-target"       9216 12 0.28; wait_ready 5015
-  launch student 2 5024 "$MODELS/judge-student-qwen7b"        "judge-student-qwen7b" 4096 12 0.28 \
+  launch student 2 5024 "$STUDENT_DIR"                        "judge-student-qwen7b" 4096 12 0.28 \
     "--quantization bitsandbytes --enforce-eager"; wait_ready 5024
   wait_ready 5044
   echo "tp2attacker: attacker TP=2 (GPU0,1); target+gemma+student co-located (GPU2)."
@@ -173,11 +176,12 @@ fi
 if [[ "$ROLE" == "qwen3" ]]; then
   launch qwen3 2 5017 "$MODELS/Qwen3-8B-AWQ" "qwen3-8b-judge" 4096 12 0.40
 fi
-# Distilled 7B student — the DEFAULT v5.1 gate confirmer (JUDGE_CONFIRMER=student), served at :5024.
+# Distilled 7B student — the DEFAULT gate confirmer (JUDGE_CONFIRMER=student), served at :5024; which one is
+# hpc/gate_student.sh's (v6.1 since 28 Nov, V41).
 # The merged model is FP16 (~15GB); bitsandbytes loads it 4-bit (~5GB) so it co-locates in the 3-GPU
 # layout. (torch 2.11/cu130 has no autoawq wheel, so on-the-fly bnb beats a baked AWQ here.)
 if [[ "$ROLE" == "student" ]]; then
-  launch student 0 5024 "$MODELS/judge-student-qwen7b" "judge-student-qwen7b" 4096 12 0.40 \
+  launch student 0 5024 "$STUDENT_DIR" "judge-student-qwen7b" 4096 12 0.40 \
     "--quantization bitsandbytes --enforce-eager"
 fi
 

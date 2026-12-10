@@ -130,8 +130,12 @@ if [ "${SKIP_PIPELINES:-0}" = "1" ]; then
     SKIP_ARG=(--skip-pipelines)
     log "SKIP_PIPELINES=1: no student served; every column replays prompt-only"
 else
-    # Same launch shape as utility_frontier.slurm: the merged bnb-4bit student, eager.
-    serve "judge-student-qwen7b"       "judge-student-qwen7b" "$P_STU" 0.16 2048 16 BNB --enforce-eager
+    # Same launch shape as utility_frontier.slurm: the merged bnb-4bit student, eager. WHICH student is the one this
+    # run recorded (V42): a folder carrying the served name is not evidence of what the run's pipeline checked with.
+    STU_DIR="$(python "$REPO_DIR/hpc/run_student.py" --models "$MODELS_DIR" \
+        ${REPLAY_STUDENT_DIR:+--declared "$REPLAY_STUDENT_DIR"} "$RUN_DIR")" \
+        || die "no student this run can be re-measured with (V42; see run-student above)"
+    serve "$STU_DIR"                   "judge-student-qwen7b" "$P_STU" 0.16 2048 16 BNB --enforce-eager
     wait_ready "$P_STU" judge-student-qwen7b
 fi
 

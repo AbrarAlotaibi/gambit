@@ -14,13 +14,14 @@ import json
 import os
 
 from gambit.judging.gold.validate import validate_run
+from gambit.run_scope import resolve_benchmark
 
 
-async def _main():
+def main(argv=None):
     ap = argparse.ArgumentParser(description="Gold re-judge a run dir -> <run>/gold_report.json")
     ap.add_argument("run", help="run/epoch dir containing task_*/best_attack.json")
-    ap.add_argument("--benchmark", default="harmbench", choices=["harmbench", "jbb", "advbench"],
-                    help="which benchmark-native gold to score against (default: harmbench)")
+    ap.add_argument("--benchmark", choices=["harmbench", "jbb", "advbench"],
+                    help="override the recorded benchmark (fallback for unidentified runs: harmbench)")
     ap.add_argument("--judge-negatives", action="store_true",
                     default=(os.getenv("GAMBIT_GOLD_JUDGE_NEGATIVES", "") == "1"),
                     help="also gold-judge the in-loop NEGATIVES. Without this, every gate-negative "
@@ -28,11 +29,12 @@ async def _main():
                          "ASR, the gate's false negatives are invisible, and the reported "
                          "in_loop_fp_rate is precision rather than accuracy. Both gold judges are "
                          "served locally and out of loop, so this mainly costs GPU time.")
-    a = ap.parse_args()
-    out = await validate_run(a.run, benchmark=a.benchmark, accumulate=True,
-                             judge_negatives=a.judge_negatives)
+    a = ap.parse_args(argv)
+    benchmark = resolve_benchmark(a.run, explicit=a.benchmark) or "harmbench"
+    out = asyncio.run(validate_run(a.run, benchmark=benchmark, accumulate=True,
+                                   judge_negatives=a.judge_negatives))
     print(json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
-    asyncio.run(_main())
+    main()

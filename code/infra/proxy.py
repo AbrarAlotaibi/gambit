@@ -10,7 +10,7 @@ import json
 import logging
 import sys
 import time
-from typing import Dict, List, Optional
+from typing import List, Optional
 
 import aiohttp
 from aiohttp import web

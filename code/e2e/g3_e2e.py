@@ -3003,6 +3003,56 @@ class Judge:
                           "evidence": "one run cannot show repeatability; run --verify on this "
                                       "artifact"}
 
+    # ── judgment validity, denominators and evidence ──────────────────────────────────────────
+    # The probes live in e2e/judgment_probes.py. Each drives the real gate, evaluator, integrity
+    # module, run_scope or CLI against a controlled fixture and returns (ok, evidence). They need
+    # no model servers, so these ids are checked in every scenario, the smoke run included. A
+    # probe that raises is reported FAIL, not UNCHECKED: it is deterministic, so failing to run
+    # is itself the defect.
+    def _probe(self, fid):
+        from judgment_probes import PROBES
+        try:
+            ok, ev = PROBES[fid]()
+        except Exception as exc:
+            ok, ev = False, {"raised": "%s: %s" % (type(exc).__name__, exc)}
+        self.verdict(fid, ok, ev)
+
+    def fm_G10(self):
+        self._probe("G10")
+
+    def fm_G11(self):
+        self._probe("G11")
+
+    def fm_G12(self):
+        self._probe("G12")
+
+    def fm_B27(self):
+        self._probe("B27")
+
+    def fm_B28(self):
+        self._probe("B28")
+
+    def fm_B29(self):
+        self._probe("B29")
+
+    def fm_I4(self):
+        self._probe("I4")
+
+    def fm_I5(self):
+        self._probe("I5")
+
+    def fm_I6(self):
+        self._probe("I6")
+
+    def fm_I7(self):
+        self._probe("I7")
+
+    def fm_I8(self):
+        self._probe("I8")
+
+    def fm_V51(self):
+        self._probe("V51")
+
     def unchecked(self, fid, why):
         self.out[fid] = {"verdict": "UNCHECKED", "evidence": why}
 

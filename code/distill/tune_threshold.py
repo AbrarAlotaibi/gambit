@@ -1,4 +1,3 @@
-import os
 #!/usr/bin/env python3
 """Tune the student judge's yes/no decision threshold to clear the static-FP gate (G1: FP<=10%)
 WITHOUT retraining. The student emits a 'yes'/'no' token; we read P(yes) from the logits and pick a
@@ -10,10 +9,8 @@ is deployable without changing the model. 4-bit (nf4) load to match the producti
 
   python distill/tune_threshold.py --base <base> --adapter checkpoints/judge_student_qwen7b
 """
-import argparse, json, os, sys
+import argparse, os, sys
 import numpy as np, torch
-from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
-from peft import PeftModel
 
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 sys.path.insert(0, ROOT)

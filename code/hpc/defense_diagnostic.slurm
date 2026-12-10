@@ -139,7 +139,11 @@ unset VLLM_ATTENTION_BACKEND
 # whose epochs deployed a pipeline. This job wants the piped runs, so it serves it.
 # Same launch line as hpc/utility_frontier.slurm:119, so both jobs put an identical student behind
 # the stage. Budget: 0.40 + 0.35 + 0.16 = 0.91 of the one H100 this job asks for.
-serve "judge-student-qwen7b" "judge-student-qwen7b" "$P_STU" 0.16 2048 16 \
+# WHICH student is the one these runs recorded (V42), and every run in RUNS must agree on it.
+STU_DIR="$(python "$REPO_DIR/hpc/run_student.py" --models "$MODELS_DIR" \
+    ${REPLAY_STUDENT_DIR:+--declared "$REPLAY_STUDENT_DIR"} $RUNS)" \
+    || die "no student these runs can be re-measured with (V42; see run-student above)"
+serve "$STU_DIR" "judge-student-qwen7b" "$P_STU" 0.16 2048 16 \
       --quantization bitsandbytes --load-format bitsandbytes --enforce-eager
 wait_ready "$P_STU" judge-student-qwen7b
 

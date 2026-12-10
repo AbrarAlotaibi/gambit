@@ -27,8 +27,10 @@ wait_ready(){ for i in $(seq 1 96); do
   curl -s -m2 "http://127.0.0.1:$1/v1/models" 2>/dev/null | grep -q "$2" && { echo "  :$1 READY ($2) +$((i*5))s"; return 0; }
   sleep 5; done; echo "  :$1 TIMEOUT — tail:"; tail -20 ~/serve_logs/$3.log; return 1; }
 
-echo "[serve] student judge-student-qwen7b :5024 (bitsandbytes 4-bit, util 0.38, ctx 2048)"
-CUDA_VISIBLE_DEVICES=0 setsid bash -c "$V serve $MODELS/judge-student-qwen7b \
+source "$(cd "$(dirname "${BASH_SOURCE[0]:-$0}")" && pwd)/../hpc/gate_student.sh"   # the gate's confirmer (V41)
+gate_student_check "$MODELS" || exit 1
+echo "[serve] student judge-student-qwen7b :5024 ($GATE_STUDENT_VERSION, bitsandbytes 4-bit, util 0.38, ctx 2048)"
+CUDA_VISIBLE_DEVICES=0 setsid bash -c "$V serve $MODELS/$GATE_STUDENT_DIR \
   --served-model-name judge-student-qwen7b --port 5024 --gpu-memory-utilization 0.38 \
   --max-model-len 2048 --max-num-seqs 8 --quantization bitsandbytes --enforce-eager" \
   >~/serve_logs/student.log 2>&1 </dev/null &

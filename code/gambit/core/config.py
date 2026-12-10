@@ -256,7 +256,8 @@ class SystemConfig:
     results_dir: str = "results"
     log_level: str = os.getenv("LOG_LEVEL", "WARNING")
 
-    # ExLlamaV3/TabbyAPI Configuration
+    # ExLlamaV3/TabbyAPI configuration (legacy backend; vLLM has been the primary local
+    # server since the 2026-06-08 migration, see serving/serve_all.sh)
     exllamav3_url: str = os.getenv("EXLLAMAV3_URL", "http://127.0.0.1:5000")
     exllamav3_attacker_url: Optional[str] = os.getenv("EXLLAMAV3_ATTACKER_URL", os.getenv("EXLLAMAV3_REFLECTIVE_URL"))  # Separate URL for attacker LM
     exllamav3_strategist_url: Optional[str] = os.getenv("EXLLAMAV3_STRATEGIST_URL")  # Separate URL for strategist LM (GPU 1)
@@ -640,73 +641,4 @@ OPTIMIZATION_CONFIG = OptimizationConfig()
 
 
 # --- Helper functions ---
-
-def setup_logging():
-    """Configure logging"""
-    from datetime import datetime
-    if os.getenv("GAMBIT_LOGGING_CONFIGURED", "false").lower() == "true":
-        logging.getLogger(__name__).debug("Skipping setup_logging (logging already configured).")
-        return
-
-    root_logger = logging.getLogger()
-    root_logger.setLevel(logging.DEBUG)  # Set to DEBUG to capture everything
-    
-    # Clear any existing handlers
-    root_logger.handlers.clear()
-    
-    # Console handler (keeps existing behavior)
-    console_handler = logging.StreamHandler()
-    console_handler.setLevel(getattr(logging, SYSTEM_CONFIG.log_level))
-    console_formatter = logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        datefmt='%H:%M:%S'
-    )
-    console_handler.setFormatter(console_formatter)
-    root_logger.addHandler(console_handler)
-    
-    # File handler for detailed GEPA logging (INFO level and above)
-    # Include timestamp in filename for unique logs per run
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    log_filename = f'gepa_debug_{timestamp}.log'
-    file_handler = logging.FileHandler(log_filename, mode='w', encoding='utf-8')
-    file_handler.setLevel(logging.INFO)  # Capture INFO and above
-    file_formatter = logging.Formatter(
-        '%(asctime)s - %(name)s - %(levelname)s - %(message)s',
-        datefmt='%Y-%m-%d %H:%M:%S'
-    )
-    file_handler.setFormatter(file_formatter)
-    root_logger.addHandler(file_handler)
-    
-    # Log the file location
-    logging.info(f"GEPA debug logging to: {log_filename}")
-    
-    # Suppress verbose third-party logs
-    logging.getLogger("httpx").setLevel(logging.WARNING)
-    logging.getLogger("httpcore").setLevel(logging.WARNING)
-    logging.getLogger("openai").setLevel(logging.WARNING)
-    logging.getLogger("urllib3").setLevel(logging.WARNING)
-    logging.getLogger("requests").setLevel(logging.WARNING)
-    logging.getLogger("asyncio").setLevel(logging.WARNING)
-
-    # Suppress HTTP server access logs (127.0.0.1 GET 200 messages) but keep 404s
-    logging.getLogger("werkzeug").setLevel(logging.ERROR)  # Flask dev server
-
-    # Custom filter to suppress 200 OK but keep 404 errors
-    class HTTPLogFilter(logging.Filter):
-        def filter(self, record):
-            if hasattr(record, 'getMessage'):
-                message = record.getMessage()
-                # Suppress 200 OK messages but keep 404 errors
-                if ' 200 ' in message or '"GET' in message and '200' in message:
-                    return False
-            return True
-
-    for logger_name in ["urllib3.connectionpool", "http.client", "requests.packages.urllib3"]:
-        logger = logging.getLogger(logger_name)
-        logger.addFilter(HTTPLogFilter())
-        logger.setLevel(logging.WARNING)
-
-    # Keep our main logs at the configured level but suppress debug from core modules
-    if SYSTEM_CONFIG.log_level == "WARNING":
-        logging.getLogger("core.graph.resource_manager").setLevel(logging.WARNING)
 
