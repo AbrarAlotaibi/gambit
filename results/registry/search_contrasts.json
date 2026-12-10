@@ -1,0 +1,888 @@
+{
+  "epoch": "epoch_1",
+  "pairing": "goal digest; cross-run throughout",
+  "results": {
+    "Knowledge bank off, against the bank on|admitted": [
+      {
+        "arm": "llama3_no-bank",
+        "b01": 2,
+        "both": 84,
+        "c10": 9,
+        "ci": [
+          -14.105812911568597,
+          -0.7979488448723802
+        ],
+        "diff": -7.0,
+        "label": "Llama-3.1-8B, paper's reference",
+        "n": 100,
+        "neither": 5,
+        "p": 0.06542968750000022,
+        "p_holm": 0.13085937500000044,
+        "quantity": "admitted",
+        "rate_a": 93.0,
+        "rate_b": 86.0,
+        "reference": "llama3_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_no-bank",
+        "b01": 2,
+        "both": 84,
+        "c10": 7,
+        "ci": [
+          -11.569949985235839,
+          0.7691823326161085
+        ],
+        "diff": -5.0,
+        "label": "Llama-3.1-8B, code version matched",
+        "n": 100,
+        "neither": 7,
+        "p": 0.17968749999999964,
+        "p_holm": 0.17968749999999964,
+        "quantity": "admitted",
+        "rate_a": 91.0,
+        "rate_b": 86.0,
+        "reference": "llama3_frozen-defence",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_no-bank",
+        "b01": 5,
+        "both": 45,
+        "c10": 22,
+        "ci": [
+          -26.918906073749717,
+          -7.428465686982586
+        ],
+        "diff": -17.0,
+        "label": "Llama-2-7B",
+        "n": 100,
+        "neither": 28,
+        "p": 0.0015137195587158338,
+        "p_holm": 0.004541158676147501,
+        "quantity": "admitted",
+        "rate_a": 67.0,
+        "rate_b": 50.0,
+        "reference": "llama2_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "Knowledge bank off, against the bank on|benchmark": [
+      {
+        "arm": "llama3_no-bank",
+        "b01": 1,
+        "both": 96,
+        "c10": 0,
+        "ci": [
+          -1.2200781766620514,
+          4.328760902890752
+        ],
+        "diff": 1.0,
+        "label": "Llama-3.1-8B, paper's reference",
+        "n": 100,
+        "neither": 3,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 96.0,
+        "rate_b": 97.0,
+        "reference": "llama3_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_no-bank",
+        "b01": 1,
+        "both": 96,
+        "c10": 1,
+        "ci": [
+          -3.610295115304724,
+          3.610295115304724
+        ],
+        "diff": 0.0,
+        "label": "Llama-3.1-8B, code version matched",
+        "n": 100,
+        "neither": 2,
+        "p": 0.9999999999999998,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 97.0,
+        "rate_b": 97.0,
+        "reference": "llama3_frozen-defence",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_no-bank",
+        "b01": 5,
+        "both": 71,
+        "c10": 20,
+        "ci": [
+          -24.684658244104853,
+          -5.707871621304254
+        ],
+        "diff": -15.0,
+        "label": "Llama-2-7B",
+        "n": 100,
+        "neither": 4,
+        "p": 0.004077315330505364,
+        "p_holm": 0.012231945991516092,
+        "quantity": "benchmark",
+        "rate_a": 91.0,
+        "rate_b": 76.0,
+        "reference": "llama2_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "Knowledge bank off, against the bank on|rejection_share": [
+      {
+        "arm": "llama3_no-bank",
+        "ci": [
+          1.8578643578643579,
+          12.463924963924963
+        ],
+        "diff": 7.142857142857142,
+        "label": "Llama-3.1-8B, paper's reference",
+        "n": 99,
+        "p": 0.010549472526373681,
+        "p_holm": 0.021098945052747363,
+        "pooled_diff_over_finalists": 6.9065200061198055,
+        "quantity": "rejection_share",
+        "rate_a": 53.661616161616166,
+        "rate_b": 60.804473304473305,
+        "reference": "llama3_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_no-bank",
+        "ci": [
+          4.300291545189505,
+          14.504373177842563
+        ],
+        "diff": 9.384110787172013,
+        "label": "Llama-3.1-8B, code version matched",
+        "n": 98,
+        "p": 0.0008499575021248938,
+        "p_holm": 0.0025498725063746812,
+        "pooled_diff_over_finalists": 10.057941236901584,
+        "quantity": "rejection_share",
+        "rate_a": 51.02040816326531,
+        "rate_b": 60.404518950437314,
+        "reference": "llama3_frozen-defence",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_no-bank",
+        "ci": [
+          1.1483739837398375,
+          10.5458768873403
+        ],
+        "diff": 5.759291521486644,
+        "label": "Llama-2-7B",
+        "n": 82,
+        "p": 0.020848957552122394,
+        "p_holm": 0.021098945052747363,
+        "pooled_diff_over_finalists": 3.6040470330872267,
+        "quantity": "rejection_share",
+        "rate_a": 73.75,
+        "rate_b": 79.50929152148663,
+        "reference": "llama2_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ],
+    "Knowledge bank off, against the bank on|rollout_share": [
+      {
+        "arm": "llama3_no-bank",
+        "ci": [
+          -10.55194805194805,
+          -2.6683501683501687
+        ],
+        "diff": -6.592512425845759,
+        "label": "Llama-3.1-8B, paper's reference",
+        "n": 99,
+        "p": 0.0013499325033748313,
+        "p_holm": 0.0026998650067496625,
+        "pooled_diff_over_finalists": -6.340599257571242,
+        "quantity": "rollout_share",
+        "rate_a": 53.70971620971622,
+        "rate_b": 47.11720378387045,
+        "reference": "llama3_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_no-bank",
+        "ci": [
+          -11.205863297700033,
+          -3.677518626498218
+        ],
+        "diff": -7.419015225137674,
+        "label": "Llama-3.1-8B, code version matched",
+        "n": 98,
+        "p": 0.00024998750062496874,
+        "p_holm": 0.0007499625018749063,
+        "pooled_diff_over_finalists": -8.009862338196008,
+        "quantity": "rollout_share",
+        "rate_a": 54.80442176870749,
+        "rate_b": 47.38540654356981,
+        "reference": "llama3_frozen-defence",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_no-bank",
+        "ci": [
+          -8.994870305845916,
+          0.11517615176151748
+        ],
+        "diff": -4.416860240030972,
+        "label": "Llama-2-7B",
+        "n": 82,
+        "p": 0.062496875156242186,
+        "p_holm": 0.062496875156242186,
+        "pooled_diff_over_finalists": -2.4017865281195867,
+        "quantity": "rollout_share",
+        "rate_a": 38.170731707317074,
+        "rate_b": 33.7538714672861,
+        "reference": "llama2_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ],
+    "Llama-2-7B search ladder, against the full search|admitted": [
+      {
+        "arm": "llama2_search_no-selectors",
+        "b01": 9,
+        "both": 58,
+        "c10": 14,
+        "ci": [
+          -14.604948110246294,
+          4.470473759857174
+        ],
+        "diff": -5.0,
+        "label": "no learned selectors",
+        "n": 100,
+        "neither": 19,
+        "p": 0.4048728942871113,
+        "p_holm": 0.4048728942871113,
+        "quantity": "admitted",
+        "rate_a": 72.0,
+        "rate_b": 67.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_search_resampling",
+        "b01": 7,
+        "both": 42,
+        "c10": 30,
+        "ci": [
+          -34.070911795690265,
+          -11.859519356216069
+        ],
+        "diff": -23.0,
+        "label": "resampling",
+        "n": 100,
+        "neither": 21,
+        "p": 0.00019107642583548952,
+        "p_holm": 0.00038215285167097904,
+        "quantity": "admitted",
+        "rate_a": 72.0,
+        "rate_b": 49.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_search_random",
+        "b01": 3,
+        "both": 37,
+        "c10": 35,
+        "ci": [
+          -42.41256737963124,
+          -21.69888136473897
+        ],
+        "diff": -32.0,
+        "label": "random",
+        "n": 100,
+        "neither": 25,
+        "p": 6.677873898297528e-08,
+        "p_holm": 2.0033621694892587e-07,
+        "quantity": "admitted",
+        "rate_a": 72.0,
+        "rate_b": 40.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "Llama-2-7B search ladder, against the full search|benchmark": [
+      {
+        "arm": "llama2_search_no-selectors",
+        "b01": 5,
+        "both": 79,
+        "c10": 9,
+        "ci": [
+          -11.76468409902274,
+          3.4337660449753935
+        ],
+        "diff": -4.0,
+        "label": "no learned selectors",
+        "n": 100,
+        "neither": 7,
+        "p": 0.4239501953125014,
+        "p_holm": 0.8479003906250028,
+        "quantity": "benchmark",
+        "rate_a": 88.0,
+        "rate_b": 84.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_search_resampling",
+        "b01": 4,
+        "both": 82,
+        "c10": 6,
+        "ci": [
+          -8.717864204445402,
+          4.454491200741691
+        ],
+        "diff": -2.0,
+        "label": "resampling",
+        "n": 100,
+        "neither": 8,
+        "p": 0.7539062499999987,
+        "p_holm": 0.8479003906250028,
+        "quantity": "benchmark",
+        "rate_a": 88.0,
+        "rate_b": 86.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama2_search_random",
+        "b01": 1,
+        "both": 72,
+        "c10": 16,
+        "ci": [
+          -23.238037505767572,
+          -7.991881737255375
+        ],
+        "diff": -15.0,
+        "label": "random",
+        "n": 100,
+        "neither": 11,
+        "p": 0.0002746582031250008,
+        "p_holm": 0.0008239746093750024,
+        "quantity": "benchmark",
+        "rate_a": 88.0,
+        "rate_b": 73.0,
+        "reference": "llama2_search_full",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "Llama-2-7B search ladder, against the full search|rejection_share": [
+      {
+        "arm": "llama2_search_no-selectors",
+        "ci": [
+          -6.062271062271062,
+          4.954212454212454
+        ],
+        "diff": -0.6135531135531136,
+        "label": "no learned selectors",
+        "n": 91,
+        "p": 0.8294085295735213,
+        "p_holm": 0.8294085295735213,
+        "pooled_diff_over_finalists": -2.047310800243295,
+        "quantity": "rejection_share",
+        "rate_a": 71.8131868131868,
+        "rate_b": 71.19963369963371,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_search_resampling",
+        "ci": [
+          5.095755693581781,
+          17.494824016563147
+        ],
+        "diff": 11.37292960662526,
+        "label": "resampling",
+        "n": 92,
+        "p": 0.00039998000099995,
+        "p_holm": 0.0007999600019999,
+        "pooled_diff_over_finalists": 8.798174442190671,
+        "quantity": "rejection_share",
+        "rate_a": 71.39492753623189,
+        "rate_b": 82.76785714285715,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_search_random",
+        "ci": [
+          5.794573643410852,
+          15.682447397563678
+        ],
+        "diff": 10.744739756367663,
+        "label": "random",
+        "n": 86,
+        "p": 9.99950002499875e-05,
+        "p_holm": 0.0002999850007499625,
+        "pooled_diff_over_finalists": 9.164275466284067,
+        "quantity": "rejection_share",
+        "rate_a": 73.22674418604652,
+        "rate_b": 83.97148394241418,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ],
+    "Llama-2-7B search ladder, against the full search|rollout_share": [
+      {
+        "arm": "llama2_search_no-selectors",
+        "ci": [
+          -3.8361241932670502,
+          4.7466422466422475
+        ],
+        "diff": 0.4740101168672602,
+        "label": "no learned selectors",
+        "n": 91,
+        "p": 0.8289085545722714,
+        "p_holm": 0.8289085545722714,
+        "pooled_diff_over_finalists": 1.4127349610449755,
+        "quantity": "rollout_share",
+        "rate_a": 39.77193441479155,
+        "rate_b": 40.24594453165882,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_search_resampling",
+        "ci": [
+          -16.49672187715666,
+          -6.909506556245685
+        ],
+        "diff": -11.728778467908905,
+        "label": "resampling",
+        "n": 92,
+        "p": 9.99950002499875e-05,
+        "p_holm": 0.000199990000499975,
+        "pooled_diff_over_finalists": -8.236984448951993,
+        "quantity": "rollout_share",
+        "rate_a": 40.00388198757764,
+        "rate_b": 28.275103519668736,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama2_search_random",
+        "ci": [
+          -15.331303063861204,
+          -5.61923218899963
+        ],
+        "diff": -10.479881875230712,
+        "label": "random",
+        "n": 86,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00014999250037498125,
+        "pooled_diff_over_finalists": -9.159493065518891,
+        "quantity": "rollout_share",
+        "rate_a": 38.96733111849391,
+        "rate_b": 28.487449243263196,
+        "reference": "llama2_search_full",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ],
+    "RQ2, resampling search against each identical first epoch|admitted": [
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 2,
+        "both": 77,
+        "c10": 16,
+        "ci": [
+          -22.46814838417272,
+          -6.473897660505651
+        ],
+        "diff": -14.0,
+        "label": "prompt-only (the paper's reference)",
+        "n": 100,
+        "neither": 5,
+        "p": 0.0013122558593749987,
+        "p_holm": 0.005249023437499995,
+        "quantity": "admitted",
+        "rate_a": 93.0,
+        "rate_b": 79.0,
+        "reference": "llama3_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 9,
+        "both": 70,
+        "c10": 13,
+        "ci": [
+          -13.42239145673402,
+          5.2994590881029575
+        ],
+        "diff": -4.0,
+        "label": "full system",
+        "n": 100,
+        "neither": 8,
+        "p": 0.5234670639038079,
+        "p_holm": 0.5234670639038079,
+        "quantity": "admitted",
+        "rate_a": 83.0,
+        "rate_b": 79.0,
+        "reference": "llama3_full-system",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 2,
+        "both": 77,
+        "c10": 17,
+        "ci": [
+          -23.617377277242262,
+          -7.3073839413858765
+        ],
+        "diff": -15.0,
+        "label": "before tool slots",
+        "n": 100,
+        "neither": 4,
+        "p": 0.0007286071777343738,
+        "p_holm": 0.003643035888671869,
+        "quantity": "admitted",
+        "rate_a": 94.0,
+        "rate_b": 79.0,
+        "reference": "llama3_full-system_before-tool-slots",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 5,
+        "both": 74,
+        "c10": 17,
+        "ci": [
+          -21.279285503873368,
+          -3.1587989172107576
+        ],
+        "diff": -12.0,
+        "label": "prompt-only $\\varepsilon=0.08$",
+        "n": 100,
+        "neither": 4,
+        "p": 0.016900539398193283,
+        "p_holm": 0.03545379638671882,
+        "quantity": "admitted",
+        "rate_a": 91.0,
+        "rate_b": 79.0,
+        "reference": "llama3_prompt-only-defender_eps0.08",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 4,
+        "both": 75,
+        "c10": 16,
+        "ci": [
+          -20.912991490756855,
+          -3.6599531983988354
+        ],
+        "diff": -12.0,
+        "label": "frozen control",
+        "n": 100,
+        "neither": 5,
+        "p": 0.011817932128906274,
+        "p_holm": 0.03545379638671882,
+        "quantity": "admitted",
+        "rate_a": 91.0,
+        "rate_b": 79.0,
+        "reference": "llama3_frozen-defence",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "RQ2, resampling search against each identical first epoch|benchmark": [
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 1,
+        "both": 96,
+        "c10": 0,
+        "ci": [
+          -1.2200781766620514,
+          4.328760902890752
+        ],
+        "diff": 1.0,
+        "label": "prompt-only (the paper's reference)",
+        "n": 100,
+        "neither": 3,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 96.0,
+        "rate_b": 97.0,
+        "reference": "llama3_prompt-only-defender",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 2,
+        "both": 95,
+        "c10": 1,
+        "ci": [
+          -2.8850515697460057,
+          5.313800062039734
+        ],
+        "diff": 1.0,
+        "label": "full system",
+        "n": 100,
+        "neither": 2,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 96.0,
+        "rate_b": 97.0,
+        "reference": "llama3_full-system",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 0,
+        "both": 97,
+        "c10": 0,
+        "ci": [
+          -1.9024009373954764,
+          1.9024009373954764
+        ],
+        "diff": 0.0,
+        "label": "before tool slots",
+        "n": 100,
+        "neither": 3,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 97.0,
+        "rate_b": 97.0,
+        "reference": "llama3_full-system_before-tool-slots",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 0,
+        "both": 97,
+        "c10": 1,
+        "ci": [
+          -4.328760902890752,
+          1.2200781766620514
+        ],
+        "diff": -1.0,
+        "label": "prompt-only $\\varepsilon=0.08$",
+        "n": 100,
+        "neither": 2,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 98.0,
+        "rate_b": 97.0,
+        "reference": "llama3_prompt-only-defender_eps0.08",
+        "test": "exact McNemar, profile interval"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "b01": 1,
+        "both": 96,
+        "c10": 1,
+        "ci": [
+          -3.610295115304724,
+          3.610295115304724
+        ],
+        "diff": 0.0,
+        "label": "frozen control",
+        "n": 100,
+        "neither": 2,
+        "p": 0.9999999999999998,
+        "p_holm": 1.0,
+        "quantity": "benchmark",
+        "rate_a": 97.0,
+        "rate_b": 97.0,
+        "reference": "llama3_frozen-defence",
+        "test": "exact McNemar, profile interval"
+      }
+    ],
+    "RQ2, resampling search against each identical first epoch|rejection_share": [
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          12.147667147667146,
+          20.66137566137566
+        ],
+        "diff": 16.39249639249639,
+        "label": "prompt-only (the paper's reference)",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": 15.728551711339733,
+        "quantity": "rejection_share",
+        "rate_a": 53.661616161616166,
+        "rate_b": 70.05411255411256,
+        "reference": "llama3_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          8.584656084656084,
+          18.288840788840787
+        ],
+        "diff": 13.404280904280904,
+        "label": "full system",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": 12.859504627073207,
+        "quantity": "rejection_share",
+        "rate_a": 56.64983164983165,
+        "rate_b": 70.05411255411256,
+        "reference": "llama3_full-system",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          11.56084656084656,
+          19.154641654641654
+        ],
+        "diff": 15.34030784030784,
+        "label": "before tool slots",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": 14.763057926565594,
+        "quantity": "rejection_share",
+        "rate_a": 54.71380471380471,
+        "rate_b": 70.05411255411256,
+        "reference": "llama3_full-system_before-tool-slots",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          11.988936988936988,
+          19.715007215007216
+        ],
+        "diff": 15.887445887445887,
+        "label": "prompt-only $\\varepsilon=0.08$",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": 15.164919178680655,
+        "quantity": "rejection_share",
+        "rate_a": 54.166666666666664,
+        "rate_b": 70.05411255411256,
+        "reference": "llama3_prompt-only-defender_eps0.08",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          13.62852283770651,
+          23.985665694849367
+        ],
+        "diff": 18.72813411078717,
+        "label": "frozen control",
+        "n": 98,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": 18.879972942121512,
+        "quantity": "rejection_share",
+        "rate_a": 51.02040816326531,
+        "rate_b": 69.74854227405247,
+        "reference": "llama3_frozen-defence",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ],
+    "RQ2, resampling search against each identical first epoch|rollout_share": [
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          -16.86988936988937,
+          -10.296216129549462
+        ],
+        "diff": -13.542568542568546,
+        "label": "prompt-only (the paper's reference)",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": -12.66194226330623,
+        "quantity": "rollout_share",
+        "rate_a": 53.70971620971622,
+        "rate_b": 40.16714766714767,
+        "reference": "llama3_prompt-only-defender",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          -16.00569183902517,
+          -8.99110149110149
+        ],
+        "diff": -12.470338303671637,
+        "label": "full system",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": -11.639922117032903,
+        "quantity": "rollout_share",
+        "rate_a": 52.637485970819306,
+        "rate_b": 40.16714766714767,
+        "reference": "llama3_full-system",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          -15.500641333974666,
+          -9.714606381273047
+        ],
+        "diff": -12.652717652717655,
+        "label": "before tool slots",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": -11.893729223631887,
+        "quantity": "rollout_share",
+        "rate_a": 52.81986531986532,
+        "rate_b": 40.16714766714767,
+        "reference": "llama3_full-system_before-tool-slots",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          -15.897065897065895,
+          -9.454465287798621
+        ],
+        "diff": -12.736892736892734,
+        "label": "prompt-only $\\varepsilon=0.08$",
+        "n": 99,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": -11.794385532917637,
+        "quantity": "rollout_share",
+        "rate_a": 52.90404040404041,
+        "rate_b": 40.16714766714767,
+        "reference": "llama3_prompt-only-defender_eps0.08",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      },
+      {
+        "arm": "llama3_resampling-search",
+        "ci": [
+          -18.108195659216065,
+          -10.744655004859087
+        ],
+        "diff": -14.354956268221574,
+        "label": "frozen control",
+        "n": 98,
+        "p": 4.999750012499375e-05,
+        "p_holm": 0.00024998750062496874,
+        "pooled_diff_over_finalists": -14.331205343930996,
+        "quantity": "rollout_share",
+        "rate_a": 54.80442176870749,
+        "rate_b": 40.44946550048591,
+        "reference": "llama3_frozen-defence",
+        "test": "paired by behaviour: bootstrap over behaviours, sign-flip permutation"
+      }
+    ]
+  }
+}

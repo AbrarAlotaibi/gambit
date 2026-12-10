@@ -1,0 +1,8 @@
+{
+  "guard_enabled": true,
+  "admission_mode": "auto",
+  "proxy_mastered": 2,
+  "trusted_mastered": 1,
+  "quarantined_or_unresolved": 1,
+  "persistent_learning_allowed": true
+}

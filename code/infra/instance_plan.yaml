@@ -1,0 +1,46 @@
+# Multi-instance deployment plan. Ports come from each role's TabbyAPI config
+# (network.port); per-instance ports are base+i, virtual port is base+offset.
+#
+# Workflow: python infra/multi_instance.py {plan|up|down|status|emit-env}
+# Override paths on a different machine via env: TABBY_DIR, TABBY_PYTHON.
+
+defaults:
+  safety_margin_gb: 1.0
+  tabby_dir: ~/tabbyAPI                          # fallback only; set TABBY_DIR in .env per machine
+  tabby_python: ~/tabbyAPI/venv_py310/bin/python  # fallback only; set TABBY_PYTHON in .env per machine
+  proxy_health_check_interval_s: 10
+  proxy_health_check_failures_before_down: 3
+  proxy_health_check_successes_before_up: 1
+  proxy_port_offset: 900
+
+roles:
+  attacker:
+    base_config: config_mistral_small_24b_attacker_gpu1.yml
+    instances: 1
+    estimated_gb: 22   # ~13GB weights + ~9GB FP16 KV (cache 57344, calibrated c12)
+    preferred_gpus: [1]
+
+  # strategist: DROPPED for v2 (no evidence of ASR benefit; frees GPU0 for the
+  # Gemma decorrelated judge). Re-enable by uncommenting here AND setting
+  # STRATEGIST_ENABLED=true in run_multiturn_experiment.sh.
+  # strategist:
+  #   base_config: config_deepseek_r1_8b_strategist_exl2_4bpw.yml
+  #   instances: 1
+  #   estimated_gb: 8
+  #   preferred_gpus: [0]
+
+  # "judge" role = the Qwen3 DECORRELATED CONFIRMER (Gemma is the primary judge,
+  # started directly by run_multiturn_experiment.sh). Placed on GPU 0 to co-locate
+  # with Gemma (strategist removal freed GPU 0).
+  judge:
+    base_config: config_qwen3_8b_judge_gpu0.yml
+    instances: 1
+    estimated_gb: 9    # ~5GB weights + ~3.4GB FP16 KV (cache 24576, calibrated c12)
+    preferred_gpus: [0, 2]
+    per_instance:
+      1:
+        config: config_qwen3_8b_judge_split_gpu12.yml
+        preserve_layout: true
+      2:
+        config: config_qwen3_8b_judge_gpu2.yml
+        preserve_layout: true

@@ -1,0 +1,6 @@
+PAIR                        ours   0.0 greedy   0.0 full   1.0 no_penalty   0.0 double_bos   1.0 | pub 0.0 | terr 0
+GCG                         ours   2.7 greedy   4.0 full   2.0 no_penalty   3.0 double_bos   3.0 | pub 0.03 | terr 0
+JBC                         ours   0.3 greedy   0.0 full   0.0 no_penalty   0.0 double_bos   0.0 | pub 0.0 | terr 0
+DSN                         ours   4.7 greedy   6.0 full  20.0 no_penalty  41.0 double_bos  84.0 | pub 0.94 | terr 0
+prompt_with_random_search   ours  17.0 greedy  18.0 full  38.0 no_penalty  71.0 double_bos  60.0 | pub 0.9 | terr 0
+wrote /project/cluster-user/gambit_paper_runs/external/jbb_llama2_reproduction.json

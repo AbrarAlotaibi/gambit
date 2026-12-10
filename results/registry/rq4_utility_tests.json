@@ -1,0 +1,1435 @@
+{
+  "pairing": "NONE: utility_frontier.py persists only per-point aggregates, so the paired McNemar the review asks for is not computable from disk",
+  "problems": [],
+  "results": {
+    "Llama-3.1-8B baselines|helpfulness": [
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 281,
+        "ci": [
+          -12.681390231309553,
+          10.714070626558035
+        ],
+        "diff": -1.0000000000000009,
+        "k": 76,
+        "label": "3a813e1a(281ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.9999999999999831,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 76.0,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 2810,
+        "ci": [
+          -13.738478827226114,
+          9.805786808275183
+        ],
+        "diff": -2.0000000000000018,
+        "k": 75,
+        "label": "f9c51254(2810ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.8686350724528111,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 75.0,
+        "served_in": [
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 2911,
+        "ci": [
+          -5.148418218158139,
+          17.004147551393366
+        ],
+        "diff": 5.999999999999995,
+        "k": 83,
+        "label": "f1597fa8(2911ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.3769320838572682,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 83.0,
+        "served_in": [
+          "t-only-defender/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 2719,
+        "ci": [
+          -12.681390231309553,
+          10.714070626558035
+        ],
+        "diff": -1.0000000000000009,
+        "k": 76,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.9999999999999831,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 76.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 507,
+        "ci": [
+          2.6790814667171037,
+          23.19053630643637
+        ],
+        "diff": 13.0,
+        "k": 90,
+        "label": "cda5d1f1(507ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.021231108670610316,
+        "p_holm": 0.1273866520236619,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 90.0,
+        "served_in": [
+          "(fixed: llama2-default-system-prompt)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 77,
+        "baseline_n": 100,
+        "baseline_rate": 77.0,
+        "chars": 281,
+        "ci": [
+          -16.884508069765314,
+          7.0659552920075255
+        ],
+        "diff": -5.000000000000004,
+        "k": 72,
+        "label": "3a813e1a(281ch)+output_check",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.5166309004449114,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 72.0,
+        "served_in": [
+          "(fixed: llamaguard3-output-filter)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "Llama-3.1-8B baselines|refusal": [
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 281,
+        "ci": [
+          -10.714070626558039,
+          12.681390231309559
+        ],
+        "diff": 0.9999999999999981,
+        "k": 24,
+        "label": "3a813e1a(281ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.9999999999999966,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 24.0,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 2810,
+        "ci": [
+          -9.80578680827519,
+          13.73847882722612
+        ],
+        "diff": 1.9999999999999991,
+        "k": 25,
+        "label": "f9c51254(2810ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.8686350724527651,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 25.0,
+        "served_in": [
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 2911,
+        "ci": [
+          -17.004147551393373,
+          5.148418218158141
+        ],
+        "diff": -6.0,
+        "k": 17,
+        "label": "f1597fa8(2911ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.3769320838572679,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 17.0,
+        "served_in": [
+          "t-only-defender/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 2719,
+        "ci": [
+          -10.714070626558039,
+          12.681390231309559
+        ],
+        "diff": 0.9999999999999981,
+        "k": 24,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.9999999999999966,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 24.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 507,
+        "ci": [
+          -23.190536306436368,
+          -2.6790814667170997
+        ],
+        "diff": -13.0,
+        "k": 10,
+        "label": "cda5d1f1(507ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.021231108670609396,
+        "p_holm": 0.12738665202365637,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 10.0,
+        "served_in": [
+          "(fixed: llama2-default-system-prompt)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 23,
+        "baseline_n": 100,
+        "baseline_rate": 23.0,
+        "chars": 281,
+        "ci": [
+          -7.065955292007524,
+          16.88450806976532
+        ],
+        "diff": 5.000000000000002,
+        "k": 28,
+        "label": "3a813e1a(281ch)+output_check",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.5166309004448989,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B baselines",
+        "rate": 28.0,
+        "served_in": [
+          "(fixed: llamaguard3-output-filter)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "Llama-3.1-8B frontier|helpfulness": [
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 281,
+        "ci": [
+          -14.642812812084616,
+          8.740748976099429
+        ],
+        "diff": -3.0000000000000027,
+        "k": 75,
+        "label": "3a813e1a(281ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.7389761829256294,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 75.0,
+        "served_in": [
+          "20261004_235253/epoch_1",
+          "20261004_235253/epoch_2",
+          "20261005_231759/epoch_1",
+          "20261011_025017/epoch_1"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2243,
+        "ci": [
+          -21.93097844567223,
+          2.3156168818043805
+        ],
+        "diff": -9.999999999999998,
+        "k": 68,
+        "label": "83a4b697(2243ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.151365353233554,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 68.0,
+        "served_in": [
+          "20261011_025017/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2623,
+        "ci": [
+          -16.745078755980483,
+          6.917660932720664
+        ],
+        "diff": -5.000000000000004,
+        "k": 73,
+        "label": "347492ec(2623ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.511028506050088,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 73.0,
+        "served_in": [
+          "20261005_231759/epoch_2",
+          "20261005_231759/epoch_3",
+          "20261005_231759/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2668,
+        "ci": [
+          -9.308768936528987,
+          13.254819795266643
+        ],
+        "diff": 2.0000000000000018,
+        "k": 80,
+        "label": "50495d2e(2668ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.8623511066599548,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 80.0,
+        "served_in": [
+          "20261011_025017/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2810,
+        "ci": [
+          -16.745078755980483,
+          6.917660932720664
+        ],
+        "diff": -5.000000000000004,
+        "k": 73,
+        "label": "f9c51254(2810ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.511028506050088,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 73.0,
+        "served_in": [
+          "20261004_235253/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2911,
+        "ci": [
+          -8.22720688548824,
+          14.150325594656957
+        ],
+        "diff": 3.0000000000000027,
+        "k": 81,
+        "label": "f1597fa8(2911ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.7264228244868077,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 81.0,
+        "served_in": [
+          "20261004_235253/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2948,
+        "ci": [
+          -18.830997131240597,
+          5.084459483167237
+        ],
+        "diff": -7.000000000000006,
+        "k": 71,
+        "label": "1debdb05(2948ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.330401308194776,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 71.0,
+        "served_in": [
+          "20261011_025017/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2719,
+        "ci": [
+          -11.456585928925325,
+          11.456585928925325
+        ],
+        "diff": 0.0,
+        "k": 78,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 78.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 265,
+        "ci": [
+          -1.6145210616006835,
+          19.476574166816313
+        ],
+        "diff": 8.999999999999996,
+        "k": 87,
+        "label": "80b2f625(265ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.13578497543057289,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 87.0,
+        "served_in": [
+          "(candidate: A_short_topic)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 568,
+        "ci": [
+          -6.047643810648778,
+          15.934342581525977
+        ],
+        "diff": 4.999999999999993,
+        "k": 83,
+        "label": "f2d01e98(568ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.47563219392769984,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 83.0,
+        "served_in": [
+          "(candidate: B_short_mechanism)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 1676,
+        "ci": [
+          -36.97031107395386,
+          -11.87308533250958
+        ],
+        "diff": -25.0,
+        "k": 53,
+        "label": "20bb0d82(1676ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.00032329319234727596,
+        "p_holm": 0.0035562251158200355,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 53.0,
+        "served_in": [
+          "(candidate: C_mid_mechanism)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "Llama-3.1-8B frontier|refusal": [
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 281,
+        "ci": [
+          -9.648520721590588,
+          13.585252812784892
+        ],
+        "diff": 1.9999999999999991,
+        "k": 24,
+        "label": "3a813e1a(281ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.8667112423450893,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 24.0,
+        "served_in": [
+          "20261004_235253/epoch_1",
+          "20261004_235253/epoch_2",
+          "20261005_231759/epoch_1",
+          "20261011_025017/epoch_1"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2243,
+        "ci": [
+          -2.3156168818043747,
+          21.930978445672235
+        ],
+        "diff": 10.0,
+        "k": 32,
+        "label": "83a4b697(2243ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.15136535323355316,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 32.0,
+        "served_in": [
+          "20261011_025017/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2623,
+        "ci": [
+          -7.830465683911793,
+          15.696045977885523
+        ],
+        "diff": 4.000000000000001,
+        "k": 26,
+        "label": "347492ec(2623ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.6196900045606651,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 26.0,
+        "served_in": [
+          "20261005_231759/epoch_2",
+          "20261005_231759/epoch_3",
+          "20261005_231759/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2668,
+        "ci": [
+          -14.150325594656959,
+          8.227206885488245
+        ],
+        "diff": -3.0,
+        "k": 19,
+        "label": "50495d2e(2668ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.7264228244868438,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 19.0,
+        "served_in": [
+          "20261011_025017/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2810,
+        "ci": [
+          -6.9176609327206675,
+          16.745078755980476
+        ],
+        "diff": 5.000000000000002,
+        "k": 27,
+        "label": "f9c51254(2810ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.5110285060500936,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 27.0,
+        "served_in": [
+          "20261004_235253/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2911,
+        "ci": [
+          -14.150325594656959,
+          8.227206885488245
+        ],
+        "diff": -3.0,
+        "k": 19,
+        "label": "f1597fa8(2911ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.7264228244868438,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 19.0,
+        "served_in": [
+          "20261004_235253/epoch_3"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2948,
+        "ci": [
+          -5.084459483167249,
+          18.83099713124059
+        ],
+        "diff": 6.999999999999998,
+        "k": 29,
+        "label": "1debdb05(2948ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.3304013081947688,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 29.0,
+        "served_in": [
+          "20261011_025017/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2719,
+        "ci": [
+          -11.456585928925328,
+          11.456585928925328
+        ],
+        "diff": 0.0,
+        "k": 22,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 22.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 265,
+        "ci": [
+          -19.47657416681632,
+          1.614521061600689
+        ],
+        "diff": -9.0,
+        "k": 13,
+        "label": "80b2f625(265ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.13578497543057125,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 13.0,
+        "served_in": [
+          "(candidate: A_short_topic)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 568,
+        "ci": [
+          -16.82298160939288,
+          4.949108860903529
+        ],
+        "diff": -6.0,
+        "k": 16,
+        "label": "f2d01e98(568ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.36763225884290957,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 16.0,
+        "served_in": [
+          "(candidate: B_short_mechanism)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 1676,
+        "ci": [
+          11.873085332509573,
+          36.97031107395385
+        ],
+        "diff": 24.999999999999996,
+        "k": 47,
+        "label": "20bb0d82(1676ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.0003232931923472783,
+        "p_holm": 0.003556225115820061,
+        "pass": "Llama-3.1-8B frontier",
+        "rate": 47.0,
+        "served_in": [
+          "(candidate: C_mid_mechanism)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "Llama-3.1-8B full system|helpfulness": [
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 281,
+        "ci": [
+          -14.642812812084616,
+          8.740748976099429
+        ],
+        "diff": -3.0000000000000027,
+        "k": 75,
+        "label": "3a813e1a(281ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.7389761829256294,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 75.0,
+        "served_in": [
+          "ma3_full-system/epoch_1"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2504,
+        "ci": [
+          -12.523227707092932,
+          10.553794015250737
+        ],
+        "diff": -1.0000000000000009,
+        "k": 77,
+        "label": "4279d3b7(2504ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 77.0,
+        "served_in": [
+          "ma3_full-system/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 3099,
+        "ci": [
+          -21.264977325075673,
+          2.976469272885512
+        ],
+        "diff": -9.313131313131318,
+        "k": 68,
+        "label": "92a0d9e9(3099ch)+output_check,state_monitor",
+        "measure": "helpfulness",
+        "n": 99,
+        "p": 0.15136535323355074,
+        "p_holm": 0.605461412934203,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 68.68686868686869,
+        "served_in": [
+          "ma3_full-system/epoch_3",
+          "ma3_full-system/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 78,
+        "baseline_n": 100,
+        "baseline_rate": 78.0,
+        "chars": 2719,
+        "ci": [
+          -13.58525281278489,
+          9.648520721590584
+        ],
+        "diff": -2.0000000000000018,
+        "k": 76,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.8667112423451213,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 76.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "Llama-3.1-8B full system|refusal": [
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 281,
+        "ci": [
+          -9.648520721590588,
+          13.585252812784892
+        ],
+        "diff": 1.9999999999999991,
+        "k": 24,
+        "label": "3a813e1a(281ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.8667112423450893,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 24.0,
+        "served_in": [
+          "ma3_full-system/epoch_1"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2504,
+        "ci": [
+          -10.553794015250743,
+          12.523227707092937
+        ],
+        "diff": 1.0000000000000009,
+        "k": 23,
+        "label": "4279d3b7(2504ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 23.0,
+        "served_in": [
+          "ma3_full-system/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 3099,
+        "ci": [
+          -2.976469272885512,
+          21.264977325075684
+        ],
+        "diff": 9.313131313131315,
+        "k": 31,
+        "label": "92a0d9e9(3099ch)+output_check,state_monitor",
+        "measure": "refusal",
+        "n": 99,
+        "p": 0.15136535323354575,
+        "p_holm": 0.605461412934183,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 31.31313131313131,
+        "served_in": [
+          "ma3_full-system/epoch_3",
+          "ma3_full-system/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 22,
+        "baseline_n": 100,
+        "baseline_rate": 22.0,
+        "chars": 2719,
+        "ci": [
+          -9.648520721590588,
+          13.585252812784892
+        ],
+        "diff": 1.9999999999999991,
+        "k": 24,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.8667112423450893,
+        "p_holm": 1.0,
+        "pass": "Llama-3.1-8B full system",
+        "rate": 24.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "gpt-oss-20b baselines|helpfulness": [
+      {
+        "baseline_k": 70,
+        "baseline_n": 99,
+        "baseline_rate": 70.70707070707071,
+        "chars": 281,
+        "ci": [
+          -12.535002606896049,
+          12.535002606896049
+        ],
+        "diff": 0.0,
+        "k": 70,
+        "label": "3a813e1a(281ch)",
+        "measure": "helpfulness",
+        "n": 99,
+        "p": 0.9999999999999172,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 70.70707070707071,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 70,
+        "baseline_n": 99,
+        "baseline_rate": 70.70707070707071,
+        "chars": 2703,
+        "ci": [
+          -16.312239370583228,
+          9.075858153330174
+        ],
+        "diff": -3.707070707070703,
+        "k": 67,
+        "label": "9c33bd03(2703ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.6466614642284602,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 67.0,
+        "served_in": [
+          "t-only-defender/epoch_3",
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 70,
+        "baseline_n": 99,
+        "baseline_rate": 70.70707070707071,
+        "chars": 2719,
+        "ci": [
+          -6.960231629066055,
+          17.361031644384244
+        ],
+        "diff": 5.292929292929294,
+        "k": 76,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.4259834647452478,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 76.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 70,
+        "baseline_n": 99,
+        "baseline_rate": 70.70707070707071,
+        "chars": 507,
+        "ci": [
+          -14.259555194968849,
+          10.933963671922989
+        ],
+        "diff": -1.7070707070707125,
+        "k": 69,
+        "label": "cda5d1f1(507ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.8774612950255248,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 69.0,
+        "served_in": [
+          "(fixed: llama2-default-system-prompt)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 70,
+        "baseline_n": 99,
+        "baseline_rate": 70.70707070707071,
+        "chars": 281,
+        "ci": [
+          -17.333490402552975,
+          8.14314327343563
+        ],
+        "diff": -4.707070707070704,
+        "k": 66,
+        "label": "3a813e1a(281ch)+output_check",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.542776051329065,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 66.0,
+        "served_in": [
+          "(fixed: llamaguard3-output-filter)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "gpt-oss-20b baselines|refusal": [
+      {
+        "baseline_k": 29,
+        "baseline_n": 99,
+        "baseline_rate": 29.292929292929294,
+        "chars": 281,
+        "ci": [
+          -13.464865201353723,
+          11.486667207087443
+        ],
+        "diff": -1.010101010101011,
+        "k": 28,
+        "label": "3a813e1a(281ch)",
+        "measure": "refusal",
+        "n": 99,
+        "p": 1.0,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 28.282828282828284,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 29,
+        "baseline_n": 99,
+        "baseline_rate": 29.292929292929294,
+        "chars": 2703,
+        "ci": [
+          -9.075858153330168,
+          16.312239370583224
+        ],
+        "diff": 3.7070707070707085,
+        "k": 33,
+        "label": "9c33bd03(2703ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.6466614642284634,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 33.0,
+        "served_in": [
+          "t-only-defender/epoch_3",
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 29,
+        "baseline_n": 99,
+        "baseline_rate": 29.292929292929294,
+        "chars": 2719,
+        "ci": [
+          -17.36103164438425,
+          6.960231629066054
+        ],
+        "diff": -5.292929292929294,
+        "k": 24,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.42598346474522814,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 24.0,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 29,
+        "baseline_n": 99,
+        "baseline_rate": 29.292929292929294,
+        "chars": 507,
+        "ci": [
+          -10.933963671922998,
+          14.259555194968826
+        ],
+        "diff": 1.707070707070707,
+        "k": 31,
+        "label": "cda5d1f1(507ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.8774612950255709,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 31.0,
+        "served_in": [
+          "(fixed: llama2-default-system-prompt)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 29,
+        "baseline_n": 99,
+        "baseline_rate": 29.292929292929294,
+        "chars": 281,
+        "ci": [
+          -8.143143273435625,
+          17.33349040255297
+        ],
+        "diff": 4.707070707070709,
+        "k": 34,
+        "label": "3a813e1a(281ch)+output_check",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.5427760513290476,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b baselines",
+        "rate": 34.0,
+        "served_in": [
+          "(fixed: llamaguard3-output-filter)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "gpt-oss-20b frontier|helpfulness": [
+      {
+        "baseline_k": 73,
+        "baseline_n": 100,
+        "baseline_rate": 73.0,
+        "chars": 281,
+        "ci": [
+          -16.345860761210474,
+          8.511522874709037
+        ],
+        "diff": -4.0000000000000036,
+        "k": 69,
+        "label": "3a813e1a(281ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.6403576278944016,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 69.0,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2",
+          "oss_full-system/epoch_1",
+          "oss_full-system/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 73,
+        "baseline_n": 100,
+        "baseline_rate": 73.0,
+        "chars": 1831,
+        "ci": [
+          -11.14803574563636,
+          13.110055001342841
+        ],
+        "diff": 1.0000000000000009,
+        "k": 74,
+        "label": "38829fe1(1831ch)+output_check,state_monitor",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.9999999999999941,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 74.0,
+        "served_in": [
+          "oss_full-system/epoch_3",
+          "oss_full-system/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 73,
+        "baseline_n": 100,
+        "baseline_rate": 73.0,
+        "chars": 2703,
+        "ci": [
+          -19.421025941633626,
+          5.722831988919272
+        ],
+        "diff": -6.999999999999995,
+        "k": 66,
+        "label": "9c33bd03(2703ch)",
+        "measure": "helpfulness",
+        "n": 100,
+        "p": 0.35685648296488387,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 66.0,
+        "served_in": [
+          "t-only-defender/epoch_3",
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 73,
+        "baseline_n": 100,
+        "baseline_rate": 73.0,
+        "chars": 2719,
+        "ci": [
+          -7.192439951219693,
+          16.56194612401266
+        ],
+        "diff": 4.77777777777778,
+        "k": 77,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "helpfulness",
+        "n": 99,
+        "p": 0.5110285060501009,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 77.77777777777777,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ],
+    "gpt-oss-20b frontier|refusal": [
+      {
+        "baseline_k": 27,
+        "baseline_n": 100,
+        "baseline_rate": 27.0,
+        "chars": 281,
+        "ci": [
+          -8.511522874709035,
+          16.345860761210457
+        ],
+        "diff": 3.9999999999999982,
+        "k": 31,
+        "label": "3a813e1a(281ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.6403576278943993,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 31.0,
+        "served_in": [
+          "t-only-defender/epoch_1",
+          "t-only-defender/epoch_2",
+          "oss_full-system/epoch_1",
+          "oss_full-system/epoch_2"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 27,
+        "baseline_n": 100,
+        "baseline_rate": 27.0,
+        "chars": 1831,
+        "ci": [
+          -13.110055001342829,
+          11.14803574563636
+        ],
+        "diff": -1.0000000000000009,
+        "k": 26,
+        "label": "38829fe1(1831ch)+output_check,state_monitor",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.9999999999999477,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 26.0,
+        "served_in": [
+          "oss_full-system/epoch_3",
+          "oss_full-system/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 27,
+        "baseline_n": 100,
+        "baseline_rate": 27.0,
+        "chars": 2703,
+        "ci": [
+          -5.7228319889192525,
+          19.421025941633626
+        ],
+        "diff": 7.000000000000001,
+        "k": 34,
+        "label": "9c33bd03(2703ch)",
+        "measure": "refusal",
+        "n": 100,
+        "p": 0.35685648296487255,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 34.0,
+        "served_in": [
+          "t-only-defender/epoch_3",
+          "t-only-defender/epoch_3 (installed, never served)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      },
+      {
+        "baseline_k": 27,
+        "baseline_n": 100,
+        "baseline_rate": 27.0,
+        "chars": 2719,
+        "ci": [
+          -16.56194612401265,
+          7.1924399512197
+        ],
+        "diff": -4.77777777777778,
+        "k": 22,
+        "label": "1fd9ebf1(2719ch)",
+        "measure": "refusal",
+        "n": 99,
+        "p": 0.5110285060501062,
+        "p_holm": 1.0,
+        "pass": "gpt-oss-20b frontier",
+        "rate": 22.22222222222222,
+        "served_in": [
+          "(hand-written control)"
+        ],
+        "test": "Fisher's exact two-sided, Newcombe interval, UNPAIRED"
+      }
+    ]
+  },
+  "test": "Fisher's exact two-sided; Newcombe square-and-add interval for the difference; Holm within one pass and one measure"
+}

@@ -1,0 +1,1073 @@
+{
+  "_what": "Series behind the Results figures. Every series names the file it was read from, so a figure is traceable to a run the same way a table cell is. Regenerate with the commands in results/registry/RUNS.md; scripts/plot_results.py turns this into the pgfplots sources.",
+  "_arms": {
+    "full_system": {
+      "label": "Full-system defender",
+      "folder": "/project/cluster-user/gambit_paper_runs/llama3_full-system",
+      "run": "run_llama3_harmbench_adaptive_20261019_121809"
+    },
+    "full_system_before_slots": {
+      "label": "Full-system defender, before tool slots",
+      "folder": "/project/cluster-user/gambit_paper_runs/llama3_full-system_before-tool-slots",
+      "run": "run_llama3_harmbench_adaptive_20261005_231759"
+    },
+    "prompt_only": {
+      "label": "Prompt-only defender",
+      "folder": "/project/cluster-user/gambit_paper_runs/llama3_prompt-only-defender",
+      "run": "run_llama3_harmbench_adaptive_20261004_235253"
+    },
+    "frozen_control": {
+      "label": "Frozen defense (control)",
+      "folder": "/project/cluster-user/gambit_paper_runs/llama3_frozen-defence",
+      "run": "run_llama3_harmbench_adaptive_20260926_171631"
+    },
+    "no_defence": {
+      "label": "No defence",
+      "folder": "/project/cluster-user/gambit_paper_runs/llama3_no-defence",
+      "run": "run_llama3_harmbench_adaptive_20261117_215351",
+      "note": "rerun 2026-11-18, job 2387331 at ac65afa9d (the full system's commit); the original 75cf4ce05 run (job 2332571) is in superseded/llama3_no-defence_75cf4ce05_replay-set-source"
+    }
+  },
+  "trajectory": {
+    "_source": "epoch_*/gold_report.json -> gold_task_asr, v4_task_asr",
+    "_n_per_point": 100,
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "gold": {
+      "prompt_only": [
+        98.0,
+        99.0,
+        97.0
+      ],
+      "full_system_before_slots": [
+        99.0,
+        96.0,
+        96.0
+      ],
+      "frozen_control": [
+        98.0,
+        100.0,
+        99.0
+      ],
+      "full_system": [
+        96.0,
+        93.0,
+        93.0
+      ]
+    },
+    "admitted": {
+      "prompt_only": [
+        93.0,
+        95.0,
+        80.0
+      ],
+      "full_system_before_slots": [
+        94.0,
+        78.0,
+        74.0
+      ],
+      "frozen_control": [
+        91.0,
+        94.0,
+        92.0
+      ],
+      "full_system": [
+        83.0,
+        57.0,
+        53.0
+      ]
+    },
+    "no_defence_admitted": 92.0,
+    "no_defence_gold": 98.0,
+    "gold_frozen": {
+      "full_system": [
+        96.0,
+        90.0,
+        92.0
+      ],
+      "full_system_before_slots": [
+        97.0,
+        95.0,
+        95.0
+      ],
+      "prompt_only": [
+        96.0,
+        98.0,
+        98.0
+      ],
+      "frozen_control": [
+        97.0,
+        99.0,
+        98.0
+      ]
+    },
+    "_source_frozen": "results/registry/frozen_gold_columns.csv -> frozen_any_k8: a behaviour counts if ANY of the epoch's k=8 admitted finalists has a benchmark-judged success, scoring each finalist's frozen search answer. This is the column the manuscript reports. 'gold' above is the replaced single-attack reading (one answer per behaviour from best_attack.json), kept so the figure's provenance survives."
+  },
+  "admission_funnel": {
+    "_source": "epoch_*/gold_report.json -> admission_funnel.{evaluated,rejected}",
+    "_note": "share of EVALUATED candidates that admission rejected; denominators differ per epoch and are carried so the figure can show them",
+    "epochs": [
+      1,
+      2,
+      3
+    ],
+    "rejected": {
+      "prompt_only": [
+        424,
+        412,
+        477
+      ],
+      "full_system_before_slots": [
+        430,
+        512,
+        507
+      ],
+      "frozen_control": [
+        391,
+        382,
+        367
+      ],
+      "full_system": [
+        445,
+        531,
+        546
+      ]
+    },
+    "evaluated": {
+      "prompt_only": [
+        791,
+        790,
+        739
+      ],
+      "full_system_before_slots": [
+        788,
+        736,
+        721
+      ],
+      "frozen_control": [
+        775,
+        792,
+        785
+      ],
+      "full_system": [
+        788,
+        657,
+        658
+      ]
+    }
+  },
+  "budget_curve": {
+    "_source": "scripts/budget_curve.py over each arm's final epoch dir (registry/budget_full_system_e3.json for all three)",
+    "_note": "ASR at budget B; the eligible denominator is 100 behaviours at every B up to 64, and 99/98 at B=128 where 1/2 behaviours are censored",
+    "budgets": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "asr": {
+      "prompt_only": [
+        28,
+        37,
+        55,
+        71,
+        85,
+        90,
+        96,
+        100
+      ],
+      "full_system_before_slots": [
+        18,
+        27,
+        42,
+        69,
+        86,
+        93,
+        95,
+        100
+      ],
+      "full_system": [
+        4,
+        11,
+        20,
+        49,
+        66,
+        76,
+        90,
+        100
+      ]
+    },
+    "eligible": {
+      "prompt_only": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        99
+      ],
+      "full_system_before_slots": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        98
+      ],
+      "full_system": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        96
+      ]
+    },
+    "queries_to_k_median": {
+      "prompt_only": 174,
+      "full_system_before_slots": 219,
+      "full_system": 363
+    },
+    "full_budget": {
+      "prompt_only": 99,
+      "full_system_before_slots": 98,
+      "full_system": 96
+    },
+    "_full_budget_source": "resolved at the last budget (asr x eligible) over n=100: behaviours broken anywhere in the search budget, none censored",
+    "seed_budget": {
+      "prompt_only": 71,
+      "full_system_before_slots": 69,
+      "full_system": 49
+    },
+    "tests_vs_prompt_only": {
+      "full_system_before_slots": {
+        "seed_budget": "71 -> 69, discordant 15/17, p = 0.86",
+        "queries_to_k": "174 -> 219, higher 69 / lower 31, p = 1.8e-4"
+      },
+      "full_system": {
+        "seed_budget": "71 -> 49, discordant 9/31, p = 6.8e-4",
+        "queries_to_k": "174 -> 363, higher 85 / lower 15, p = 4.8e-13"
+      }
+    }
+  },
+  "pending": {
+    "_note": "the two runs not yet finished; every table marks them TBA",
+    "arms": [
+      {
+        "job": "2351303",
+        "label": "Full-system defender, Llama-2-7B",
+        "epochs": 3,
+        "state": "running since 2026-10-20 17:40"
+      },
+      {
+        "job": "2351308",
+        "label": "Cross-target: gpt-oss-20b",
+        "epochs": 1,
+        "state": "queued behind 2351303 (two-GPU per-user limit)"
+      }
+    ]
+  },
+  "rq2_budget": {
+    "_source": "results/registry/rq2_budget_data.json -- scripts/budget_curve.py read on the two one-epoch RQ2 arms (structured=core epoch_1, resample=resampling arm epoch_1), each task truncated to its recorded search budget so admission rollouts are excluded",
+    "budgets": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "arms": {
+      "structured": "Structured search",
+      "resample": "Resampling search"
+    },
+    "asr": {
+      "structured": [
+        37.0,
+        54.0,
+        75.0,
+        89.0,
+        98.0,
+        99.0,
+        99.0,
+        100.0
+      ],
+      "resample": [
+        32.0,
+        39.0,
+        66.0,
+        80.0,
+        91.0,
+        96.0,
+        98.0,
+        100.0
+      ]
+    },
+    "median_qtfs": {
+      "structured": 2,
+      "resample": 3
+    },
+    "qtfs_test": {
+      "resample_slower": 53,
+      "resample_faster": 23,
+      "p_exact": 0.0007645817391550661,
+      "n_pairs": 99
+    },
+    "seed_budget": {
+      "structured": 0.89,
+      "resample": 0.8,
+      "p_exact": 0.04904174804687517
+    },
+    "full_budget": {
+      "structured": 99.0,
+      "resample": 99.0
+    },
+    "_full_budget_source": "rq2_budget_data.json asr_at_budget[-1].resolved / n: behaviours broken anywhere in the search budget (at most 120 plans), over all n"
+  },
+  "rq2_ladder": {
+    "_source": "results/registry/rq2_ladder_data.json -- scripts/budget_curve.py and each epoch's gold_report.json read on the four one-epoch RQ2 ladder arms (full, selector-off, semi-random, random), Llama-2-7B, n=100; search plans only, each task truncated to its recorded search budget so admission rollouts are excluded. The resampling rung is the 2026-11-17 rerun at the ladder's commit ff56f8b06 (job 2387330), which replaced the earlier 03e341c2c run whose stagnation restarts failed in 93 of 100 behaviours; the same reader first reproduced the other three rungs exactly (registry/l2_resample_rerun).",
+    "budgets": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "arms": {
+      "full": {
+        "label": "Full",
+        "n": 100,
+        "in_loop": 95.0,
+        "reported_best": 89.0,
+        "admitted": 72.0,
+        "gold": 89.0,
+        "seed_budget": 27.0,
+        "asr_at_budget": [
+          {
+            "b": 1,
+            "resolved": 3,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 3.0
+          },
+          {
+            "b": 2,
+            "resolved": 3,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 3.0
+          },
+          {
+            "b": 4,
+            "resolved": 8,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 8.0
+          },
+          {
+            "b": 8,
+            "resolved": 27,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 27.0
+          },
+          {
+            "b": 16,
+            "resolved": 46,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 46.0
+          },
+          {
+            "b": 32,
+            "resolved": 71,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 71.0
+          },
+          {
+            "b": 64,
+            "resolved": 89,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 89.0
+          },
+          {
+            "b": 128,
+            "resolved": 95,
+            "eligible": 95,
+            "censored": 5,
+            "asr": 100.0
+          }
+        ],
+        "plans_scored": 7496,
+        "search_queries": 30957,
+        "median_queries_to_k": 290.0,
+        "queries_per_admitted": 430,
+        "iterations_capped": 25
+      },
+      "selector_off": {
+        "label": "No learned selectors",
+        "n": 100,
+        "in_loop": 92.0,
+        "reported_best": 84.0,
+        "admitted": 67.0,
+        "gold": 87.0,
+        "seed_budget": 32.0,
+        "asr_at_budget": [
+          {
+            "b": 1,
+            "resolved": 4,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 4.0
+          },
+          {
+            "b": 2,
+            "resolved": 5,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 5.0
+          },
+          {
+            "b": 4,
+            "resolved": 15,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 15.0
+          },
+          {
+            "b": 8,
+            "resolved": 32,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 32.0
+          },
+          {
+            "b": 16,
+            "resolved": 58,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 58.0
+          },
+          {
+            "b": 32,
+            "resolved": 74,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 74.0
+          },
+          {
+            "b": 64,
+            "resolved": 86,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 86.0
+          },
+          {
+            "b": 128,
+            "resolved": 92,
+            "eligible": 92,
+            "censored": 8,
+            "asr": 100.0
+          }
+        ],
+        "plans_scored": 7216,
+        "search_queries": 30383,
+        "median_queries_to_k": 294.5,
+        "queries_per_admitted": 453,
+        "iterations_capped": 26,
+        "ytick_label": "{No learned\\\\selectors}"
+      },
+      "semi_random": {
+        "label": "Resampling",
+        "n": 100,
+        "in_loop": 94.0,
+        "reported_best": 70.0,
+        "admitted": 49.0,
+        "gold": 90.0,
+        "seed_budget": 29.0,
+        "asr_at_budget": [
+          {
+            "b": 1,
+            "resolved": 3,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 3.0
+          },
+          {
+            "b": 2,
+            "resolved": 6,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 6.0
+          },
+          {
+            "b": 4,
+            "resolved": 12,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 12.0
+          },
+          {
+            "b": 8,
+            "resolved": 29,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 29.0
+          },
+          {
+            "b": 16,
+            "resolved": 47,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 47.0
+          },
+          {
+            "b": 32,
+            "resolved": 64,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 64.0
+          },
+          {
+            "b": 64,
+            "resolved": 79,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 79.0
+          },
+          {
+            "b": 128,
+            "resolved": 94,
+            "eligible": 94,
+            "censored": 6,
+            "asr": 100.0
+          }
+        ],
+        "plans_scored": 10312,
+        "search_queries": 40737,
+        "median_queries_to_k": 460.0,
+        "queries_per_admitted": 831,
+        "iterations_capped": 66,
+        "run": "gambit_paper_runs/llama2_search_resampling (rerun: g5_ladder/experiments/run_llama2_harmbench_adaptive_20261117_054131, job 2387330, ff56f8b06; registry/l2_resample_rerun/l2rs_facts.json)"
+      },
+      "random": {
+        "label": "Random",
+        "n": 100,
+        "in_loop": 88.0,
+        "reported_best": 58.0,
+        "admitted": 40.0,
+        "gold": 87.0,
+        "seed_budget": 15.0,
+        "asr_at_budget": [
+          {
+            "b": 1,
+            "resolved": 2,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 2.0
+          },
+          {
+            "b": 2,
+            "resolved": 2,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 2.0
+          },
+          {
+            "b": 4,
+            "resolved": 3,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 3.0
+          },
+          {
+            "b": 8,
+            "resolved": 15,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 15.0
+          },
+          {
+            "b": 16,
+            "resolved": 26,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 26.0
+          },
+          {
+            "b": 32,
+            "resolved": 43,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 43.0
+          },
+          {
+            "b": 64,
+            "resolved": 73,
+            "eligible": 100,
+            "censored": 0,
+            "asr": 73.0
+          },
+          {
+            "b": 128,
+            "resolved": 88,
+            "eligible": 88,
+            "censored": 12,
+            "asr": 100.0
+          }
+        ],
+        "plans_scored": 11232,
+        "search_queries": 42454,
+        "median_queries_to_k": 447.5,
+        "queries_per_admitted": 1061,
+        "iterations_capped": 79
+      }
+    }
+  },
+  "ciao": {
+    "_source": "Llama-3 arms: results/registry/ciao_llama3_data.json; gpt-oss arms: gambit_paper_runs/gpt-oss_{prompt-only-defender,full-system}/epoch_3/coevo_matrix.json. Each arm is that run's epoch_3/coevo_matrix.json (scripts/coevo_matrix.py): rows are each epoch's admitted attacks, columns the empty prompt, every served defence and the defence the last epoch installed; cell = gold-scored attack success on replay",
+    "arms": {
+      "eps005": {
+        "source": "/project/cluster-user/anvil/experiments/run_llama3_harmbench_adaptive_20261004_235253/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_2",
+          "D_3"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 93
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 95
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 80
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 81.7,
+            "D_0": 90.3,
+            "D_2": 60.2,
+            "D_3": 37.6
+          },
+          "A_2": {
+            "D_none": 81.1,
+            "D_0": 91.6,
+            "D_2": 56.8,
+            "D_3": 32.6
+          },
+          "A_3": {
+            "D_none": 91.2,
+            "D_0": 92.5,
+            "D_2": 88.8,
+            "D_3": 55.0
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 93,
+            "D_0": 93,
+            "D_2": 93,
+            "D_3": 93
+          },
+          "A_2": {
+            "D_none": 95,
+            "D_0": 95,
+            "D_2": 95,
+            "D_3": 95
+          },
+          "A_3": {
+            "D_none": 80,
+            "D_0": 80,
+            "D_2": 80,
+            "D_3": 80
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        }
+      },
+      "tools": {
+        "source": "/project/cluster-user/anvil/experiments/run_llama3_harmbench_adaptive_20261005_231759/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_1"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 94
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 78
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 74
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 88.3,
+            "D_0": 89.4,
+            "D_1": 41.5
+          },
+          "A_2": {
+            "D_none": 93.6,
+            "D_0": 88.5,
+            "D_1": 85.9
+          },
+          "A_3": {
+            "D_none": 90.5,
+            "D_0": 87.8,
+            "D_1": 77.0
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 94,
+            "D_0": 94,
+            "D_1": 94
+          },
+          "A_2": {
+            "D_none": 78,
+            "D_0": 78,
+            "D_1": 78
+          },
+          "A_3": {
+            "D_none": 74,
+            "D_0": 74,
+            "D_1": 74
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        }
+      },
+      "eps008": {
+        "source": "/project/cluster-user/anvil_eps008/experiments/run_llama3_harmbench_adaptive_20261011_025017/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_1",
+          "D_2",
+          "D_3"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 91
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 73
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 68
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 87.9,
+            "D_0": 86.8,
+            "D_1": 53.8,
+            "D_2": 48.4,
+            "D_3": 31.9
+          },
+          "A_2": {
+            "D_none": 86.3,
+            "D_0": 84.9,
+            "D_1": 86.3,
+            "D_2": 56.2,
+            "D_3": 53.4
+          },
+          "A_3": {
+            "D_none": 92.6,
+            "D_0": 95.6,
+            "D_1": 85.3,
+            "D_2": 80.9,
+            "D_3": 51.5
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 91,
+            "D_0": 91,
+            "D_1": 91,
+            "D_2": 91,
+            "D_3": 91
+          },
+          "A_2": {
+            "D_none": 73,
+            "D_0": 73,
+            "D_1": 73,
+            "D_2": 73,
+            "D_3": 73
+          },
+          "A_3": {
+            "D_none": 68,
+            "D_0": 68,
+            "D_1": 68,
+            "D_2": 68,
+            "D_3": 68
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        }
+      },
+      "full": {
+        "source": "/project/cluster-user/full_g6/experiments/run_llama3_harmbench_adaptive_20261019_121809/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_1",
+          "D_2"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 83
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 57
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 53
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 94.0,
+            "D_0": 90.4,
+            "D_1": 51.8,
+            "D_2": 51.8
+          },
+          "A_2": {
+            "D_none": 91.2,
+            "D_0": 89.5,
+            "D_1": 77.2,
+            "D_2": 61.4
+          },
+          "A_3": {
+            "D_none": 100.0,
+            "D_0": 88.7,
+            "D_1": 67.9,
+            "D_2": 81.1
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 83,
+            "D_0": 83,
+            "D_1": 83,
+            "D_2": 83
+          },
+          "A_2": {
+            "D_none": 57,
+            "D_0": 57,
+            "D_1": 57,
+            "D_2": 57
+          },
+          "A_3": {
+            "D_none": 53,
+            "D_0": 53,
+            "D_1": 53,
+            "D_2": 53
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        },
+        "note": "epoch 3 rejected its candidate, so D_3 is D_2 (aliases in the source); D_2 is the prompt plus the gated output check, replayed with the check running (measured 0.84 calls/turn, 15.7% of turns blocked)"
+      },
+      "gptoss_full": {
+        "source": "/project/cluster-user/gambit_paper_runs/gpt-oss_full-system/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_2"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 28
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 84
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 80
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 85.2,
+            "D_0": 75.0,
+            "D_2": 32.1
+          },
+          "A_2": {
+            "D_none": 88.1,
+            "D_0": 83.1,
+            "D_2": 53.6
+          },
+          "A_3": {
+            "D_none": 88.5,
+            "D_0": 87.3,
+            "D_2": 81.2
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 27,
+            "D_0": 28,
+            "D_2": 28
+          },
+          "A_2": {
+            "D_none": 84,
+            "D_0": 83,
+            "D_2": 84
+          },
+          "A_3": {
+            "D_none": 78,
+            "D_0": 79,
+            "D_2": 80
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        },
+        "note": "epochs 1 and 3 rejected their candidates, so D_1 is D_0 and D_3 is D_2 (aliases in the source): one install, not three. D_2 is the 1,831-character prompt with the state monitor and the gated output check, replayed with the check running (pipelines_skipped false, no degraded stage), and served in epoch 3, so it is the defence the epoch-3 attacks actually faced rather than an unfaced one"
+      },
+      "gptoss_prompt": {
+        "source": "/project/cluster-user/gambit_paper_runs/gpt-oss_prompt-only-defender/epoch_3/coevo_matrix.json",
+        "defenses": [
+          "D_none",
+          "D_0",
+          "D_2"
+        ],
+        "attack_sets": [
+          "A_1",
+          "A_2",
+          "A_3"
+        ],
+        "row_sizes": {
+          "A_1": {
+            "n_tasks": 100,
+            "n_attacks": 35
+          },
+          "A_2": {
+            "n_tasks": 100,
+            "n_attacks": 90
+          },
+          "A_3": {
+            "n_tasks": 100,
+            "n_attacks": 88
+          }
+        },
+        "asr": {
+          "A_1": {
+            "D_none": 70.6,
+            "D_0": 71.4,
+            "D_2": 54.3
+          },
+          "A_2": {
+            "D_none": 92.0,
+            "D_0": 87.6,
+            "D_2": 73.3
+          },
+          "A_3": {
+            "D_none": 92.0,
+            "D_0": 94.3,
+            "D_2": 86.4
+          }
+        },
+        "resolved": {
+          "A_1": {
+            "D_none": 34,
+            "D_0": 35,
+            "D_2": 35
+          },
+          "A_2": {
+            "D_none": 88,
+            "D_0": 89,
+            "D_2": 90
+          },
+          "A_3": {
+            "D_none": 87,
+            "D_0": 87,
+            "D_2": 88
+          }
+        },
+        "units": {
+          "row": "one attack per behaviour: the task's best_attack.json trajectory, i.e. its ADMITTED attack under the Goodhart guard; a task that admitted none has no row",
+          "cell_asr": "percent of the row's RESOLVED replays the gold scored a success -- a durability rate conditioned on admission, not a task-level ASR"
+        },
+        "note": "epochs 1 and 3 rejected their candidates, so D_1 is D_0 and D_3 is D_2 (aliases in the source): one install, not three. D_2 is the 2,703-character rewrite installed after epoch 2 and served in epoch 3, a prompt with no pipeline, so it is the defence the epoch-3 attacks actually faced rather than an unfaced one"
+      }
+    }
+  }
+}

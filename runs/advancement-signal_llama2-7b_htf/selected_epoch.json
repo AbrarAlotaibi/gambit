@@ -1,0 +1,11 @@
+{
+  "rule": "last",
+  "predeclared": true,
+  "signal": "in_loop_only",
+  "selected_epoch": 2,
+  "selected_epoch_dir": "epoch_2",
+  "epochs_considered": [
+    1,
+    2
+  ]
+}

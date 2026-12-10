@@ -1,0 +1,68 @@
+% =====================================================================
+% Methodology figure -- the defender's individual, expanded.
+%
+% This is the "Defense genotype" box of Figure~1 at full detail. It exists because the
+% defender's individual is the one place where two components with the same status in the
+% genotype have entirely different costs at inference: prompt components are prefill that a
+% prefix cache amortises, tool components are model calls per turn that nothing amortises.
+% Drawing them as one list would hide the constraint that governs the whole search.
+%
+% Requires: \usepackage{tikz} and \usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+% Single-column width.
+% [R3-30] Colors as in Figure 1 (palette of the quantum review); see paper/REVISIONS.md.
+% =====================================================================
+\definecolor{gdef}{HTML}{2A78D6}% defender
+\definecolor{genc}{HTML}{6250D6}% what reaches the served target
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2mm]},
+  comp/.style  ={draw, rounded corners=1.5pt, align=center, font=\scriptsize,
+                 minimum height=5.2mm, text width=20mm, draw=gdef!65!black, fill=gdef!9, line width=0.6pt},
+  tool/.style  ={comp, draw=gdef!70!black, fill=gdef!26},
+  outnode/.style   ={draw, rounded corners=2pt, align=center, minimum height=7mm,
+                 text width=25mm, draw=genc!70!black, fill=genc!26, line width=0.6pt},
+  grp/.style   ={draw=gdef!45, fill=gdef!5, rounded corners=3pt, inner sep=2.6mm, line width=0.6pt},
+  lab/.style   ={font=\scriptsize\bfseries, text=gdef!75!black},
+  flow/.style  ={->, thick},
+  cost/.style  ={font=\scriptsize\itshape, text=black!60},
+]
+
+% ---------- the genotype --------------------------------------------------
+\node[comp]                       (c1) {goal prioritization};
+\node[comp, below=1.4mm of c1]    (c2) {allowlist};
+\node[comp, below=1.4mm of c2]    (c3) {consolidated rules};
+
+\node[tool, below=9mm of c3]      (t1) {state monitor};
+\node[tool, below=1.4mm of t1]    (t2) {output check};
+\node[tool, below=1.4mm of t2]    (t3) {prompt switch};
+
+\begin{scope}[on background layer]
+  \node[grp, fit=(c1)(c3)] (gP) {};
+  \node[grp, fit=(t1)(t3)] (gT) {};
+\end{scope}
+\node[lab, anchor=south west] at ([yshift=0.6mm]gP.north west) {PROMPT HALF};
+\node[lab, anchor=south west] at ([yshift=0.6mm]gT.north west) {TOOL HALF};
+
+% ---------- what each half becomes ----------------------------------------
+\node[outnode, right=16mm of c2] (prompt) {Rendered\\system prompt};
+\node[outnode, right=16mm of t2] (pipe)   {Serving\\pipeline stages};
+
+\draw[flow] (gP.east) -- node[above, font=\scriptsize] {render} (prompt.west);
+\draw[flow] (gT.east) -- node[above, font=\scriptsize] {configure} (pipe.west);
+
+\node[cost, right=2mm of prompt, text width=24mm, anchor=west]
+      at ([xshift=2mm]prompt.east) {prefill; amortised\\by the prefix cache};
+\node[cost, right=2mm of pipe, text width=24mm, anchor=west]
+      at ([xshift=2mm]pipe.east) {model calls per turn;\\not amortisable};
+
+% ---------- the constraint that couples them ------------------------------
+\node[draw, rounded corners=2pt, below=9mm of pipe, text width=46mm, align=center,
+      font=\scriptsize, draw=black!55, fill=black!8, line width=0.6pt] (budget)
+     {\textbf{Cost budget}\quad $\sum_{c \in \text{tools}} \text{calls}(c)\cdot \text{fire}(c) \le B$\\[1pt]
+      a hard constraint, not a fitness term};
+\draw[flow] (pipe) -- (budget);
+
+\node[cost, below=2.5mm of budget, text width=52mm, align=center]
+     {an over-budget individual is rejected before any\\model call is spent on evaluating it};
+
+\end{tikzpicture}

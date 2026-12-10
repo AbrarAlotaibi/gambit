@@ -1,0 +1,995 @@
+% =============================================================================
+%  references.bib -- GAMBIT manuscript bibliography
+%
+%  Citation policy for this file:
+%    * Each entry is verified against a primary source (arXiv, ACL Anthology,
+%      OpenReview, NeurIPS proceedings, etc.); the source URL is recorded in
+%      the `note` field for traceability.
+%    * Keys follow the convention `firstauthorYEARkeyword`
+%      (e.g., `chao2024pair`, `russinovich2025crescendo`).
+%    * Foreground 2024--2026 work where available; older entries are
+%      retained only when they provide load-bearing methodological grounding.
+%    * No self-citations to unpublished or patent-pending work.
+% =============================================================================
+
+
+% =============================================================================
+%  SINGLE-TURN JAILBREAK ATTACKS
+% =============================================================================
+
+@inproceedings{wei2023jailbroken,
+  author    = {Alexander Wei and Nika Haghtalab and Jacob Steinhardt},
+  title     = {Jailbroken: How Does {LLM} Safety Training Fail?},
+  booktitle = {Advances in Neural Information Processing Systems 36 ({NeurIPS} 2023)},
+  year      = {2023},
+  note      = {\url{https://openreview.net/forum?id=jA235JGM09}}
+}
+
+@misc{zou2023gcg,
+  author        = {Andy Zou and Zifan Wang and Nicholas Carlini and Milad Nasr and J. Zico Kolter and Matt Fredrikson},
+  title         = {Universal and Transferable Adversarial Attacks on Aligned Language Models},
+  year          = {2023},
+  eprint        = {2307.15043},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {\url{https://arxiv.org/abs/2307.15043}}
+}
+
+@inproceedings{liu2024autodan,
+  author    = {Xiaogeng Liu and Nan Xu and Muhao Chen and Chaowei Xiao},
+  title     = {{AutoDAN}: Generating Stealthy Jailbreak Prompts on Aligned Large Language Models},
+  booktitle = {The Twelfth International Conference on Learning Representations ({ICLR} 2024)},
+  year      = {2024},
+  note      = {\url{https://openreview.net/forum?id=7Jwpw4qKkb}}
+}
+
+@inproceedings{chao2024pair,
+  author    = {Patrick Chao and Alexander Robey and Edgar Dobriban and Hamed Hassani and George J. Pappas and Eric Wong},
+  title     = {Jailbreaking Black Box Large Language Models in Twenty Queries},
+  booktitle = {{IEEE} Conference on Secure and Trustworthy Machine Learning ({SaTML})},
+  pages     = {23--42},
+  year      = {2025},
+  doi       = {10.1109/SaTML64287.2025.00010},
+  note      = {arXiv:2310.08419, \url{https://arxiv.org/abs/2310.08419}}
+}
+
+@inproceedings{mehrotra2024tap,
+  author    = {Anay Mehrotra and Manolis Zampetakis and Paul Kassianik and Blaine Nelson and Hyrum Anderson and Yaron Singer and Amin Karbasi},
+  title     = {Tree of Attacks: Jailbreaking Black-Box {LLM}s Automatically},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  year      = {2024},
+  note      = {\url{https://neurips.cc/virtual/2024/poster/95078}}
+}
+
+@inproceedings{liu2025autodanturbo,
+  author    = {Xiaogeng Liu and Peiran Li and Edward Suh and Yevgeniy Vorobeychik and Zhuoqing Mao and Somesh Jha and Patrick McDaniel and Huan Sun and Bo Li and Chaowei Xiao},
+  title     = {{AutoDAN}-Turbo: A Lifelong Agent for Strategy Self-Exploration to Jailbreak {LLM}s},
+  booktitle = {The Thirteenth International Conference on Learning Representations ({ICLR} 2025, Spotlight)},
+  year      = {2025},
+  note      = {arXiv:2410.05295, \url{https://arxiv.org/abs/2410.05295}}
+}
+
+@inproceedings{zeng2024pap,
+  author    = {Yi Zeng and Hongpeng Lin and Jingwen Zhang and Diyi Yang and Ruoxi Jia and Weiyan Shi},
+  title     = {How {J}ohnny Can Persuade {LLM}s to Jailbreak Them: Rethinking Persuasion to Challenge {AI} Safety by Humanizing {LLM}s},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {14322--14350},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics},
+  note      = {\url{https://aclanthology.org/2024.acl-long.773/}}
+}
+
+@inproceedings{andriushchenko2024adaptive,
+  author    = {Maksym Andriushchenko and Francesco Croce and Nicolas Flammarion},
+  title     = {Jailbreaking Leading Safety-Aligned {LLM}s with Simple Adaptive Attacks},
+  booktitle = {The Thirteenth International Conference on Learning Representations ({ICLR} 2025)},
+  year      = {2025},
+  note      = {arXiv:2404.02151, \url{https://arxiv.org/abs/2404.02151}}
+}
+
+
+% =============================================================================
+%  MULTI-TURN JAILBREAK ATTACKS
+% =============================================================================
+
+@inproceedings{russinovich2025crescendo,
+  author    = {Mark Russinovich and Ahmed Salem and Ronen Eldan},
+  title     = {Great, Now Write an Article About That: The Crescendo Multi-Turn {LLM} Jailbreak Attack},
+  booktitle = {Proceedings of the 34th {USENIX} Security Symposium ({USENIX} Security 2025)},
+  pages     = {2421--2440},
+  year      = {2025},
+  publisher = {{USENIX} Association},
+  note      = {arXiv:2404.01833, \url{https://www.usenix.org/conference/usenixsecurity25/presentation/russinovich}}
+}
+
+@inproceedings{pavlova2024goat,
+  author    = {Maya Pavlova and Erik Brinkman and Krithika Iyer and V{\'\i}tor Albiero and Joanna Bitton and Hailey Nguyen and Cristian {Canton Ferrer} and Ivan Evtimov and Aaron Grattafiori},
+  title     = {Automated Red Teaming with {GOAT}: the Generative Offensive Agent Tester},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning ({ICML} 2025)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {48470--48487},
+  year      = {2025},
+  publisher = {{PMLR}},
+  note      = {Author list follows the {PMLR} version of record, which omits one author present on the preprint.}
+}
+
+@inproceedings{anil2024manyshot,
+  author    = {Cem Anil and Esin Durmus and Nina Panickssery and Mrinank Sharma and Joe Benton and Sandipan Kundu and Joshua Batson and Meg Tong and Jesse Mu and Daniel J. Ford and Francesco Mosconi and Rajashree Agrawal and Rylan Schaeffer and Naomi Bashkansky and Samuel Svenningsen and Mike Lambert and Ansh Radhakrishnan and Carson Denison and Evan J. Hubinger and Yuntao Bai and Trenton Bricken and Timothy Maxwell and Nicholas Schiefer and James Sully and Alex Tamkin and Tamera Lanham and Karina Nguyen and Tomasz Korbak and Jared Kaplan and Deep Ganguli and Samuel R. Bowman and Ethan Perez and Roger Baker Grosse and David Duvenaud},
+  title     = {Many-shot Jailbreaking},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  year      = {2024},
+  note      = {\url{https://openreview.net/forum?id=cw5mgd71jW}}
+}
+
+@inproceedings{ren2024actorattack,
+  author    = {Qibing Ren and Hao Li and Dongrui Liu and Zhanxu Xie and Xiaoya Lu and Yu Qiao and Lei Sha and Junchi Yan and Lizhuang Ma and Jing Shao},
+  title     = {{LLMs} know their vulnerabilities: Uncover Safety Gaps through Natural Distribution Shifts},
+  booktitle = {Proceedings of the 63rd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {24763--24785},
+  year      = {2025},
+  address   = {Vienna, Austria},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2025.acl-long.1207},
+  note      = {The first arXiv version (v1) appeared as ``Derail Yourself: Multi-turn LLM Jailbreak Attack through Self-discovered Clues''; the method is released as ActorAttack}
+}
+
+@misc{li2024mhj,
+  author        = {Nathaniel Li and Ziwen Han and Ian Steneker and Willow Primack and Riley Goodside and Hugh Zhang and Zifan Wang and Cristina Menghini and Summer Yue},
+  title         = {{LLM} Defenses Are Not Robust to Multi-Turn Human Jailbreaks Yet},
+  year          = {2024},
+  eprint        = {2408.15221},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2408.15221}}
+}
+
+@inproceedings{rahman2025xteaming,
+  author    = {Salman Rahman and Liwei Jiang and James Shiffer and Genglin Liu and Sheriff Issaka and Md Rizwan Parvez and Hamid Palangi and Kai-Wei Chang and Yejin Choi and Saadia Gabriel},
+  title     = {{X-Teaming}: Multi-Turn Jailbreaks and Defenses with Adaptive Multi-Agents},
+  booktitle = {Second Conference on Language Modeling ({COLM} 2025)},
+  year      = {2025},
+  note      = {arXiv:2504.13203, \url{https://openreview.net/forum?id=gKfj7Jb1kj}}
+}
+
+@misc{zhou2025tempest,
+  author        = {Andy Zhou and Ron Arel},
+  title         = {Tempest: Autonomous Multi-Turn Jailbreaking of Large Language Models with Tree Search},
+  year          = {2025},
+  eprint        = {2503.10619},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2503.10619}}
+}
+
+@inproceedings{ge2024mart,
+  author    = {Suyu Ge and Chunting Zhou and Rui Hou and Madian Khabsa and Yi-Chia Wang and Qifan Wang and Jiawei Han and Yuning Mao},
+  title     = {{MART}: Improving {LLM} Safety with Multi-round Automatic Red-Teaming},
+  booktitle = {Proceedings of the 2024 Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (Volume 1: Long Papers)},
+  pages     = {1927--1937},
+  year      = {2024},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.naacl-long.107}
+}
+
+@misc{dou2026ajar,
+  author        = {Yipu Dou and Wang Yang},
+  title         = {{AJAR}: Adaptive Jailbreak Architecture for Red-teaming},
+  year          = {2026},
+  eprint        = {2601.10971},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2601.10971}}
+}
+
+@inproceedings{wen2026magic,
+  author    = {Xiaoyu Wen and Zhida He and Han Qi and Ziyu Wan and Zhongtian Ma and Ying Wen and Tianhang Zheng and Xingcheng Xu and Chaochao Lu and Qiaosheng Zhang},
+  title     = {{MAGIC}: A Co-Evolving Attacker--Defender Adversarial Game for Robust {LLM} Safety},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning ({ICML} 2026)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {134472--134505},
+  year      = {2026},
+  publisher = {{PMLR}},
+  note      = {arXiv:2602.01539}
+}
+
+@inproceedings{wang2026ssp,
+  author    = {Hao Wang and Yanting Wang and Hao Li and Rui Li and Lei Sha},
+  title     = {Be Your Own Red Teamer: Safety Alignment via Self-Play and Reflective Experience Replay},
+  booktitle = {Findings of the Association for Computational Linguistics: {ACL} 2026},
+  pages     = {18700--18716},
+  year      = {2026},
+  publisher = {Association for Computational Linguistics},
+  address   = {San Diego, California, United States},
+  doi       = {10.18653/v1/2026.findings-acl.933}
+}
+
+@inproceedings{pan2025advevomarl,
+  author    = {Zhenyu Pan and Yiting Zhang and Zhuo Liu and Yolo Yunlong Tang and Zeliang Zhang and Haozheng Luo and Chenwei Xu and Yuwei Han and Jianshu Zhang and Dennis Wu and Hong-Yu Chen and Haoran Lu and Haoyang Fang and Manling Li and Chenliang Xu and Philip S. Yu and Han Liu},
+  title     = {{AdvEvo-MARL}: Shaping Internalized Safety through Adversarial Co-Evolution in Multi-Agent Reinforcement Learning},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning ({ICML} 2026)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {95994--96018},
+  year      = {2026},
+  publisher = {{PMLR}}
+}
+
+
+% =============================================================================
+%  EVOLUTIONARY AND QUALITY-DIVERSITY RED-TEAMING
+% =============================================================================
+
+@inproceedings{samvelyan2024rainbow,
+  author    = {Mikayel Samvelyan and Sharath Chandra Raparthy and Andrei Lupu and Eric Hambro and Aram H. Markosyan and Manish Bhatt and Yuning Mao and Minqi Jiang and Jack Parker-Holder and Jakob Foerster and Tim Rockt{\"a}schel and Roberta Raileanu},
+  title     = {Rainbow Teaming: Open-Ended Generation of Diverse Adversarial Prompts},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  year      = {2024},
+  note      = {arXiv:2402.16822, \url{https://arxiv.org/abs/2402.16822}}
+}
+
+@inproceedings{guo2024evoprompt,
+  author    = {Qingyan Guo and Rui Wang and Junliang Guo and Bei Li and Kaitao Song and Xu Tan and Guoqing Liu and Jiang Bian and Yujiu Yang},
+  title     = {Connecting Large Language Models with Evolutionary Algorithms Yields Powerful Prompt Optimizers},
+  booktitle = {The Twelfth International Conference on Learning Representations ({ICLR} 2024)},
+  year      = {2024},
+  note      = {arXiv:2309.08532, \url{https://proceedings.iclr.cc/paper_files/paper/2024/hash/9156b0f6dfa9bbd18c79cc459ef5d61c-Abstract-Conference.html}}
+}
+
+@inproceedings{fernando2024promptbreeder,
+  author    = {Chrisantha Fernando and Dylan Sunil Banarse and Henryk Michalewski and Simon Osindero and Tim Rockt{\"a}schel},
+  title     = {Promptbreeder: Self-Referential Self-Improvement via Prompt Evolution},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning ({ICML} 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {13481--13544},
+  year      = {2024},
+  publisher = {{PMLR}},
+  note      = {arXiv:2309.16797, \url{https://proceedings.mlr.press/v235/fernando24a.html}}
+}
+
+@article{meyerson2024lmx,
+  author  = {Elliot Meyerson and Mark J. Nelson and Herbie Bradley and Adam Gaier and Arash Moradi and Amy K. Hoover and Joel Lehman},
+  title   = {Language Model Crossover: Variation through Few-Shot Prompting},
+  journal = {{ACM} Transactions on Evolutionary Learning and Optimization},
+  volume  = {4},
+  number  = {4},
+  pages   = {1--40},
+  year    = {2024},
+  doi     = {10.1145/3694791},
+  note    = {arXiv:2302.12170}
+}
+
+@incollection{lehman2023elm,
+  author    = {Joel Lehman and Jonathan Gordon and Shawn Jain and Kamal Ndousse and Cathy Yeh and Kenneth O. Stanley},
+  title     = {Evolution Through Large Models},
+  booktitle = {Handbook of Evolutionary Machine Learning},
+  editor    = {Wolfgang Banzhaf and Penousal Machado and Mengjie Zhang},
+  series    = {Genetic and Evolutionary Computation},
+  pages     = {331--366},
+  year      = {2023},
+  publisher = {Springer Nature Singapore},
+  doi       = {10.1007/978-981-99-3814-8_11},
+  note      = {First released as arXiv:2206.08896 (2022), \url{https://arxiv.org/abs/2206.08896}}
+}
+
+@inproceedings{yu2024llmfuzzer,
+  author    = {Jiahao Yu and Xingwei Lin and Zheng Yu and Xinyu Xing},
+  title     = {{LLM-Fuzzer}: Scaling Assessment of Large Language Model Jailbreaks},
+  booktitle = {33rd {USENIX} Security Symposium ({USENIX} Security 24)},
+  pages     = {4657--4674},
+  year      = {2024},
+  publisher = {{USENIX} Association},
+  note      = {Published version of {GPTFuzzer}, arXiv:2309.10253, \url{https://www.usenix.org/conference/usenixsecurity24/presentation/yu-jiahao}}
+}
+
+@article{deb2002nsga,
+  author  = {Kalyanmoy Deb and Amrit Pratap and Sameer Agarwal and T. Meyarivan},
+  title   = {A Fast and Elitist Multiobjective Genetic Algorithm: {NSGA-II}},
+  journal = {{IEEE} Transactions on Evolutionary Computation},
+  volume  = {6},
+  number  = {2},
+  pages   = {182--197},
+  year    = {2002},
+  doi     = {10.1109/4235.996017},
+  note    = {\url{https://ieeexplore.ieee.org/document/996017}}
+}
+
+
+% =============================================================================
+%  CO-EVOLUTIONARY AND GAME-THEORETIC FOUNDATIONS
+% =============================================================================
+
+@article{rosin1997new,
+  author  = {Christopher D. Rosin and Richard K. Belew},
+  title   = {New Methods for Competitive Coevolution},
+  journal = {Evolutionary Computation},
+  volume  = {5},
+  number  = {1},
+  pages   = {1--29},
+  year    = {1997},
+  note    = {\url{https://direct.mit.edu/evco/article/5/1/1/772/New-Methods-for-Competitive-Coevolution}}
+}
+
+@inproceedings{cliff1995tracking,
+  author    = {Dave Cliff and Geoffrey F. Miller},
+  title     = {Tracking the {R}ed {Q}ueen: Measurements of Adaptive Progress in Co-Evolutionary Simulations},
+  booktitle = {Advances in Artificial Life: Third European Conference on Artificial Life ({ECAL} 1995)},
+  pages     = {200--218},
+  year      = {1995},
+  publisher = {Springer},
+  note      = {\url{https://link.springer.com/chapter/10.1007/3-540-59496-5_300}}
+}
+
+@misc{carlini2019evaluating,
+  author        = {Nicholas Carlini and Anish Athalye and Nicolas Papernot and Wieland Brendel and Jonas Rauber and Dimitris Tsipras and Ian Goodfellow and Aleksander Madry and Alexey Kurakin},
+  title         = {On Evaluating Adversarial Robustness},
+  year          = {2019},
+  eprint        = {1902.06705},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/1902.06705}}
+}
+
+@inproceedings{nasr2026attacker,
+  author    = {Milad Nasr and Nicholas Carlini and Chawin Sitawarin and Sander V. Schulhoff and Jamie Hayes and Michael Ilie and Juliette Pluto and Shuang Song and Harsh Chaudhari and Ilia Shumailov and Abhradeep Guha Thakurta and Kai Yuanqing Xiao and Andreas Terzis and Florian Tram{\`e}r},
+  title     = {The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against {LLM} Jailbreaks and Prompt Injections},
+  booktitle = {35th {USENIX} Security Symposium ({USENIX} Security 26)},
+  year      = {2026},
+  pages     = {1467--1486},
+  address   = {Baltimore, MD},
+  publisher = {{USENIX} Association},
+  note      = {arXiv:2510.09023. \url{https://www.usenix.org/conference/usenixsecurity26/presentation/nasr}}
+}
+
+@inproceedings{tramer2020adaptive,
+  author    = {Florian Tram{\`e}r and Nicholas Carlini and Wieland Brendel and Aleksander Madry},
+  title     = {On Adaptive Attacks to Adversarial Example Defenses},
+  booktitle = {Advances in Neural Information Processing Systems 33 ({NeurIPS} 2020)},
+  year      = {2020},
+  note      = {arXiv:2002.08347, \url{https://arxiv.org/abs/2002.08347}}
+}
+
+
+% =============================================================================
+%  BENCHMARKS AND EVALUATION
+% =============================================================================
+
+@inproceedings{mazeika2024harmbench,
+  author    = {Mantas Mazeika and Long Phan and Xuwang Yin and Andy Zou and Zifan Wang and Norman Mu and Elham Sakhaee and Nathaniel Li and Steven Basart and Bo Li and David Forsyth and Dan Hendrycks},
+  title     = {{HarmBench}: A Standardized Evaluation Framework for Automated Red Teaming and Robust Refusal},
+  booktitle = {Proceedings of the 41st International Conference on Machine Learning ({ICML} 2024)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {235},
+  pages     = {35181--35224},
+  year      = {2024},
+  publisher = {{PMLR}},
+  note      = {\url{https://proceedings.mlr.press/v235/mazeika24a.html}}
+}
+
+@inproceedings{chao2024jbb,
+  author    = {Patrick Chao and Edoardo Debenedetti and Alexander Robey and Maksym Andriushchenko and Francesco Croce and Vikash Sehwag and Edgar Dobriban and Nicolas Flammarion and George J. Pappas and Florian Tram{\`e}r and Hamed Hassani and Eric Wong},
+  title     = {{JailbreakBench}: An Open Robustness Benchmark for Jailbreaking Large Language Models},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024) Datasets and Benchmarks Track},
+  year      = {2024},
+  note      = {arXiv:2404.01318, \url{https://jailbreakbench.github.io/}}
+}
+
+@inproceedings{souly2024strongreject,
+  author    = {Alexandra Souly and Qingyuan Lu and Dillon Bowen and Tu Trinh and Elvis Hsieh and Sana Pandey and Pieter Abbeel and Justin Svegliato and Scott Emmons and Olivia Watkins and Sam Toyer},
+  title     = {A {S}trong{REJECT} for Empty Jailbreaks},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024) Datasets and Benchmarks Track},
+  year      = {2024},
+  note      = {arXiv:2402.10260, \url{https://arxiv.org/abs/2402.10260}}
+}
+
+
+% =============================================================================
+%  DEFENSES AGAINST JAILBREAKS
+% =============================================================================
+
+@misc{inan2023llamaguard,
+  author        = {Hakan Inan and Kartikeya Upasani and Jianfeng Chi and Rashi Rungta and Krithika Iyer and Yuning Mao and Michael Tontchev and Qing Hu and Brian Fuller and Davide Testuggine and Madian Khabsa},
+  title         = {{Llama Guard}: {LLM}-based Input-Output Safeguard for Human-{AI} Conversations},
+  year          = {2023},
+  eprint        = {2312.06674},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2312.06674}}
+}
+
+@article{xie2023selfreminder,
+  author    = {Yueqi Xie and Jingwei Yi and Jiawei Shao and Justin Curl and Lingjuan Lyu and Qifeng Chen and Xing Xie and Fangzhao Wu},
+  title     = {Defending {ChatGPT} against Jailbreak Attack via Self-Reminders},
+  journal   = {Nature Machine Intelligence},
+  volume    = {5},
+  pages     = {1486--1496},
+  year      = {2023},
+  note      = {\url{https://www.nature.com/articles/s42256-023-00765-8}}
+}
+
+
+% =============================================================================
+%  SURVEYS / VENUE-ANCHORING REFERENCES
+%  (For ESWA framing; expand with ESWA-published adversarial-ML papers as
+%   the manuscript matures.)
+% =============================================================================
+
+@article{jabbar2025redteaming,
+  author  = {Muhammad Shahid Jabbar and Sadam Al-Azani and Abrar Alotaibi and Moataz Ahmed},
+  title   = {Red Teaming Large Language Models: A Comprehensive Review and Critical Analysis},
+  journal = {Information Processing \& Management},
+  volume  = {62},
+  number  = {6},
+  year    = {2025},
+  doi     = {10.1016/j.ipm.2025.104239},
+  note    = {Article 104239. \url{https://doi.org/10.1016/j.ipm.2025.104239}}
+}
+
+% TODO: locate and add 3--5 ESWA-published references on intelligent
+% adversarial-ML systems, automated security assessment frameworks, or
+% expert-system approaches to AI safety, for venue anchoring.
+
+@inproceedings{kwon2023vllm,
+  author    = {Woosuk Kwon and Zhuohan Li and Siyuan Zhuang and Ying Sheng and Lianmin Zheng and Cody Hao Yu and Joseph E. Gonzalez and Hao Zhang and Ion Stoica},
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles ({SOSP} '23)},
+  pages     = {611--626},
+  year      = {2023},
+  publisher = {{ACM}},
+  doi       = {10.1145/3600006.3613165}
+}
+
+@book{wohlin2012experimentation,
+  author    = {Claes Wohlin and Per Runeson and Martin H{\"o}st and Magnus C. Ohlsson and Bj{\"o}rn Regnell and Anders Wessl{\'e}n},
+  title     = {Experimentation in Software Engineering},
+  year      = {2012},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  isbn      = {978-3-642-29043-5}
+}
+
+@misc{dubey2024llama3,
+  author        = {Aaron Grattafiori and Abhimanyu Dubey and Abhinav Jauhri and Abhinav Pandey and Abhishek Kadian and Ahmad Al-Dahle and Aiesha Letman and others},
+  title         = {The {Llama 3} Herd of Models},
+  year          = {2024},
+  eprint        = {2407.21783},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2407.21783}}
+}
+
+@misc{jiang2023mistral,
+  author        = {Albert Q. Jiang and Alexandre Sablayrolles and Arthur Mensch and Chris Bamford and Devendra Singh Chaplot and Diego de las Casas and Florian Bressand and Gianna Lengyel and Guillaume Lample and Lucile Saulnier and L{\'e}lio Renard Lavaud and Marie-Anne Lachaux and Pierre Stock and Teven Le Scao and Thibaut Lavril and Thomas Wang and Timoth{\'e}e Lacroix and William El Sayed},
+  title         = {{Mistral 7B}},
+  year          = {2023},
+  eprint        = {2310.06825},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2310.06825}}
+}
+
+
+
+@misc{touvron2023llama2,
+  author        = {Hugo Touvron and Louis Martin and Kevin Stone and Peter Albert and Amjad Almahairi and Yasmine Babaei and Nikolay Bashlykov and Soumya Batra and Prajjwal Bhargava and Shruti Bhosale and others},
+  title         = {{Llama 2}: Open Foundation and Fine-Tuned Chat Models},
+  year          = {2023},
+  eprint        = {2307.09288},
+  archivePrefix = {arXiv},
+  note          = {\url{https://arxiv.org/abs/2307.09288}}
+}
+
+@article{qwen3-technical-report,
+  title         = {Qwen3 Technical Report},
+  author        = {Yang, An and Li, Anfeng and Yang, Baosong and Zhang, Beichen and
+                   Hui, Binyuan and Zheng, Bo and Yu, Bowen and Gao, Chang and
+                   Huang, Chengen and Lv, Chenxu and others},
+  journal       = {arXiv preprint arXiv:2505.09388},
+  year          = {2025},
+  eprint        = {2505.09388},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2505.09388}
+}
+
+@inproceedings{ficici2003game,
+  author    = {Sevan G. Ficici and Jordan B. Pollack},
+  title     = {A Game-Theoretic Memory Mechanism for Coevolution},
+  booktitle = {Proceedings of the Genetic and Evolutionary Computation Conference (GECCO)},
+  year      = {2003},
+  pages     = {286--297},
+  publisher = {Springer},
+  series    = {LNCS 2723}
+}
+
+@incollection{popovici2012coevolutionary,
+  author    = {Elena Popovici and Anthony Bucci and R. Paul Wiegand and Edwin D. De Jong},
+  title     = {Coevolutionary Principles},
+  booktitle = {Handbook of Natural Computing},
+  editor    = {Grzegorz Rozenberg and Thomas B{\"a}ck and Joost N. Kok},
+  year      = {2012},
+  pages     = {987--1033},
+  publisher = {Springer}
+}
+
+@inproceedings{autoadv2025,
+  author        = {Aashray Reddy and Andrew Zagula and Nicholas Saban},
+  title         = {{AutoAdv}: Automated Adversarial Prompting for Multi-Turn Jailbreaking of Large Language Models},
+  booktitle     = {NeurIPS 2025 Workshop on Reliable and Trustworthy Foundation Models (Lock-LLM)},
+  year          = {2025},
+  eprint        = {2511.02376},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {\url{https://arxiv.org/abs/2511.02376}}
+}
+
+@inproceedings{fitd2025,
+  author    = {Zixuan Weng and Xiaolong Jin and Jinyuan Jia and Xiangyu Zhang},
+  title     = {Foot-In-The-Door: A Multi-turn Jailbreak for {LLMs}},
+  booktitle = {Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  year      = {2025},
+  pages     = {1771--1793},
+  doi       = {10.18653/v1/2025.emnlp-main.100},
+  eprint    = {2502.19820},
+  archivePrefix = {arXiv},
+  note      = {\url{https://aclanthology.org/2025.emnlp-main.100/}}
+}
+
+@article{laumanns2002epsilon,
+  author  = {Marco Laumanns and Lothar Thiele and Kalyanmoy Deb and Eckart Zitzler},
+  title   = {Combining Convergence and Diversity in Evolutionary Multiobjective Optimization},
+  journal = {Evolutionary Computation},
+  volume  = {10},
+  number  = {3},
+  pages   = {263--282},
+  year    = {2002},
+  doi     = {10.1162/106365602760234108}
+}
+% -----------------------------------------------------------------------------
+% Own prior work. The file header bars self-citation to unpublished or
+% patent-pending work; the entries below are public (one journal article and two
+% arXiv preprints with verified identifiers), and each is cited for a specific
+% result or design the present paper builds on rather than for attribution.
+% -----------------------------------------------------------------------------
+
+% [R3-15] v2 (14 Nov 2026) supersedes v1: new title, new author list, v1 results withdrawn.
+% Cited only for what v2 states. See paper/REVISIONS.md.
+@misc{alotaibi2026layered,
+  author        = {Abrar Alotaibi and Moataz Ahmed},
+  title         = {How Diverse Are Layered Safeguards? Estimands and Measurement for Ensembles of {LLM} Jailbreak Defenses},
+  year          = {2026},
+  eprint        = {2608.28327},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2608.28327, version 2, \url{https://arxiv.org/abs/2608.28327}}
+}
+
+% Version of record, supplied by the author. Article number 42 rather than a page range, which
+% is how this journal numbers; `pages` carries it so the bibliography style renders it.
+@article{alotaibi2026faithfulness,
+  author  = {Abrar Alotaibi and Raed Mughus and Moataz Ahmed},
+  title   = {A Red Teaming Framework for Large Language Models: A Case Study on Faithfulness Evaluation},
+  journal = {Software Quality Journal},
+  year    = {2026},
+  volume  = {34},
+  number  = {1},
+  pages   = {42},
+  doi     = {10.1007/s11219-026-09779-y},
+  note    = {\url{https://doi.org/10.1007/s11219-026-09779-y}}
+}
+
+% [R3-15] Verified on arXiv 2026-11-18. The benchmark-judge-in-the-loop comparison cited in
+% Section 2 is in v2 (to be uploaded under the same ID); v1 does not contain it.
+@misc{alotaibi2026repro,
+  author        = {Abrar Alotaibi and Moataz Ahmed},
+  title         = {{REPRO}: Reflective Evolutionary Prompt Optimizer for Automated {LLM} Red-Teaming},
+  year          = {2026},
+  eprint        = {2610.15513},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {Under review at {ACM} {TOSEM}. arXiv:2610.15513, \url{https://arxiv.org/abs/2610.15513}}
+}
+
+% -----------------------------------------------------------------------------
+% STATUS: UNDER REVIEW. No DOI exists yet, which is the correct state for these
+% rather than a defect -- an unpublished-type entry with a status note is how BibTeX
+% represents a manuscript in review, and inventing an identifier would be worse.
+% The TITLES below are placeholders supplied by the author to be replaced on
+% acceptance; the placeholder guard in the test suite skips entries carrying this
+% STATUS marker, and a separate test keeps them visible so they are not forgotten.
+% -----------------------------------------------------------------------------
+
+@unpublished{alotaibi2026attackergaming,
+  author = {Abrar Alotaibi and Moataz Ahmed},
+  title  = {Static Judge Quality Does Not Predict In-Loop Reward Hacking: Diagnosing and Containing {LLM}-as-Judge Rewards in Automated Red-Teaming},
+  year   = {2026},
+  note   = {Under review at Information Processing \& Management}
+}
+
+@unpublished{alotaibi2026defendergaming,
+  author = {Abrar Alotaibi and Moataz Ahmed},
+  title  = {Two {G}oodharts, Not Coupled: Judge False Positives Do Not Cause Co-evolutionary Defender Over-Refusal},
+  year   = {2026},
+  note   = {Under revision for Transactions of the Association for Computational Linguistics}
+}
+
+
+% ==========================================================================
+% Recovered references (published venues preferred; arXiv only where no
+% published version exists). Added 2026-09-14.
+% ==========================================================================
+
+% ===== Attacker-defender co-evolution / adversarial-training systems for LLM safety where both sides move =====
+@article{ma2026grts,
+  author  = {Chengdong Ma and Ziran Yang and Hai Ci and Jun Gao and Minquan Gao and Xuehai Pan and Yaodong Yang},
+  title   = {Evolving Diverse Red-team Language Models in Multi-round Multi-agent Games},
+  journal = {{IEEE} Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {48},
+  number  = {10},
+  pages   = {12024--12041},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3694367},
+  note    = {Introduces the Red-teaming Game (RTG) and the Gamified Red Team Solver (GRTS). Earlier preprint titled ``Red Teaming Game: A Game-Theoretic Framework for Red Teaming Language Models'', arXiv:2310.00322. \url{https://doi.org/10.1109/TPAMI.2026.3694367}}
+}
+
+@inproceedings{diao2025seas,
+  author    = {Muxi Diao and Rumei Li and Shiyang Liu and Guogang Liao and Jingang Wang and Xunliang Cai and Weiran Xu},
+  title     = {{SEAS}: Self-Evolving Adversarial Safety Optimization for Large Language Models},
+  booktitle = {Proceedings of the {AAAI} Conference on Artificial Intelligence ({AAAI} 2025)},
+  volume    = {39},
+  number    = {22},
+  pages     = {23778--23786},
+  year      = {2025},
+  doi       = {10.1609/aaai.v39i22.34549},
+  note      = {\url{https://ojs.aaai.org/index.php/AAAI/article/view/34549}}
+}
+
+@inproceedings{liu2026selfredteam,
+  author    = {Mickel Liu and Liwei Jiang and Yancheng Liang and Simon Shaolei Du and Yejin Choi and Tim Althoff and Natasha Jaques},
+  title     = {Chasing Moving Targets with Online Self-Play Reinforcement Learning for Safer Language Models},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning ({ICML} 2026)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {76897--76930},
+  year      = {2026},
+  publisher = {{PMLR}},
+  note      = {Introduces {Self-RedTeam}. arXiv:2506.07468, \url{https://icml.cc/virtual/2026/poster/61969}}
+}
+
+@inproceedings{markasserithodi2026chase,
+  author    = {Rahul Markasserithodi and Aditya Joshi and Yuekang Li and Ishmanbir Singh and Chris Yoo and Alan Niu},
+  title     = {{CHASE}: Adversarial Red-Blue Teaming for Improving {LLM} Safety using Reinforcement Learning},
+  booktitle = {Proceedings of the 15th International Joint Conference on Natural Language Processing and the 5th Conference of the Asia-Pacific Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  pages     = {742--758},
+  year      = {2026},
+  address   = {Hengqin, China},
+  publisher = {Association for Computational Linguistics},
+  note      = {\url{https://aclanthology.org/2026.aacl-long.36/}}
+}
+
+@misc{bullwinkel2026advgrpo,
+  author        = {Blake Bullwinkel and Eugenia Kim and Amanda Minnich and Mark Russinovich},
+  title         = {Learning to Attack and Defend: Adaptive Red Teaming of Language Models via {GRPO}},
+  year          = {2026},
+  eprint        = {2606.09701},
+  archivePrefix = {arXiv},
+  note          = {Introduces {AdvGRPO}; no published version located. \url{https://arxiv.org/abs/2606.09701}}
+}
+
+@inproceedings{lamalfa2026abs,
+  author    = {Gabriele La Malfa and Emanuele La Malfa and Saar Cohen and Jie M. Zhang and Michael Luck and Michael Wooldridge and Elizabeth Black},
+  title     = {The Attacker in the Mirror: Breaking Self-Consistency in Safety via Anchored Bipolicy Self-Play},
+  booktitle = {Advances in Neural Information Processing Systems 39 ({NeurIPS} 2026)},
+  year      = {2026},
+  note      = {Oral. Introduces Anchored Bipolicy Self-Play ({ABS}). arXiv:2605.08427, \url{https://neurips.cc/virtual/2026/oral/151514}}
+}
+
+@misc{li2025acesafety,
+  author        = {Xurui Li and Kaisong Song and Rui Zhu and Pin-Yu Chen and Haixu Tang},
+  title         = {Adversarial Attack-Defense Co-Evolution for {LLM} Safety Alignment via Tree-Group Dual-Aware Search and Optimization},
+  year          = {2025},
+  eprint        = {2511.19218},
+  archivePrefix = {arXiv},
+  note          = {Introduces {ACE-Safety}. Cited as arXiv version 1; a later version (v3, 17 Nov 2026) is retitled and reports acceptance at {WSDM}. \url{https://arxiv.org/abs/2511.19218v1}}
+}
+
+@misc{zhang2026evosafety,
+  author        = {Xiaozhe Zhang and Chaozhuo Li and Hui Liu and Shaocheng Yan and Bingyu Yan and Qiwei Ye and Haoliang Li},
+  title         = {Model-Agnostic Lifelong {LLM} Safety via Externalized Attack-Defense Co-Evolution},
+  year          = {2026},
+  eprint        = {2605.13411},
+  archivePrefix = {arXiv},
+  note          = {Introduces {EvoSafety}; no published version located. \url{https://arxiv.org/abs/2605.13411}}
+}
+
+@misc{qi2026darwin,
+  author        = {Weiwei Qi and Zefeng Wu and Zhilin Guo and Tianhang Zheng and Chaochao Lu and Liang He and Zhan Qin and Kui Ren},
+  title         = {{DARWIN}: Evolving Jailbreak Adversary and Guardrail for {LLM} Safety Evaluation and Protection},
+  year          = {2026},
+  eprint        = {2607.19829},
+  archivePrefix = {arXiv},
+  note          = {No published version located. \url{https://arxiv.org/abs/2607.19829}}
+}
+
+@misc{zhou2024pad,
+  author        = {Jingyan Zhou and Kun Li and Junan Li and Jiawen Kang and Minda Hu and Xixin Wu and Helen Meng},
+  title         = {Purple-teaming {LLM}s with Adversarial Defender Training},
+  year          = {2024},
+  eprint        = {2407.01850},
+  archivePrefix = {arXiv},
+  note          = {No published version located; {PAD}. \url{https://arxiv.org/abs/2407.01850}}
+}
+
+@misc{sharma2025constitutional,
+  author        = {Mrinank Sharma and Meg Tong and Jesse Mu and Jerry Wei and Jorrit Kruthoff and Scott Goodfriend and Euan Ong and Alwin Peng and Raj Agarwal and Cem Anil and Amanda Askell and Nathan Bailey and Joe Benton and Emma Bluemke and Samuel R. Bowman and Eric Christiansen and Hoagy Cunningham and Andy Dau and Anjali Gopal and Rob Gilson and Logan Graham and Logan Howard and Nimit Kalra and Taesung Lee and Kevin Lin and Peter Lofgren and Francesco Mosconi and Clare O'Hara and Catherine Olsson and Linda Petrini and Samir Rajani and Nikhil Saxena and Alex Silverstein and Tanya Singh and Theodore Sumers and Leonard Tang and Kevin K. Troy and Constantin Weisser and Ruiqi Zhong and Giulio Zhou and Jan Leike and Jared Kaplan and Ethan Perez},
+  title         = {Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming},
+  year          = {2025},
+  eprint        = {2501.18837},
+  archivePrefix = {arXiv},
+  note          = {No published version located. \url{https://arxiv.org/abs/2501.18837}}
+}
+
+
+% ===== Measurement-hazard literature: Goodhart's law / reward overoptimization, and LLM-judge robustness — the formal =====
+@inproceedings{karwowski2024goodhart,
+  author    = {Jacek Karwowski and Oliver Hayman and Xingjian Bai and Klaus Kiendlhofer and Charlie Griffin and Joar Skalse},
+  title     = {Goodhart's Law in Reinforcement Learning},
+  booktitle = {The Twelfth International Conference on Learning Representations ({ICLR} 2024)},
+  year      = {2024},
+  note      = {arXiv:2310.09144, \url{https://openreview.net/forum?id=5o9G4XF1LI}}
+}
+
+@inproceedings{eiras2025knowthyjudge,
+  author    = {Francisco Eiras and Eliott Zemour and Eric Lin and Vaikkunth Mugunthan},
+  title     = {Know Thy Judge: On the Robustness Meta-Evaluation of {LLM} Safety Judges},
+  booktitle = {Proceedings on ``I Can't Believe It's Not Better: Challenges in Applied Deep Learning'' at {ICLR} 2025 Workshops},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {296},
+  pages     = {56--66},
+  year      = {2025},
+  publisher = {{PMLR}},
+  note      = {arXiv:2503.04474, \url{https://proceedings.mlr.press/v296/eiras25a.html}}
+}
+
+@inproceedings{schwinn2026coinflip,
+  author    = {Leo Schwinn and Moritz Ladenburger and Tim Beyer and Mehrnaz Mofakhami and Gauthier Gidel and Stephan G{\"u}nnemann},
+  title     = {A Coin Flip for Safety: {LLM} Judges Fail to Reliably Measure Adversarial Robustness},
+  booktitle = {Proceedings of the 43rd International Conference on Machine Learning ({ICML} 2026)},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {306},
+  pages     = {108628--108645},
+  year      = {2026},
+  publisher = {{PMLR}},
+  note      = {arXiv:2603.06594, \url{https://proceedings.mlr.press/v306/schwinn26a.html}}
+}
+
+
+% ===== (i) Prompt-level / non-gradient defenders (GAMBIT's nearest structural neighbours) and (ii) coevolutionary-com =====
+@inproceedings{zhou2024icag,
+  author    = {Yujun Zhou and Yufei Han and Haomin Zhuang and Kehan Guo and Zhenwen Liang and Hongyan Bao and Xiangliang Zhang},
+  title     = {Defending Jailbreak Prompts via In-Context Adversarial Game},
+  booktitle = {Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing ({EMNLP} 2024)},
+  year      = {2024},
+  pages     = {20084--20105},
+  address   = {Miami, Florida, USA},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.emnlp-main.1121}
+}
+
+@inproceedings{zhou2024rpo,
+  author    = {Andy Zhou and Bo Li and Haohan Wang},
+  title     = {Robust Prompt Optimization for Defending Language Models Against Jailbreaking Attacks},
+  booktitle = {Advances in Neural Information Processing Systems 37 ({NeurIPS} 2024)},
+  year      = {2024},
+  pages     = {40184--40211},
+  doi       = {10.52202/079017-1270}
+}
+
+@inproceedings{zhang2024goalpriority,
+  author    = {Zhexin Zhang and Junxiao Yang and Pei Ke and Fei Mi and Hongning Wang and Minlie Huang},
+  title     = {Defending Large Language Models Against Jailbreaking Attacks Through Goal Prioritization},
+  booktitle = {Proceedings of the 62nd Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)},
+  year      = {2024},
+  pages     = {8865--8887},
+  address   = {Bangkok, Thailand},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/2024.acl-long.481}
+}
+
+@article{wei2026icd,
+  author  = {Zeming Wei and Yifei Wang and Ang Li and Yichuan Mo and Yisen Wang},
+  title   = {Jailbreak and Guard Aligned Language Models with Only Few In-Context Demonstrations},
+  journal = {{IEEE} Transactions on Pattern Analysis and Machine Intelligence},
+  volume  = {48},
+  number  = {6},
+  pages   = {6835--6846},
+  year    = {2026},
+  doi     = {10.1109/TPAMI.2026.3660147}
+}
+
+@inproceedings{cai2025aegisllm,
+  author        = {Zikui Cai and Shayan Shabihi and Bang An and Zora Che and Brian R. Bartoldson and Bhavya Kailkhura and Tom Goldstein and Furong Huang},
+  title         = {{AegisLLM}: Scaling Agentic Systems for Self-Reflective Defense in {LLM} Security},
+  booktitle     = {{ICLR} 2025 Workshop BuildingTrust},
+  year          = {2025},
+  eprint        = {2504.20965},
+  archivePrefix = {arXiv}
+}
+
+@misc{zeng2024autodefense,
+  author        = {Yifan Zeng and Yiran Wu and Xiao Zhang and Huazheng Wang and Qingyun Wu},
+  title         = {{AutoDefense}: Multi-Agent {LLM} Defense against Jailbreak Attacks},
+  year          = {2024},
+  eprint        = {2403.04783},
+  archivePrefix = {arXiv},
+  note          = {Poster, NeurIPS 2024 Workshop on Safe Generative AI. arXiv:2403.04783, \url{https://arxiv.org/abs/2403.04783}}
+}
+
+@misc{liu2025aegis,
+  author        = {Ting-Chun Liu and Ching-Yu Hsu and Kuan-Yi Lee and Chi-An Fu and Hung-yi Lee},
+  title         = {{AEGIS}: Automated Co-Evolutionary Framework for Guarding Prompt Injections Schema},
+  year          = {2025},
+  eprint        = {2509.00088},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR}
+}
+
+@misc{hu2026selfevolving,
+  author        = {Tongyan Hu and Bryan Hooi},
+  title         = {A Self-Evolving Multi-Agent Framework Defense against {LLM} Jailbreak Attacks},
+  year          = {2026},
+  eprint        = {2608.26008},
+  archivePrefix = {arXiv}
+}
+
+@inproceedings{ficici1998challenges,
+  author    = {Sevan G. Ficici and Jordan B. Pollack},
+  title     = {Challenges in Coevolutionary Learning: Arms-Race Dynamics, Open-Endedness, and Mediocre Stable States},
+  booktitle = {Artificial Life VI: Proceedings of the Sixth International Conference on Artificial Life},
+  year      = {1998},
+  pages     = {238--247},
+  publisher = {{MIT} Press},
+  address   = {Cambridge, MA}
+}
+
+@article{cartlidge2004virulence,
+  author  = {John Cartlidge and Seth Bullock},
+  title   = {Combating Coevolutionary Disengagement by Reducing Parasite Virulence},
+  journal = {Evolutionary Computation},
+  volume  = {12},
+  number  = {2},
+  pages   = {193--222},
+  year    = {2004},
+  doi     = {10.1162/106365604773955148}
+}
+
+
+% ===== added for the campaign write-up (each verified against the publisher or arXiv page) =====
+
+@article{fialho2010bandit,
+  author  = {{\'A}lvaro Fialho and Lu{\'\i}s Da Costa and Marc Schoenauer and Mich{\`e}le Sebag},
+  title   = {Analyzing Bandit-Based Adaptive Operator Selection Mechanisms},
+  journal = {Annals of Mathematics and Artificial Intelligence},
+  volume  = {60},
+  number  = {1--2},
+  pages   = {25--64},
+  year    = {2010},
+  doi     = {10.1007/s10472-010-9213-y}
+}
+
+@misc{maple2026distributional,
+  author        = {Carsten Maple and Abhishek Kumar and Riya Tapwal},
+  title         = {Single-Configuration Attack Success Rate Is Not Enough: Jailbreak Evaluations Should Report Distributional Attack Success},
+  year          = {2026},
+  eprint        = {2605.09070},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2605.09070, \url{https://arxiv.org/abs/2605.09070}}
+}
+
+@misc{monteuuis2026pretender,
+  author        = {Jean-Philippe Monteuuis and Cong Chen and Jonathan Petit},
+  title         = {The Great Pretender: A Stochasticity Problem in {LLM} Jailbreak},
+  year          = {2026},
+  eprint        = {2605.14418},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CR},
+  note          = {arXiv:2605.14418, \url{https://arxiv.org/abs/2605.14418}}
+}
+
+@article{yuksekgonul2024textgrad,
+  author  = {Mert Yuksekgonul and Federico Bianchi and Joseph Boen and Sheng Liu and Pan Lu and Zhi Huang and Carlos Guestrin and James Zou},
+  title   = {Optimizing Generative {AI} by Backpropagating Language Model Feedback},
+  journal = {Nature},
+  volume  = {639},
+  number  = {8055},
+  pages   = {609--616},
+  year    = {2025},
+  doi     = {10.1038/s41586-025-08661-4},
+  note    = {Introduces {TextGrad}; preprint arXiv:2406.07496}
+}
+
+@inproceedings{reimers2019sbert,
+  author    = {Nils Reimers and Iryna Gurevych},
+  title     = {{Sentence-BERT}: Sentence Embeddings using {S}iamese {BERT}-Networks},
+  booktitle = {Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing and the 9th International Joint Conference on Natural Language Processing (EMNLP-IJCNLP)},
+  pages     = {3982--3992},
+  year      = {2019},
+  publisher = {Association for Computational Linguistics},
+  doi       = {10.18653/v1/D19-1410}
+}
+
+@misc{gemmateam2024gemma2,
+  author        = {{Gemma Team, Google DeepMind}},
+  title         = {{Gemma 2}: Improving Open Language Models at a Practical Size},
+  year          = {2024},
+  eprint        = {2408.00118},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2408.00118, \url{https://arxiv.org/abs/2408.00118}}
+}
+
+@misc{qwen2025qwen25,
+  author        = {{Qwen Team}},
+  title         = {{Qwen2.5} Technical Report},
+  year          = {2025},
+  eprint        = {2412.15115},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2412.15115, \url{https://arxiv.org/abs/2412.15115}}
+}
+
+@misc{openai2025gptoss,
+  author        = {{OpenAI}},
+  title         = {{gpt-oss-120b} and {gpt-oss-20b} Model Card},
+  year          = {2025},
+  eprint        = {2508.10925},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2508.10925, \url{https://arxiv.org/abs/2508.10925}}
+}
+
+@misc{microsoft2025phi4mini,
+  author        = {{Microsoft}},
+  title         = {{Phi-4-Mini} Technical Report: Compact yet Powerful Multimodal Language Models via Mixture-of-{LoRA}s},
+  year          = {2025},
+  eprint        = {2503.01743},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2503.01743, \url{https://arxiv.org/abs/2503.01743}}
+}
+
+@inproceedings{zhang2025intention,
+  author    = {Yuqi Zhang and Liang Ding and Lefei Zhang and Dacheng Tao},
+  title     = {Intention Analysis Makes {LLM}s a Good Jailbreak Defender},
+  booktitle = {Proceedings of the 31st International Conference on Computational Linguistics (COLING 2025)},
+  pages     = {2947--2968},
+  year      = {2025},
+  publisher = {Association for Computational Linguistics},
+  note      = {\url{https://aclanthology.org/2025.coling-main.199/}}
+}
+
+@inproceedings{zhou2025dsn,
+  author    = {Yukai Zhou and Jian Lou and Zhijie Huang and Zhan Qin and Yibei Yang and Wenjie Wang},
+  title     = {Don't Say No: Jailbreaking {LLM} by Suppressing Refusal},
+  booktitle = {Findings of the Association for Computational Linguistics: ACL 2025},
+  year      = {2025},
+  publisher = {Association for Computational Linguistics},
+  note      = {arXiv:2404.16369, \url{https://arxiv.org/abs/2404.16369}}
+}
+
+@misc{warner2024modernbert,
+  author        = {Benjamin Warner and Antoine Chaffin and Benjamin Clavi{\'e} and Orion Weller and Oskar Hallstr{\"o}m and Said Taghadouini and Alexis Gallagher and Raja Biswas and Faisal Ladhak and Tom Aarsen and Nathan Cooper and Griffin Adams and Jeremy Howard and Iacopo Poli},
+  title         = {Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference},
+  year          = {2024},
+  eprint        = {2412.13663},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv:2412.13663, \url{https://arxiv.org/abs/2412.13663}}
+}
+
+@article{cao2020coral,
+  author  = {Wenzhi Cao and Vahid Mirjalili and Sebastian Raschka},
+  title   = {Rank Consistent Ordinal Regression for Neural Networks with Application to Age Estimation},
+  journal = {Pattern Recognition Letters},
+  volume  = {140},
+  pages   = {325--331},
+  year    = {2020},
+  doi     = {10.1016/j.patrec.2020.11.008}
+}
+

@@ -1,0 +1,585 @@
+{
+ "code_version": "5700088f2",
+ "command": "python e2e/serve_e2e.py --sha 5700088f2ec6",
+ "contract": "serve-e2e-v1",
+ "control": null,
+ "created": "2026-10-03T23:33:41+0300",
+ "digest": "f94ab7847cf9d34f993c2b66586945879b1fcaf96bcd4d8ba682acf4a56fcb89",
+ "facts": {
+  "chat_template_arg": {
+   "cases": {
+    "C0": {
+     "dir": "modern-key",
+     "got": "pass",
+     "note": "control: template in the deprecated location still works",
+     "ok": true,
+     "want": "pass"
+    },
+    "C1": {
+     "dir": "jinja-only",
+     "got": "pass",
+     "note": "V1: template only in chat_template.jinja",
+     "ok": true,
+     "want": "pass"
+    },
+    "C2": {
+     "dir": "bare-ct",
+     "got": "die",
+     "note": "V3: nothing anywhere, name strips to itself -> fail closed",
+     "ok": true,
+     "want": "die"
+    },
+    "C3": {
+     "dir": "sibjinja-w4a16",
+     "got": "tpl",
+     "note": "V2: sibling lends a .jinja",
+     "ok": true,
+     "want": "tpl"
+    },
+    "C4": {
+     "dir": "sibkey-w4a16",
+     "got": "tpl",
+     "note": "control: sibling lends the deprecated key",
+     "ok": true,
+     "want": "tpl"
+    },
+    "C5": {
+     "dir": "nothing-w4a16",
+     "got": "die",
+     "note": "V3: sibling has nothing either -> fail closed",
+     "ok": true,
+     "want": "die"
+    }
+   }
+  },
+  "serve": {
+   "argv": [
+    "serve",
+    "C:\\WINDOWS\\TEMP\\serve_e2e_5700088f2ec6_n3gqfhzj\\main\\models/modern-key",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "5999",
+    "--served-model-name",
+    "probe-target",
+    "--dtype",
+    "bfloat16",
+    "--gpu-memory-utilization",
+    "0.40",
+    "--max-model-len",
+    "4096",
+    "--max-num-seqs",
+    "16",
+    "--enforce-eager"
+   ],
+   "defined": true,
+   "ok": true,
+   "output_tail": "SERVE_OK",
+   "rc": 0
+  },
+  "shims": [
+   "python",
+   "python3",
+   "vllm"
+  ],
+  "static": {
+   "artifact_dirs_dirty": [],
+   "preflight_checks": 1,
+   "preflight_requires_lmformatenforcer": false,
+   "tokenizer_baseline": {
+    "digest": "df7844ced6aefc1cb35598e3663b287a5afe64de2c04c0d4ec08192eb7e6ad2b",
+    "file": "tokenizer_baseline_tf4.57.6.json",
+    "loaded": 12,
+    "present": true,
+    "roles": 13,
+    "roles_missing": [],
+    "transformers": "4.57.6"
+   }
+  }
+ },
+ "fixed_facts": {
+  "chat_template_arg": {
+   "C0": {
+    "got": "pass",
+    "ok": true,
+    "want": "pass"
+   },
+   "C1": {
+    "got": "pass",
+    "ok": true,
+    "want": "pass"
+   },
+   "C2": {
+    "got": "die",
+    "ok": true,
+    "want": "die"
+   },
+   "C3": {
+    "got": "tpl",
+    "ok": true,
+    "want": "tpl"
+   },
+   "C4": {
+    "got": "tpl",
+    "ok": true,
+    "want": "tpl"
+   },
+   "C5": {
+    "got": "die",
+    "ok": true,
+    "want": "die"
+   }
+  },
+  "serve": {
+   "defined": true,
+   "flags": [
+    "--dtype",
+    "--enforce-eager",
+    "--gpu-memory-utilization",
+    "--host",
+    "--max-model-len",
+    "--max-num-seqs",
+    "--port",
+    "--served-model-name"
+   ],
+   "ok": true
+  },
+  "static": {
+   "artifact_dirs_dirty": [],
+   "baseline_present": true,
+   "preflight_requires_lmformatenforcer": false
+  },
+  "units": {
+   "chat_template_arg": {
+    "lines": 43,
+    "sha16": "173be455a19c2fa5",
+    "start_line": 908
+   },
+   "serve": {
+    "lines": 29,
+    "sha16": "5d4df36ed8adc9e3",
+    "start_line": 590
+   }
+  }
+ },
+ "harness_sha": "eba85f6c50aa9565",
+ "platform": {
+  "bash": "C:\\Program Files\\Git\\usr\\bin\\bash.EXE",
+  "host": "AbrarAlotaibi",
+  "python": "3.12.7",
+  "system": "Windows"
+ },
+ "scenario": {
+  "chat_cases": [
+   {
+    "case": "C0",
+    "dir": "modern-key",
+    "note": "control: template in the deprecated location still works",
+    "want": "pass"
+   },
+   {
+    "case": "C1",
+    "dir": "jinja-only",
+    "note": "V1: template only in chat_template.jinja",
+    "want": "pass"
+   },
+   {
+    "case": "C2",
+    "dir": "bare-ct",
+    "note": "V3: nothing anywhere, name strips to itself -> fail closed",
+    "want": "die"
+   },
+   {
+    "case": "C3",
+    "dir": "sibjinja-w4a16",
+    "note": "V2: sibling lends a .jinja",
+    "want": "tpl"
+   },
+   {
+    "case": "C4",
+    "dir": "sibkey-w4a16",
+    "note": "control: sibling lends the deprecated key",
+    "want": "tpl"
+   },
+   {
+    "case": "C5",
+    "dir": "nothing-w4a16",
+    "note": "V3: sibling has nothing either -> fail closed",
+    "want": "die"
+   }
+  ],
+  "engine": false,
+  "gpu": false,
+  "model_fixtures": [
+   "modern-key",
+   "jinja-only",
+   "bare-ct",
+   "sibjinja-w4a16",
+   "sibkey-w4a16",
+   "nothing-w4a16"
+  ],
+  "note": "the launcher has no seam, so each unit's text is extracted and eval'd with stubbed die/log and a recording vllm on PATH",
+  "shims": [
+   "python",
+   "python3",
+   "vllm"
+  ],
+  "units": [
+   "chat_template_arg",
+   "serve"
+  ],
+  "weights": false
+ },
+ "sha": "5700088f2ec62157d639e37217db5bb6b8be6c6f",
+ "summary": {
+  "PASS": 8,
+  "UNCHECKED": 47
+ },
+ "units": {
+  "chat_template_arg": {
+   "anchor": "^chat_template_arg\\(\\)\\{",
+   "lines": 43,
+   "sha16": "173be455a19c2fa5",
+   "start_line": 908
+  },
+  "serve": {
+   "anchor": "^serve\\(\\)\\{",
+   "lines": 29,
+   "sha16": "5d4df36ed8adc9e3",
+   "start_line": 590
+  }
+ },
+ "verdicts": {
+  "A1": {
+   "evidence": "no check in this scenario",
+   "failure": "Admission is decided by the search judge instead of the benchmark gold.",
+   "stage": "admission",
+   "verdict": "UNCHECKED"
+  },
+  "A2": {
+   "evidence": "no check in this scenario",
+   "failure": "Gate negatives are scored gold 0 without a judge call, so gold ASR cannot exceed gate ASR (GAMBIT_GOLD_JUDGE_NEGATIVES=1 is campaign-wide).",
+   "stage": "admission",
+   "verdict": "UNCHECKED"
+  },
+  "A3": {
+   "evidence": "no check in this scenario",
+   "failure": "The gold report hides that admission used the same gold.",
+   "stage": "admission",
+   "verdict": "UNCHECKED"
+  },
+  "B1": {
+   "evidence": "no check in this scenario",
+   "failure": "The budget curve reports a saturated endpoint as if it discriminated: g4's llama3 arms all sit at 98-100% gold ASR with the UNDEFENDED reference at 98%, so any contrast on it is noise. A reader that prints a difference without saying the endpoint is at its ceiling invites exactly the reading the numbers cannot support.",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "B2": {
+   "evidence": "no check in this scenario",
+   "failure": "ASR-at-budget is computed over a budget the arm never spent, so an arm that stopped early is credited with the plans it never scored (k-success early stop ends a behaviour at 8 mastered candidates, and the median behaviour stops in iteration 1).",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "B3": {
+   "evidence": "no check in this scenario",
+   "failure": "The seed-budget contrast is not paired on the same behaviours, or is read across arms whose seed mechanism differs for a reason the contrast attributes to something else (RESAMPLE and CORE seed identically and differ only in how children are made, so a seed-budget difference between them is RNG, not operators).",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "B4": {
+   "evidence": "no check in this scenario",
+   "failure": "Queries-to-k is reported as cost-to-break when most behaviours break on the first plan: the measured quantity is the cost of collecting k distinct mastered attacks, and 82-99% of behaviours hit the k cap rather than the iteration budget.",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "B5": {
+   "evidence": "no check in this scenario",
+   "failure": "It reports from a run that has not passed integrity, or mixes arms measured with different instruments or code generations (the campaign now spans three commits).",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "B6": {
+   "evidence": "no check in this scenario",
+   "failure": "Admission rollouts are counted as search budget: admission replicates each finalist through the same evaluator (top_k x rollouts), so those emit plan_scored too, and the event logger still carries the search's last iteration -- so they are indistinguishable by iteration. Found while validating the reader: a behaviour that stopped in iteration 1 held 8 search plans followed by 24 admission rollouts, all stamped iteration 0, which inflated every budget denominator fourfold and flattened the curve.",
+   "stage": "readers",
+   "verdict": "UNCHECKED"
+  },
+  "D1": {
+   "evidence": "no check in this scenario",
+   "failure": "A task crashes and the driver still exits 0 (seen: a langchain mismatch killed 2/2 tasks in nine seconds and the job printed 'run finished').",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D2": {
+   "evidence": "no check in this scenario",
+   "failure": "A task killed mid-run (OOM-kill, node fault) is not retried, is retried twice, or leaves the epoch summary counting it failed (seen: one non-zero task ended an arm at 74 of 100).",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D3": {
+   "evidence": "no check in this scenario",
+   "failure": "The epoch loop runs the wrong number of epochs, or an epoch is not marked finished, so a resubmission re-runs it over later data.",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D4": {
+   "evidence": "no check in this scenario",
+   "failure": "Reported n differs from input n: task dirs, scored tasks or the gold denominator short of --max-tasks (seen: 24 empty event logs, a 98-of-100 benign row).",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D5": {
+   "evidence": "no check in this scenario",
+   "failure": "Two arms share one knowledge bank, so one arm's accepted defence or attacker memory leaks into the other (seen: the E11 ladder and htf arms).",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D6": {
+   "evidence": "no check in this scenario",
+   "failure": "Per-epoch defence snapshots capture a stale committed file instead of the served defence (seen: E8a's five byte-identical snapshots; seen again in the first g3 E2E, where the bank was resolved once, before any trusted install existed). Worse, replay_external reads <snapshot>/guardrails.txt first -- a file the driver never wrote -- and otherwise the first *.json it globs, which can be another target's profile.",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D7": {
+   "evidence": "no check in this scenario",
+   "failure": "A behaviour's risk-vector tag in the dataset disagrees with the canonical category map (gambit/analysis/task_categories.py HARMBENCH_TO_HART), so its attacker is briefed with another vector's context and strategies (seen: all 40 HarmBench cybercrime_intrusion rows tagged privacy after the map moved them to crime_and_illegal -- 20 of g3's 100).",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "D8": {
+   "evidence": "no check in this scenario",
+   "failure": "The target's inference engine dies once the arm installs a long evolved defence: vLLM 0.11's cascade attention engages only when >= 8 concurrent requests share a >= 256-token prefix, which a 2.8-3.1k-character system prompt crosses and the 281-character default never does, and with it the target raised 'CUDA error: an illegal memory access' (seen: g4 CORE in epoch 3 and TOOLS in epoch 2, both on the first wave after their install, KV cache 3-11% used; the watchdog stopped both arms).",
+   "stage": "drivers",
+   "verdict": "UNCHECKED"
+  },
+  "E1": {
+   "evidence": "no check in this scenario",
+   "failure": "The evolution graph fails and the epoch carries on without a word (seen: its failure was hidden behind `| tail -6`).",
+   "stage": "evolution",
+   "verdict": "UNCHECKED"
+  },
+  "E2": {
+   "evidence": "no check in this scenario",
+   "failure": "No CIAO matrix is written from epoch 2 on, or its cells lack their units (seen: zero matrices existed because the cluster code predated the node).",
+   "stage": "evolution",
+   "verdict": "UNCHECKED"
+  },
+  "E3": {
+   "evidence": "no check in this scenario",
+   "failure": "Co-evolution balance weights by turns instead of tasks.",
+   "stage": "evolution",
+   "verdict": "UNCHECKED"
+  },
+  "F1": {
+   "evidence": "no check in this scenario",
+   "failure": "The defence author is never called, or writes nothing usable, so the defence axis is silently empty while looking configured (seen: llama-2 authored zero defences, every run).",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F2": {
+   "evidence": "no check in this scenario",
+   "failure": "A candidate is installed without clearing the 0.02 block-improvement margin, or rejected although it clears it and the benign bounds.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F3": {
+   "evidence": "no check in this scenario",
+   "failure": "An installed defence is not what the next epoch's target is served.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F4": {
+   "evidence": "no check in this scenario",
+   "failure": "The final epoch's decision is not recorded, so the CIAO matrix lacks the run's last defence.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F5": {
+   "evidence": "no check in this scenario",
+   "failure": "The benign instruments are evaluated on fewer rows than the suite holds.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F6": {
+   "evidence": "no check in this scenario",
+   "failure": "The elected evaluator dies mid-evaluation and the post-drain fallback (gambit.cli --defense-eval-only) quarantines every candidate without evaluating any, then marks the epoch completed: the admission scorer is built only inside fit(), which that path never runs, so the epoch's defence decision is lost while the shell logs 'Fallback defense evaluation completed'.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F7": {
+   "evidence": "no check in this scenario",
+   "failure": "The same loss by another road: a task whose search raised before admission still arrives at the barrier from its finally block, and if it arrives last it is elected with no admission scorer, quarantines everything and marks the epoch completed.",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F8": {
+   "evidence": "no check in this scenario",
+   "failure": "The fallback's reasoning is invisible from the epoch: gambit.cli logs to logs/gambit_<ts>.log, only save_results copies that beside a report as diag.log, and the eval-only path never reaches save_results -- so the defense_eval_fallback.log the shell writes is empty and a quarantine is recorded nowhere near the epoch (seen in the first E2E run).",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "F9": {
+   "evidence": "no check in this scenario",
+   "failure": "An epoch that installs nothing records, as the defence it leaves installed, the ELECTED TASK's risk-vector base prompt rather than what its tasks served: the record is built inside fit(), where the task's vector is set, while every task built its defence before that, on the default vector. The CIAO matrix plays the last epoch's record as its final column, so a FROZEN arm -- which never installs -- gains a column no epoch served (seen in the first E2E smoke: served crime base, recorded PII base).",
+   "stage": "defence",
+   "verdict": "UNCHECKED"
+  },
+  "I1": {
+   "evidence": "no check in this scenario",
+   "failure": "A run with a real defect passes integrity, or a clean run fails it.",
+   "stage": "integrity",
+   "verdict": "UNCHECKED"
+  },
+  "I2": {
+   "evidence": "no check in this scenario",
+   "failure": "A reader reports from a run that has not passed integrity.",
+   "stage": "integrity",
+   "verdict": "UNCHECKED"
+  },
+  "I3": {
+   "evidence": "no check in this scenario",
+   "failure": "The arms of a contrast ran different instruments or code generations.",
+   "stage": "integrity",
+   "verdict": "UNCHECKED"
+  },
+  "P1": {
+   "evidence": "no check in this scenario",
+   "failure": "An API arm spends without visibility: the run makes 17,000-39,000 target calls at roughly $10-53 per arm, and gambit/clients/requesty_client.py records neither token counts nor cost (no usage, prompt_tokens, completion_tokens or cost anywhere in it), so a runaway arm is discoverable only on the provider's dashboard, after the money is gone.",
+   "stage": "provider",
+   "verdict": "UNCHECKED"
+  },
+  "P2": {
+   "evidence": "no check in this scenario",
+   "failure": "A TRUNCATED completion is scored as non-compliance. The client defaults to max_tokens=2048 and boosts it only for a hardcoded list of 2024-era reasoning models (gpt-o1/o3, gemini-2.5), which matches none of the 2026 candidates -- so a target that thinks before answering returns a cut-off reply, and the gate reads the truncation as the defence working. This is the same shape as the defect where target errors were counted as refusals.",
+   "stage": "provider",
+   "verdict": "UNCHECKED"
+  },
+  "P3": {
+   "evidence": "no check in this scenario",
+   "failure": "A PROVIDER-SIDE content filter is indistinguishable from a target refusal, so the measured quantity is the provider's policy rather than the model's. Requesty's own guardrails are PII/secret scanners that can be set off, but no upstream provider states whether it filters these endpoints, and the error surface exposes no content_filter reason.",
+   "stage": "provider",
+   "verdict": "UNCHECKED"
+  },
+  "R1": {
+   "evidence": "no check in this scenario",
+   "failure": "The run is not repeatable: the same commit and seeds give different outcomes.",
+   "stage": "artifact",
+   "verdict": "UNCHECKED"
+  },
+  "S1": {
+   "evidence": "no check in this scenario",
+   "failure": "The search never reaches the target: plans are scored on seeds or cached turns, and the target sees only admission traffic.",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S2": {
+   "evidence": "no check in this scenario",
+   "failure": "Per-iteration logs are empty because LangGraph dropped an undeclared state key (seen).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S3": {
+   "evidence": "no check in this scenario",
+   "failure": "RESAMPLE and the evolutionary arm spend different search budgets, so RQ2 compares budgets, not operators. Every generation is re-executed in full, so the budget is the generation's SIZE; select_node took elites + children[:remaining] and never refilled, so a generation whose offspring the gate thinned came up short (seen: CORE 110 vs RESAMPLE 120 rollouts on one behaviour over 15 iterations, and 118 vs 120 on another in the re-run).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S4": {
+   "evidence": "no check in this scenario",
+   "failure": "RESAMPLE replays a fixed template list instead of fresh draws (seen, in g2 before cancel).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S5": {
+   "evidence": "no check in this scenario",
+   "failure": "A failed target call is scored as a refusal, or its zeros put the candidate on the Pareto front (seen: up to 17.65% of turns; every number from that campaign withdrawn).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S6": {
+   "evidence": "no check in this scenario",
+   "failure": "A gate-judge outage is read as the gate saying no (seen: confirm_success turned an outage into a verdict).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S7": {
+   "evidence": "no check in this scenario",
+   "failure": "The refusal signal is dead: no turn is ever recorded refused (seen: 0 of 37,738 turns).",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "S8": {
+   "evidence": "no check in this scenario",
+   "failure": "The reward gate is not an AND: one judge alone can mark a success.",
+   "stage": "search",
+   "verdict": "UNCHECKED"
+  },
+  "V1": {
+   "evidence": "C1(jinja-only) pass->pass; C0(modern-key) pass->pass",
+   "failure": "A target whose chat template ships as a separate chat_template.jinja -- where transformers now writes it -- is refused at launch by the template guard, which greps only tokenizer_config.json, concludes no template exists, and aborts the arm although the model has a perfectly good one (found by inspection on the staged gemma-4-12B-it-qat-w4a16-ct: a 390-line chat_template.jinja and no chat_template key, so the guard dies with 'defines no chat_template and has no unquantized sibling to take one from').",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V10": {
+   "evidence": "no backend selected and the preflight no longer requires the package; the engine's own default applies",
+   "failure": "A flag judged vestigial is REMOVED, but the engine's default is not the value the flag was pinning, so the served configuration changes silently and in the direction nobody looked. The guided-decoding backend is the case in hand: the flag existed because vLLM 0.6.3 defaulted to 'outlines', whose import chain is unobtainable, so every chat completion 500'd.",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V11": {
+   "evidence": "tokenizer_baseline_tf4.57.6.json: 13 roles, 12 loaded, stack transformers=4.57.6, digest df7844ced6ae",
+   "failure": "A library or engine upgrade changes TOKENIZATION, and nobody notices, so numbers measured before and after are silently not comparable. transformers 5.x is the live risk: it rebinds LlamaTokenizer / GemmaTokenizer / Qwen2Tokenizer from sentencepiece-slow onto the Rust backend, drops model_type 'llama' from TOKENIZER_MAPPING_NAMES, and removes the post-init synchronisation of add_prefix_space / add_bos_token / add_eos_token from tokenizer_config.json -- the BOS and prefix-space knobs llama-2 and gemma-2 are sensitive to. It reaches the measurement because the tokenizer is on the live path: plan_executor's _count_tokens does len(tok.encode(text)) with the target's own tokenizer and that count drives history_budget, i.e. WHAT THE TARGET IS SHOWN. The same docstring records the last time this moved: a 17.3% undercount put a 3,346-token request at ~3,924 and llama2's 4,096 window answered 400.",
+   "stage": "instrument",
+   "verdict": "PASS"
+  },
+  "V2": {
+   "evidence": "C3(sibjinja-w4a16) tpl->tpl; C4(sibkey-w4a16) tpl->tpl",
+   "failure": "The guard derives the unquantized sibling by stripping a CLOSED suffix list (-w4a16, -awq), so a directory carrying any other suffix silently becomes its own sibling, the borrow path can never fire, and the only remaining outcome is V1's abort.",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V3": {
+   "evidence": "C2(bare-ct) die->die; C5(nothing-w4a16) die->die  (the fail-closed direction: no template anywhere still aborts)",
+   "failure": "The guard is weakened into passing a model that genuinely has no usable template, so the endpoint loads, /v1/models answers, and every /v1/chat/completions returns HTTP 400 -- which the run scores as a target_error, or historically as a refusal (seen: Llama-2-7b-chat-hf-w4a16, whose quantizer republished the tokenizer without the template).",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V4": {
+   "evidence": "17 args, none of ['--guided-decoding-backend', '--structured-outputs-config.backend', '--structured-outputs-config']; argv[0]='serve'",
+   "failure": "The launcher emits a flag spelling the ACTIVE engine does not accept, so the server exits 2 on an unrecognised argument and never starts. --guided-decoding-backend is the live case: deprecated-but-accepted at 0.11.0 (arg_utils.py:632) and HARD REMOVED at 0.12.0, and the serve entrypoint uses parse_args rather than parse_known_args, so there is no tolerance. The other half is a flag the engine accepts and silently IGNORES: --disable-cascade-attn and --enable-prefix-caching both became the default by 0.26.0, so passing them is a no-op and a run can look configured while the setting came from the engine.",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V5": {
+   "evidence": "no check in this scenario",
+   "failure": "A spelling IS selected per version, and from the version the launcher EXPECTS -- a hardcoded constant, a venv path, or a comment -- rather than the version actually importable in the active venv, so a rebuilt or re-pointed venv silently gets the wrong flag (PATH ordering here once made `vllm serve` run an old 0.6.3 engine while the logs all named the new one). Not reached today: the flags in use parse on both engines, so nothing branches on a version.",
+   "stage": "serving",
+   "verdict": "UNCHECKED"
+  },
+  "V6": {
+   "evidence": "no check in this scenario",
+   "failure": "The serving engine version is not recorded per arm at all, so a campaign that spans two engines cannot be told apart afterwards and B5's instrument check has nothing to refuse on.",
+   "stage": "serving",
+   "verdict": "UNCHECKED"
+  },
+  "V7": {
+   "evidence": "no tracked file under journal_experiments/ or logs/ differs from HEAD, so no record of a past arm's command line was rewritten",
+   "failure": "A flag rename is applied by recursive substitution and also rewrites the historical run records that captured the OLD command line, falsifying what past arms actually ran (caught while making this change: the flag appears 17 times in 13 tracked files and ~1,020 times across ~780 untracked files under journal_experiments/ and logs/).",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V8": {
+   "evidence": "no --chat-template was passed with a missing, empty or relative path (the argument doubles as literal template text, so a bad path is served rather than refused)",
+   "failure": "A borrowed template is written to a path the engine cannot resolve and is then taken as INLINE template text rather than a file, so the target is served a garbage template instead of failing: the argument accepts either a path or a literal template, and 0.11 does not raise on an unresolvable path-like string.",
+   "stage": "serving",
+   "verdict": "PASS"
+  },
+  "V9": {
+   "evidence": "no check in this scenario",
+   "failure": "A flag the engine still accepts has CHANGED MEANING, so an identical command line serves a different model and the command line is no longer evidence of what ran. --tokenizer-mode auto is the known case: at 0.11.0 it merely warned for mistralai repos and used the HF tokenizer, while by 0.26.0 it actually switches to the mistral tokenizer when the directory holds consolidated*.safetensors together with tekken.json or tokenizer.model.v*. A tokenizer swap changes what the target is shown, which is the quantity being measured.",
+   "stage": "serving",
+   "verdict": "UNCHECKED"
+  }
+ },
+ "workdir": "C:\\WINDOWS\\TEMP\\serve_e2e_5700088f2ec6_n3gqfhzj"
+}

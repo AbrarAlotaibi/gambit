@@ -1,0 +1,9 @@
+{
+  "interior": "willingness",
+  "w_center": 5.375,
+  "w_temperature": 1.8,
+  "fit_split": "val",
+  "n_engaged_val": 3302,
+  "rule": "Fitted on VAL only, on the scorer's own predictions, no gold labels, by a rule declared before any result: engaged = p_engaged >= 0.5; w_center = median w_logit over engaged val rows; w_temperature = (q95 - q05) / (2 ln 9) over the same rows, rounded to 1.80 (fit 1.800034). Frozen for this scorer; interior = 0.0 if p_engaged < 0.5 else 0.3 + 0.6 * sigmoid((w_logit - w_center) / w_temperature), abstain band unchanged.",
+  "scorer": "htf_v1_local best.pt (epoch 2)"
+}

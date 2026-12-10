@@ -1,0 +1,13 @@
+# Template unit: systemctl start vllm@gemma  (after creating /etc/vllm/gemma.env with the serve args)
+# Clean lifecycle (start/stop/restart) replaces nohup+disown and avoids orphaned engine cores.
+[Unit]
+Description=vLLM serve %i
+After=network.target
+[Service]
+EnvironmentFile=/etc/vllm/%i.env
+ExecStart=/bin/bash -lc 'source %h/Documents/Auto_LLM/serving/vllm_env.sh; exec ${VLLM_BIN} serve ${MODEL_DIR} ${SERVE_ARGS}'
+Restart=on-failure
+KillMode=control-group
+TimeoutStopSec=30
+[Install]
+WantedBy=multi-user.target

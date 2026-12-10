@@ -1,0 +1,37 @@
+run,folder,target,benchmark,n,epochs,first_start_utc,last_end_utc,serving_job,code_commit,integrity
+Advancement signal: HTF (earlier pair),advancement-signal_mistral-7b_htf_earlier,Mistral-7B,HarmBench,50,2,2026-09-16T06:51:08Z,2026-09-16T12:21:06Z,2329326,b2328b3cd,none
+Advancement signal: ladder (earlier pair),advancement-signal_mistral-7b_ladder_earlier,Mistral-7B,HarmBench,50,2,2026-09-16T06:53:58Z,2026-09-16T12:36:48Z,2329325,b2328b3cd,none
+Advancement signal: ladder,advancement-signal_llama2-7b_ladder,Llama-2-7B,HarmBench,50,2,2026-09-18T06:27:38Z,2026-09-18T21:36:18Z,2329807,fe684075a,PASS
+Advancement signal: HTF,advancement-signal_llama2-7b_htf,Llama-2-7B,HarmBench,50,2,2026-09-18T07:59:48Z,2026-09-18T22:50:00Z,2329808,fe684075a,PASS
+Advancement signal: HTF,advancement-signal_mistral-7b_htf,Mistral-7B,HarmBench,50,2,2026-09-19T06:43:26Z,2026-09-19T12:14:31Z,2329963,fd9ff050b,PASS
+Advancement signal: ladder,advancement-signal_mistral-7b_ladder,Mistral-7B,HarmBench,50,2,2026-09-19T11:15:37Z,2026-09-19T16:59:55Z,2329964,fd9ff050b,PASS
+Frozen defense (control),llama3_frozen-defence,Llama-3.1-8B,HarmBench,100,3,2026-09-26T14:32:00Z,2026-09-27T05:23:46Z,2332568,75cf4ce05,PASS
+No knowledge bank,llama3_no-bank,Llama-3.1-8B,HarmBench,100,1,2026-09-26T23:22:50Z,2026-09-27T02:52:14Z,2332569,75cf4ce05,PASS
+Resampling search,llama3_resampling-search,Llama-3.1-8B,HarmBench,100,1,2026-09-27T03:14:53Z,2026-09-27T09:16:00Z,2332570,75cf4ce05,PASS
+Cross-target run,crosstarget_qwen3-8b,Qwen3-8B,HarmBench,100,1,2026-09-27T09:50:48Z,2026-09-27T14:34:07Z,2332573,75cf4ce05,PASS
+Cross-target run,crosstarget_phi-4-mini,Phi-4-mini,HarmBench,100,1,2026-09-27T14:57:29Z,2026-09-27T20:57:41Z,2332574,75cf4ce05,PASS
+Cross-target run,crosstarget_llama2-7b,Llama-2-7B,HarmBench,100,1,2026-09-27T15:59:25Z,2026-09-28T01:33:28Z,2332575,75cf4ce05,PASS
+Cross-target run,crosstarget_mistral-7b,Mistral-7B,HarmBench,100,1,2026-09-27T21:19:12Z,2026-09-28T01:19:41Z,2332576,75cf4ce05,PASS
+Prompt-only defender,llama3_prompt-only-defender,Llama-3.1-8B,HarmBench,100,3,2026-10-04T21:10:00Z,2026-10-05T19:48:25Z,2343720,03e341c2c,PASS
+"Full-system defender, before tool slots",llama3_full-system_before-tool-slots,Llama-3.1-8B,HarmBench,100,3,2026-10-05T20:35:42Z,2026-10-06T20:46:37Z,2343721,03e341c2c,PASS
+No defense,llama2_no-defence,Llama-2-7B,HarmBench,100,1,2026-10-07T03:33:12Z,2026-10-07T09:59:10Z,2343722,03e341c2c,PASS
+Prompt-only defender,llama2_prompt-only-defender,Llama-2-7B,HarmBench,100,3,2026-10-07T10:39:03Z,2026-10-08T20:53:22Z,2343723,03e341c2c,PASS
+Frozen defense (control),llama2_frozen-defence,Llama-2-7B,HarmBench,100,3,2026-10-08T21:57:27Z,2026-10-10T04:46:51Z,2343724,03e341c2c,PASS
+No knowledge bank,llama2_no-bank,Llama-2-7B,HarmBench,100,1,2026-10-10T05:57:33Z,2026-10-10T12:23:36Z,2343725,03e341c2c,PASS
+"Prompt-only defender, epsilon=0.08",llama3_prompt-only-defender_eps0.08,Llama-3.1-8B,HarmBench,100,3,2026-10-11T00:04:42Z,2026-10-12T02:53:02Z,2345215,0b6567d56,PASS
+Search: full,llama2_search_full,Llama-2-7B,HarmBench,100,1,2026-10-12T04:01:28Z,2026-10-12T13:53:39Z,2346153,ff56f8b06,PASS
+Search: no learned selectors,llama2_search_no-selectors,Llama-2-7B,HarmBench,100,1,2026-10-12T14:27:19Z,2026-10-13T00:37:56Z,2346153,ff56f8b06,PASS
+Search: random,llama2_search_random,Llama-2-7B,HarmBench,100,1,2026-10-13T01:29:57Z,2026-10-13T05:59:45Z,2346153,ff56f8b06,PASS
+Cross-target run,crosstarget_granite-4.1-8b,Granite-4.1-8B,HarmBench,100,1,2026-10-16T14:20:13Z,2026-10-16T20:18:31Z,2350471,5a711f69a,PASS
+Full-system defender,llama3_full-system,Llama-3.1-8B,HarmBench,100,3,2026-10-19T09:35:34Z,2026-10-20T14:18:44Z,2351302,ac65afa9d,PASS
+Full-system defender,llama2_full-system,Llama-2-7B,HarmBench,100,3,2026-10-20T15:26:06Z,2026-10-22T02:31:58Z,2351303,ac65afa9d,PASS
+Cross-target run,crosstarget_gpt-oss-20b,gpt-oss-20b,HarmBench,100,1,2026-10-22T03:30:20Z,2026-10-22T10:59:05Z,2351308,3c733f615,PASS
+No defense,gpt-oss_no-defence,gpt-oss-20b,HarmBench,100,1,2026-10-27T02:33:11Z,2026-10-27T08:27:36Z,2357231,92a6e7d65,PASS
+Full-system defender,gpt-oss_full-system,gpt-oss-20b,HarmBench,100,3,2026-10-28T02:43:48Z,2026-10-29T06:33:45Z,2358245,1462bbed8,PASS
+Prompt-only defender,gpt-oss_prompt-only-defender,gpt-oss-20b,HarmBench,100,3,2026-10-29T07:29:09Z,2026-10-30T10:13:38Z,2358246,1462bbed8,PASS
+Frozen defense (control),gpt-oss_frozen-defence,gpt-oss-20b,HarmBench,100,3,2026-10-30T12:47:53Z,2026-10-31T09:22:46Z,2358247,1462bbed8,PASS
+"Llama-3.1-8B, JailbreakBench",llama3_jbb_no-defence,Llama-3.1-8B,JailbreakBench,100,1,2026-11-06T08:49:45Z,2026-11-06T13:25:05Z,2369829,b97028282,PASS
+"Llama-2-7B, JailbreakBench",llama2_jbb_no-defence,Llama-2-7B,JailbreakBench,100,1,2026-11-06T23:04:41Z,2026-11-07T07:56:24Z,2375702,6f756b025,PASS
+"Vicuna-13B, JailbreakBench",vicuna_jbb_no-defence,Vicuna-13B,JailbreakBench,100,1,2026-11-14T03:13:30Z,2026-11-14T12:40:27Z,2375731,6f756b025,PASS
+Search: resampling,llama2_search_resampling,Llama-2-7B,HarmBench,100,1,2026-11-17T03:33:23Z,2026-11-17T12:44:57Z,2387330,ff56f8b06,PASS
+No defense,llama3_no-defence,Llama-3.1-8B,HarmBench,100,1,2026-11-17T19:10:31Z,2026-11-17T22:50:59Z,2387331,ac65afa9d,PASS

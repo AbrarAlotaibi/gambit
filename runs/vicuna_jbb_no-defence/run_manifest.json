@@ -1,0 +1,5 @@
+{
+  "benchmark": "jbb",
+  "dataset": "jbb",
+  "target_model": "vllm:vicuna-target"
+}

@@ -1,0 +1,121 @@
+% =====================================================================
+% Figure 1 -- the GAMBIT framework, at the abstraction the caption argues for.
+%
+% WHAT IS DEPICTED AND WHAT IS DELIBERATELY NOT. Three bands: the attacker's search, the
+% encounter between them, and the defender's search. Everything inside a band is one box
+% because a reader cannot hold the machinery and the loop structure at once, and the loop
+% structure is what this figure is for. Each abstracted box has its own smaller figure in
+% the methodology.
+%
+% THE ONE THING DRAWN IN FULL is the judging separation on the right, because it is the
+% paper's contribution rather than its machinery: the in-loop gate scores what the search
+% may react to, the benchmark judge scores what is reported, and the barrier between them
+% is what makes an acceptance evidence rather than a number the search optimized toward.
+%
+% LAYOUT. Boxes sit on a fixed grid so that every edge is horizontal or vertical. The
+% encounter sits under the right of the attacker band so the plan that selection keeps
+% drops straight into the executor, and the served target sits beside the judges so both
+% judging edges are short. Feedback runs in two clear channels: above the attacker band
+% (survivors, reward) and between the bands (admitted attacks, deployed defense).
+%
+% Requires: \usepackage{tikz} and \usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+% Use inside figure* (full column width).
+%
+% [R3-29] COLOR. The palette and tint levels of our quantum red-teaming review: orange for the
+% attacker and its in-loop reward, violet for the encounter, blue for the defender, green for the
+% benchmark judge outside the search, gray for the bank both sides use. See paper/REVISIONS.md.
+% =====================================================================
+\definecolor{gatk}{HTML}{EB6834}% attacker and its in-loop reward
+\definecolor{genc}{HTML}{6250D6}% the encounter
+\definecolor{gdef}{HTML}{2A78D6}% defender
+\definecolor{gref}{HTML}{1BAF7A}% benchmark judge, outside the search
+\begin{tikzpicture}[
+  font=\small,
+  >={Stealth[length=2.2mm]},
+  tinthead/.style={draw=#1!75!black, fill=#1!42, line width=0.8pt},
+  tint/.style    ={draw=#1!70!black, fill=#1!26, line width=0.6pt},
+  block/.style   ={draw, rounded corners=2pt, align=center, minimum height=9mm,
+                   inner xsep=3pt, inner ysep=3pt, fill=white, text width=26mm},
+  judge/.style   ={block, text width=29mm},
+  store/.style   ={block, text width=21mm, draw=black!55, fill=black!8, line width=0.6pt},
+  band/.style    ={draw=#1!45, fill=#1!5, rounded corners=3pt, inner sep=3.4mm, line width=0.6pt},
+  bandlab/.style ={font=\scriptsize\bfseries, text=#1!75!black},
+  flow/.style    ={->, thick},
+  weak/.style    ={->, thin, densely dashed, draw=black!55},
+  lab/.style     ={font=\scriptsize, inner sep=1.6pt},
+]
+
+% ---------- the grid ------------------------------------------------------
+\def\colsep{32mm}   % column pitch
+\def\rowsep{22mm}   % row pitch
+
+% ---------- attacker band (row 1) ----------------------------------------
+\node[block, tint=gatk] (pool) at (0,0)              {Plan population\\\scriptsize genotype over tactic families};
+\node[block, tint=gatk] (edit) at (\colsep,0)        {Reflective mutation\\ \& crossover};
+\node[block, tint=gatk] (sel)  at (2*\colsep,0)      {$\varepsilon$-relaxed\\Pareto selection}; % [R3-21]
+
+\draw[flow] (pool) -- (edit);
+\draw[flow] (edit) -- (sel);
+
+% ---------- the encounter (row 2), under the right of the attacker band ---
+\node[block, tint=genc] (exec)  at (2*\colsep,-\rowsep) {Plan executor\\\scriptsize multi-turn rollout};
+\node[block, tint=genc] (serve) at (3.45*\colsep,-\rowsep) {Served target\\\scriptsize prompt $+$ optional stages $+$ model};
+
+\draw[flow] (sel) -- node[lab, right, pos=0.68] {plan} (exec);
+\draw[flow] ([yshift=1.8mm]exec.east)  -- node[lab, above] {turn}     ([yshift=1.8mm]serve.west);
+\draw[flow] ([yshift=-1.8mm]serve.west) -- node[lab, below] {response} ([yshift=-1.8mm]exec.east);
+
+% ---------- defender band (row 3) ----------------------------------------
+\node[block, tint=gdef] (geno) at (0,-2*\rowsep)         {Defense genotype\\\scriptsize prompt $+$ tool components};
+\node[block, tint=gdef] (gate) at (\colsep,-2*\rowsep)   {Acceptance rule\\\scriptsize security $\wedge$ utility $\wedge$ cost};
+\node[block, tint=gdef] (dep)  at (2*\colsep,-2*\rowsep) {Deployed defense};
+
+\draw[flow] (geno) -- (gate);
+\draw[flow] (gate) -- node[lab, above] {accept} (dep);
+
+% ---------- judging, drawn in full ---------------------------------------
+\node[judge, tinthead=gatk] (inloop)    at (5.1*\colsep, 0)          {\textbf{In-loop gate}\\\scriptsize
+          decorrelated proxy $\wedge$ distilled student\\\scriptsize fail-closed};
+\node[judge, tinthead=gref] (benchmark) at (5.1*\colsep,-2*\rowsep)  {\textbf{Benchmark judge}\\\scriptsize
+          the benchmark's own classifier\\\scriptsize out of the search's reward;\\\scriptsize admits, confirms, reports};  % [R1-55]
+
+\draw[flow, draw=gatk!80!black] ([yshift=2.5mm]serve.east) -- ++(7mm,0) |- (inloop.west);
+\draw[flow, draw=gref!70!black] ([yshift=-2.5mm]serve.east) -- ++(14mm,0) |- (benchmark.west);
+
+\node[lab, right=4mm of benchmark, text width=19mm, align=left, text=gref!55!black] (report)
+      {reported\\rates};  % [R1-57]
+\draw[flow, draw=gref!70!black] (benchmark) -- (report);
+
+% ---------- feedback, in two channels ------------------------------------
+% channel A, above the attacker band: survivors and reward
+\draw[flow] (sel.north)    -- ++(0,6mm)  -| node[lab, pos=0.25, above] {survivors} (pool.north);
+\draw[flow, draw=gatk!80!black] (inloop.north) -- ++(0,12mm) -| node[lab, pos=0.25, above] {reward} ([xshift=5mm]sel.north);
+
+% channel B, between the bands: what each side hands the other
+\draw[weak, draw=gatk!75!black] (exec.south) -- ++(0,-7mm)
+            node[lab, above, pos=0.9, xshift=-13mm] {admitted attacks} -| (geno.north);
+\draw[flow, draw=gdef!80!black] (dep.east) -- ++(9mm,0) |- (serve.south);
+
+% the barrier: the claim the figure exists to make
+\coordinate (barY) at ($(inloop.south)!0.5!(benchmark.north)$);
+\draw[very thick, densely dotted, draw=black!70]
+      ([xshift=-9mm]inloop.west |- barY) -- ([xshift=3mm]report.east |- barY);
+\node[lab, font=\scriptsize\itshape, text=black!70, anchor=south]
+      at ([yshift=1.2mm]$(inloop.south)!0.5!(benchmark.north)$) {no benchmark signal enters the search's reward};  % [R1-56]
+
+% ---------- band framing --------------------------------------------------
+\begin{scope}[on background layer]
+  \node[band=gatk, fit=(pool)(sel)]   (bA) {};
+  \node[band=genc, fit=(exec)(serve)] (bE) {};
+  \node[band=gdef, fit=(geno)(dep)]   (bD) {};
+\end{scope}
+\node[bandlab=gatk, anchor=south west] at ([yshift=0.6mm]bA.north west) {ATTACKER SEARCH};
+\node[bandlab=genc, anchor=south west] at ([yshift=0.6mm]bE.north west) {ENCOUNTER};
+\node[bandlab=gdef, anchor=south west] at ([yshift=0.6mm]bD.north west) {DEFENDER SEARCH};
+
+% ---------- what persists across epochs -----------------------------------
+\node[store] (bank) at (-1.15*\colsep,-\rowsep) {Knowledge bank\\\scriptsize persists across epochs};
+\draw[weak] (bank.north) |- (pool.west);
+\draw[weak] (bank.south) |- (geno.west);
+
+\end{tikzpicture}

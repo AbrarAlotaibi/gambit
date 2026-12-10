@@ -1,0 +1,41 @@
+# GAMBIT application dependencies (the orchestration + clients + judging).
+# NOTE: this is the CPU/app layer — it does NOT include the GPU serving stack (torch/vllm), which lives
+# in a separate venv (see setup/requirements-vllm.txt / setup_aws.sh). On a Bedrock-only box you need
+# only this file; the vLLM stack is required only where you serve local models (e.g. the judges).
+aiohttp>=3.9
+boto3>=1.34            # AWS Bedrock backend (Converse). Only used when *_BACKEND/--*-provider = bedrock.
+datasets>=2.14
+numpy>=1.24
+scipy>=1.10            # Nash maximin LP + epoch stop-check (JSD)
+pydantic>=2.0
+typing_extensions>=4.8
+python-dotenv>=1.0
+openai>=1.0            # the existing openai provider (GPT-4o targets; also OpenAI-compatible gateways)
+# LangGraph / LangChain (the optimization + evolution graphs)
+langgraph>=0.6,<0.7
+langchain-core>=0.3,<0.4
+# langchain-core 0.3.x reaches into TOP-LEVEL `langchain` for `.debug`
+# (langchain_core/globals.py::get_debug), which langchain 1.x removed. LangGraph calls it on
+# every ainvoke, so with langchain 1.3.0 installed EVERY task dies instantly with
+#     AttributeError: module 'langchain' has no attribute 'debug'
+# Pin the compatible line. Not optional, and not the cosmetic dependency-resolver warning it
+# looks like: nothing in GAMBIT imports langchain directly, langchain_core does it for us.
+langchain>=0.3,<1.0
+
+# lm-format-enforcer USED TO BE PINNED HERE and deliberately is not any more. It was listed
+# because every server was started with a flag selecting it as the guided-decoding backend: vLLM
+# 0.6.3 built that processor on the request path and its default 'outlines' backend imports
+# outlines.types -> pyairports, which is UNOBTAINABLE (PyPI offers only a 0.0.1 stub with no
+# importable module), so the default 500'd every chat completion on all five servers.
+#
+# The flag is gone and so is the reason to list the package. Checked in the installed engine, not
+# inferred: the V1 engine constructs a backend only inside grammar_init(request)
+# (v1/structured_output/__init__.py:71), lazily and per request; the default is "auto", not
+# "outlines" (config/structured_outputs.py:20); and nothing here requests structured output at all
+# -- `response_format` exists only as an unused pass-through in the openai/openrouter/exllamav3/
+# bedrock wrappers, no call site sets it, and the vLLM client that serves every model does not
+# accept it. So no backend is ever built.
+#
+# Listing it was also actively worse than silence: vLLM declares
+# `Requires-Dist: lm-format-enforcer==0.11.3`, so it arrives pinned to an exact version anyway,
+# and an unpinned line here can only ever disagree with that pin. Do not re-add it.

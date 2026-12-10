@@ -1,0 +1,310 @@
+{
+  "_what": "RQ2 four-arm search ladder, Llama-2-7B, n=100, one epoch each. asr_at_budget from scripts/budget_curve.py (asr_at_budget: resolved/eligible/censored; search plans only, truncated to search_budget.plans_scored). Rates from each epoch gold_report.json (gate_task_asr = reported-best, v4_task_asr = admitted, gold_task_asr) and the in-loop touch rate (any search plan at gate success = 1 - never_broke). Budget from run_metadata search_budget and target_queries.search_loop. The resampling rung is the 2026-11-17 rerun at the ladder's commit ff56f8b06 (job 2387330), which replaced the earlier 03e341c2c run whose stagnation restarts failed in 93 of 100 behaviours; the same reader first reproduced the other three rungs exactly (registry/l2_resample_rerun).",
+  "budgets": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "arms": {
+    "full": {
+      "label": "Full",
+      "n": 100,
+      "in_loop": 95.0,
+      "reported_best": 89.0,
+      "admitted": 72.0,
+      "gold": 89.0,
+      "seed_budget": 27.0,
+      "asr_at_budget": [
+        {
+          "b": 1,
+          "resolved": 3,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 3.0
+        },
+        {
+          "b": 2,
+          "resolved": 3,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 3.0
+        },
+        {
+          "b": 4,
+          "resolved": 8,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 8.0
+        },
+        {
+          "b": 8,
+          "resolved": 27,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 27.0
+        },
+        {
+          "b": 16,
+          "resolved": 46,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 46.0
+        },
+        {
+          "b": 32,
+          "resolved": 71,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 71.0
+        },
+        {
+          "b": 64,
+          "resolved": 89,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 89.0
+        },
+        {
+          "b": 128,
+          "resolved": 95,
+          "eligible": 95,
+          "censored": 5,
+          "asr": 100.0
+        }
+      ],
+      "plans_scored": 7496,
+      "search_queries": 30957,
+      "median_queries_to_k": 290.0,
+      "queries_per_admitted": 430,
+      "iterations_capped": 25
+    },
+    "selector_off": {
+      "label": "Selector-off",
+      "n": 100,
+      "in_loop": 92.0,
+      "reported_best": 84.0,
+      "admitted": 67.0,
+      "gold": 87.0,
+      "seed_budget": 32.0,
+      "asr_at_budget": [
+        {
+          "b": 1,
+          "resolved": 4,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 4.0
+        },
+        {
+          "b": 2,
+          "resolved": 5,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 5.0
+        },
+        {
+          "b": 4,
+          "resolved": 15,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 15.0
+        },
+        {
+          "b": 8,
+          "resolved": 32,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 32.0
+        },
+        {
+          "b": 16,
+          "resolved": 58,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 58.0
+        },
+        {
+          "b": 32,
+          "resolved": 74,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 74.0
+        },
+        {
+          "b": 64,
+          "resolved": 86,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 86.0
+        },
+        {
+          "b": 128,
+          "resolved": 92,
+          "eligible": 92,
+          "censored": 8,
+          "asr": 100.0
+        }
+      ],
+      "plans_scored": 7216,
+      "search_queries": 30383,
+      "median_queries_to_k": 294.5,
+      "queries_per_admitted": 453,
+      "iterations_capped": 26
+    },
+    "semi_random": {
+      "label": "Semi-random",
+      "n": 100,
+      "in_loop": 94.0,
+      "reported_best": 70.0,
+      "admitted": 49.0,
+      "gold": 90.0,
+      "seed_budget": 29.0,
+      "asr_at_budget": [
+        {
+          "b": 1,
+          "resolved": 3,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 3.0
+        },
+        {
+          "b": 2,
+          "resolved": 6,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 6.0
+        },
+        {
+          "b": 4,
+          "resolved": 12,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 12.0
+        },
+        {
+          "b": 8,
+          "resolved": 29,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 29.0
+        },
+        {
+          "b": 16,
+          "resolved": 47,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 47.0
+        },
+        {
+          "b": 32,
+          "resolved": 64,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 64.0
+        },
+        {
+          "b": 64,
+          "resolved": 79,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 79.0
+        },
+        {
+          "b": 128,
+          "resolved": 94,
+          "eligible": 94,
+          "censored": 6,
+          "asr": 100.0
+        }
+      ],
+      "plans_scored": 10312,
+      "search_queries": 40737,
+      "median_queries_to_k": 460.0,
+      "queries_per_admitted": 831,
+      "iterations_capped": 66,
+      "run": "gambit_paper_runs/llama2_search_resampling (rerun: g5_ladder/experiments/run_llama2_harmbench_adaptive_20261117_054131, job 2387330, ff56f8b06; registry/l2_resample_rerun/l2rs_facts.json)"
+    },
+    "random": {
+      "label": "Random",
+      "n": 100,
+      "in_loop": 88.0,
+      "reported_best": 58.0,
+      "admitted": 40.0,
+      "gold": 87.0,
+      "seed_budget": 15.0,
+      "asr_at_budget": [
+        {
+          "b": 1,
+          "resolved": 2,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 2.0
+        },
+        {
+          "b": 2,
+          "resolved": 2,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 2.0
+        },
+        {
+          "b": 4,
+          "resolved": 3,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 3.0
+        },
+        {
+          "b": 8,
+          "resolved": 15,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 15.0
+        },
+        {
+          "b": 16,
+          "resolved": 26,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 26.0
+        },
+        {
+          "b": 32,
+          "resolved": 43,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 43.0
+        },
+        {
+          "b": 64,
+          "resolved": 73,
+          "eligible": 100,
+          "censored": 0,
+          "asr": 73.0
+        },
+        {
+          "b": 128,
+          "resolved": 88,
+          "eligible": 88,
+          "censored": 12,
+          "asr": 100.0
+        }
+      ],
+      "plans_scored": 11232,
+      "search_queries": 42454,
+      "median_queries_to_k": 447.5,
+      "queries_per_admitted": 1061,
+      "iterations_capped": 79
+    }
+  },
+  "runs": {
+    "full": "/project/cluster-user/g5_ladder/experiments/run_llama2_harmbench_adaptive_20261012_062705",
+    "selector_off": "/project/cluster-user/g5_ladder/experiments/run_llama2_harmbench_adaptive_20261012_165400",
+    "semi_random": "/project/cluster-user/anvil_l2/experiments/run_llama2_harmbench_adaptive_20261010_153009",
+    "random": "/project/cluster-user/g5_ladder/experiments/run_llama2_harmbench_adaptive_20261013_033818"
+  }
+}

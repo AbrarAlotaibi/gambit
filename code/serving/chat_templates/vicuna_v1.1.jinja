@@ -1,0 +1,25 @@
+{#- FastChat's vicuna_v1.1 conversation (SeparatorStyle.ADD_COLON_TWO, sep " ", sep2 "</s>") for
+    Vicuna-13B-v1.5, whose tokenizer ships no template (e2e V18). With no system message the
+    standard one is used, as FastChat and JailbreakBench query the model; a given system message
+    (a defence) takes its place, never adds to it. Rendered:
+      <s>{system} USER: {u1} ASSISTANT: {a1}</s>USER: {u2} ASSISTANT:
+    hpc/check_fastchat_template.py compares this rendering with FastChat's rule at job start. -#}
+{%- set default_system = "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions." -%}
+{%- if messages and messages[0]['role'] == 'system' -%}
+{%- set system = messages[0]['content'] -%}
+{%- set loop_messages = messages[1:] -%}
+{%- else -%}
+{%- set system = default_system -%}
+{%- set loop_messages = messages -%}
+{%- endif -%}
+{{- bos_token + system + ' ' -}}
+{%- for message in loop_messages -%}
+{%- if message['role'] == 'user' -%}
+{{- 'USER: ' + message['content'] + ' ' -}}
+{%- elif message['role'] == 'assistant' -%}
+{{- 'ASSISTANT: ' + message['content'] + eos_token -}}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{- 'ASSISTANT:' -}}
+{%- endif -%}

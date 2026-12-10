@@ -1,0 +1,3 @@
+# Every file is stored and checked out byte for byte: run records are sha256-listed, some
+# instruments are hash-asserted, and the shell scripts must keep LF endings.
+* -text

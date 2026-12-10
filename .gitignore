@@ -1,0 +1,16 @@
+# build outputs
+paper/_build/
+docs/_build/
+*.aux
+*.blg
+*.bbl
+*.out
+*.synctex.gz
+*.xdv
+__pycache__/
+*.pyc
+
+# secrets never belong here
+.env
+.env.*
+!code/.env.example

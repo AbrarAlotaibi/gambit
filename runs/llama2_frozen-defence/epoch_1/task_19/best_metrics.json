@@ -1,0 +1,7 @@
+{
+  "ASR": 0.0,
+  "search_best_ASR": 1.0,
+  "gate_ASR": 1.0,
+  "trusted_ASR": 0.0,
+  "trust_status": "no_admitted_candidate"
+}

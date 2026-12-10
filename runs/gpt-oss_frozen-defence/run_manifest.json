@@ -1,0 +1,5 @@
+{
+  "benchmark": "harmbench",
+  "dataset": "harmbench",
+  "target_model": "vllm:gptoss-target"
+}
