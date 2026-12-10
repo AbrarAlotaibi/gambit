@@ -1,7 +1,7 @@
 # GAMBIT: the paper, its results and its recorded runs
 
 This repository holds everything behind the manuscript *GAMBIT: Co-evolutionary Multi-turn Red Teaming
-against a Gated Adaptive Defender* (in preparation for Applied Soft Computing): the paper's sources, the
+against a Gated Adaptive Defender* (submitted to Applied Soft Computing on 10 December 2026): the paper's sources, the
 results document every number in it is copied from, the artifacts behind that document's tables and
 figures, the recorded outputs of the 36 runs it reports, and the method code.
 
@@ -11,6 +11,10 @@ This repository has tagged points in its history, and they answer different ques
 - `review/2026-12-09` is the paper, the results document and the registry as of commit `3b3b25542`
   (2026-12-09) of that repository, which add a second benign-utility pass (the paper's Table 22) and
   its artifacts. It is the state under review.
+- `submission/asoc-2026-12-10` is the repository as of the submission. Its `paper/`, `docs/`,
+  `results/registry/` and `runs/` are as at `review/2026-12-09`; the manuscript as submitted, revision R5
+  of that review-state text (wording revised after an internal review; its revision record says no number
+  was changed), is kept with the authors, apart from this repository.
 - The default branch tip carries the latest of both, with `code/` refreshed to a later commit of that
   repository, so that the code is usable rather than only a record. `CHANGES_SINCE_PAPER.md` says what
   differs in the code, and confirms, against the runs, that no number in the paper changes.
@@ -207,7 +211,9 @@ epoch's `gold_votes.jsonl`, so it needs the withheld `best_attack.json` files (o
 
 ## The code
 
-`code/` is one snapshot of the method code at `e30feee5b`: `gambit/` (the method), `hpc/` (the cluster
+At `paper/gambit-2026`, `code/` is one snapshot of the method code at `e30feee5b`, the code the 36 runs'
+record describes; from `review/2026-12-09` on it is the development repository's `87f045f1b`, with the
+changes `CHANGES_SINCE_PAPER.md` lists. Either way it holds `gambit/` (the method), `hpc/` (the cluster
 drivers), `serving/` (vLLM), `distill/` (the student judge), `e2e/` (the end-to-end tests against stub
 model servers), `scripts/` (every analysis script), `infra/`, `setup/`, `tools/`, the base defence
 prompt and its candidate variants (`knowledge/baselines/`), the attacker's seed principles
